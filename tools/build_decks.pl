@@ -8,6 +8,7 @@
 # 역기획서 덱은 analysis/<덱>.html로 나간다. 기획서 목록(edgerunners/plan/index.html)과
 # 역기획서 목록(analysis/index.html)도 여기서 만든다(장 수가 덱과 어긋나지 않게).
 # 고찰(essays/)은 src/essays/<id>.html 본문을 @ESSAYS 순서로 감싸 essays/<id>.html과 목록으로 낸다.
+# 고찰에 싣는 발표 자료 덱('talk' 묶음)은 essays/<덱>.html로 나가고, 고찰 목록에 카드가 붙는다.
 #
 # 장마다 아래에 붙는 설명은 src/decks/<덱>/notes/<id>.md에서 온다(형식: tools/NOTES_FORMAT.md).
 # 그 파일이 없으면 슬라이드의 <aside>(발표자 노트)를 한 문단으로 쓴다.
@@ -19,7 +20,7 @@ use JSON::PP ();
 binmode STDOUT, ':encoding(UTF-8)';
 binmode STDERR, ':encoding(UTF-8)';
 
-# [id, 묶음, 제목, 목록 카드 이름, 소개, 목록 카드 그림]
+# [id, 묶음, 제목, 목록 카드 이름, 소개, 목록 카드 그림, (역기획서 · 발표 자료) 카드에 붙는 이름, (발표 자료) 날짜, 부제]
 my @DECKS = (
   ['overview', 'plan', '개요 기획서', '개요 기획서', '게임 정의, 핵심 재미, 한 판의 구조, 빌드 조합, 2077 무기 · 사이버웨어 재설계를 요약했습니다.', 'portfolio_hero'],
   ['system',   'plan', '시스템 기획서', '시스템', '무기, 사이버웨어 8부위와 레벨, 프로토타입, 해킹, 성장, 경제, 회차를 다룹니다.', 'portfolio_netrunner'],
@@ -34,7 +35,12 @@ my @DECKS = (
   ['limgrave', 'study', '엘든 링 림그레이브 레벨디자인 기획서', '림그레이브 레벨디자인', '지도 · 밀도 · 시야 · 인식거리의 장단점을 정리하고, 축복의 인도가 만드는 초반 공백과 이탈을 짚어 성장할 곳을 알려 주는 개선안 3가지를 제안했습니다.', 'limgrave_card', '엘든 링'],
   ['genshin',  'study', '원신 몬드 레벨디자인 역기획', '몬드 레벨디자인', '몬드성과 신상을 기준점으로 외곽 보스 · 보상 배치와 정비 · 탐험 순환이 탐험 범위를 넓히는 구조를 정리하고 개선안을 제안했습니다.', 'genshin_01', '원신'],
   ['clash',    'study', '클래시로얄 레벨디자인 역기획', '아레나 레벨디자인', '고정된 전장의 대칭과 다리 · 강이 만드는 선택, 엘릭서 비용, 공격 · 방어의 분화를 정리하고 전장 변경안을 제안했습니다.', 'clash_01', '클래시 로얄'],
+  # 발표 자료 — 고찰(essays/)에 싣는 덱. 고찰 목록과 홈 카드에 이 순서로 나간다
+  ['fun',      'talk',  '내가 생각하는 게임의 재미, 그리고 중요한 부분', '게임의 재미 — 판단 · 기대 · 피드백의 순환', '재미를 판단 · 기대 · 피드백의 순환으로 정의하고, 재미가 몰입과 애정으로 쌓이는 구조를 세키로 · 사이버펑크 2077 · 원신 사례로 설명한 발표 자료입니다.', 'limgrave_erdtree', '발표 자료', '2026.11.16', '순환이 재미가 되고, 쌓여서 몰입과 애정으로'],
 );
+
+# Edgerunners 묶음(기획서 · 작업 내역)인가. 역기획서('study')와 발표 자료('talk')는 사이트 뿌리 바로 아래 폴더로 나간다
+sub is_er { my ($group) = @_; return $group eq 'plan' || $group eq 'log'; }
 
 my $root = $0; $root =~ s{[\\/]tools[\\/][^\\/]+$}{}; $root = '.' if $root eq $0;
 
@@ -162,16 +168,41 @@ for my $line (split /\n/, slurp("$root/tools/images.tsv")) {
   $img{$id} = $name;
 }
 
+# 형식 v5 덱은 꾸밈을 클래스로 적고 src/decks/<덱>/deck.css에 둔다.
+# 사이트 스타일(.card · .eyebrow 등)과 섞이지 않게 선택자를 .slide-frame.v5 안으로 좁혀 페이지 머리에 싣는다.
+sub scoped_css {
+  my ($css) = @_;
+  $css =~ s{/\*.*?\*/}{}gs;
+  my $out = <<'CSS';
+.slide-frame.v5 section .card { border: 0; border-radius: 0; overflow: visible; }
+.slide-frame.v5 section .eyebrow { text-transform: none; }
+.slide-frame.v5 section .shot { background: none; }
+.slide-frame.v5 section h1, .slide-frame.v5 section h2 { font-synthesis: none; }
+CSS
+  while ($css =~ /([^{}]+)\{([^{}]*)\}/g) {
+    my ($sel, $body) = ($1, $2);
+    $body =~ s/\s+/ /g; $body =~ s/^\s+|\s+$//g;
+    my @s;
+    for my $x (split /,/, $sel) {
+      $x =~ s/^\s+|\s+$//g;
+      push @s, $x =~ /^section\b(.*)$/ ? ".slide-frame.v5 > section$1" : ".slide-frame.v5 section $x";
+    }
+    $out .= join(', ', @s) . " { $body }\n";
+  }
+  return $out;
+}
+
 sub page_path {
   my ($d) = @_;
   return 'edgerunners/log/index.html' if $d->[1] eq 'log';
   return "analysis/$d->[0].html" if $d->[1] eq 'study';
+  return "essays/$d->[0].html" if $d->[1] eq 'talk';
   return 'edgerunners/plan/index.html' if $d->[0] eq 'overview';  # 기획서 탭을 누르면 개요 기획서가 바로 보인다
   return "edgerunners/plan/$d->[0].html";
 }
 
-# 사이트 뿌리까지의 상대 경로. edgerunners/<묶음>/는 두 단계, analysis/는 한 단계 아래다
-sub up_of { my ($group) = @_; return $group eq 'study' ? '../' : '../../'; }
+# 사이트 뿌리까지의 상대 경로. edgerunners/<묶음>/는 두 단계, analysis/ · essays/는 한 단계 아래다
+sub up_of { my ($group) = @_; return is_er($group) ? '../../' : '../'; }
 
 # 같은 묶음 안에서 앞뒤 덱 링크. Edgerunners 페이지는 edgerunners/<묶음>/, 역기획서는 analysis/ 아래에 있다.
 # 덱별 기획 요약 보기 페이지. 기획서는 plan/summary-<덱>.html, 작업 내역은 log/summary.html
@@ -249,7 +280,7 @@ sub sections_of {
 }
 my %titles;
 my %secs;
-for my $d (grep { $_->[1] ne 'study' } @DECKS) {
+for my $d (grep { is_er($_->[1]) } @DECKS) {
   my $dir = "$root/src/decks/$d->[0]";
   my ($order) = slurp("$dir/deck.json") =~ /"order"\s*:\s*\[(.*?)\]/s;
   my @oids = ($order =~ /"([^"]+)"/g);
@@ -261,7 +292,7 @@ for my $d (grep { $_->[1] ne 'study' } @DECKS) {
 # Edgerunners 기획서 · 작업 내역 페이지 왼쪽 목차. 모든 덱의 모든 장을 한 단계로 나열한다
 sub doc_index {
   my ($cur) = @_;
-  my @er = grep { $_->[1] ne 'study' } @DECKS;
+  my @er = grep { is_er($_->[1]) } @DECKS;
   my $h = qq(<details class="doc-index" open><summary>기획서 목차</summary>\n<a class="di-pdf" href="@{[ $cur->[1] eq 'log' ? '../plan/' : '' ]}summary.html">전체 기획 요약 · 14장</a>\n);
   my $k = 0;
   for my $d (@er) {
@@ -297,6 +328,8 @@ for my $d (@DECKS) {
   my $n = 0;
   my $sm = $secs{$id} || sections_of($dir);
   my $notes = 0;
+  my $v5 = -e "$dir/deck.css" ? scoped_css(slurp("$dir/deck.css")) : '';
+  my $frame = $v5 eq '' ? 'slide-frame' : 'slide-frame v5';
   for my $sid (@ids) {
     my $html = slurp("$dir/slides/$sid.html");
     my $aside = '';
@@ -327,23 +360,24 @@ for my $d (@DECKS) {
       my ($k, $desc) = @{ $sm->{$sid} };
       push @items, sprintf(qq(<div class="sec-head" id="part%d"><span class="sec-k">%02d</span><h2>%s</h2></div>), $k, $k, esc($desc));
     }
-    push @items, qq(<div class="slide-item" id="s$n">\n<div class="slide-frame">\n$html\n</div>\n$note_html\n</div>);
-    push @{ $only{$id} }, qq(<div class="slide-item" id="s$n">\n<div class="slide-frame">\n$html\n</div>\n</div>);
+    push @items, qq(<div class="slide-item" id="s$n">\n<div class="$frame">\n$html\n</div>\n$note_html\n</div>);
+    push @{ $only{$id} }, qq(<div class="slide-item" id="s$n">\n<div class="$frame">\n$html\n</div>\n</div>);
   }
   my $count = scalar @ids;
   $count{$id} = $count;
 
   my @same = grep { $_->[1] eq $group } @DECKS;
   my ($pos) = grep { $same[$_][0] eq $id } 0 .. $#same;
-  my %first = (plan => '<a href="../">← 게임</a>', log => '<a href="../plan/">← 기획서</a>', study => '<a href="./">← 역기획서 목록</a>');
-  my %last = (plan => '<a href="../log/">작업 내역 →</a>', log => '<a href="../">게임 →</a>', study => '<a href="./">역기획서 목록 →</a>');
+  my %first = (plan => '<a href="../">← 게임</a>', log => '<a href="../plan/">← 기획서</a>', study => '<a href="./">← 역기획서 목록</a>', talk => '<a href="./">← 고찰 목록</a>');
+  my %last = (plan => '<a href="../log/">작업 내역 →</a>', log => '<a href="../">게임 →</a>', study => '<a href="./">역기획서 목록 →</a>', talk => '<a href="./">고찰 목록 →</a>');
   my $prev = $pos > 0 ? '<a href="' . link_to($d, $same[$pos - 1]) . "\">← $same[$pos - 1][2]</a>" : $first{$group};
   my $next = $pos < $#same ? '<a href="' . link_to($d, $same[$pos + 1]) . "\">$same[$pos + 1][2] →</a>" : $last{$group};
-  my $eyebrow = $group eq 'plan' ? 'Edgerunners 기획서' : $group eq 'study' ? "역기획서 · $d->[6]" : 'Edgerunners';
-  my $site = $group eq 'study' ? '장대규 역기획서' : 'Edgerunners';
+  my $eyebrow = $group eq 'plan' ? 'Edgerunners 기획서' : $group eq 'study' ? "역기획서 · $d->[6]" : $group eq 'talk' ? "고찰 · $d->[6]" : 'Edgerunners';
+  my $site = $group eq 'study' ? '장대규 역기획서' : $group eq 'talk' ? '장대규 고찰' : 'Edgerunners';
+  my $style = $v5 eq '' ? '' : "<style>\n$v5</style>\n";
   my $body = join("\n", @items);
   my ($open, $close, $pdf) = ('', '', '');
-  if ($group ne 'study') {
+  if (is_er($group)) {
     $open = qq(<div class="plan-layout">\n) . doc_index($d) . qq(<div class="plan-main">);
     $close = "</div>\n</div>";
     # 개요 기획서는 전체 기획 요약(14장), 세부 기획서와 작업 내역은 그 덱의 슬라이드만 띄운다
@@ -352,13 +386,13 @@ for my $d (@DECKS) {
       : qq(\n<a class="btn ghost" href="@{[ summary_file($d) ]}">기획 요약 보기 · ${count}장</a>);
   }
   my $page = shell(
-    main_class => $group eq 'study' ? 'wrap' : 'wrap wide',
+    main_class => is_er($group) ? 'wrap wide' : 'wrap',
     title => "$title · $site",
     desc => "$site $title. $desc",
     up => $up,
-    nav => site_nav($up, $group eq 'study' ? 'analysis' : 'edgerunners'),
-    head => qq(<link rel="stylesheet" href="${up}assets/css/deck.css">\n<script src="${up}assets/js/deck.js" defer></script>\n),
-    tabs => $group eq 'study' ? '' : tabs($group),
+    nav => site_nav($up, $group eq 'study' ? 'analysis' : $group eq 'talk' ? 'essays' : 'edgerunners'),
+    head => qq(<link rel="stylesheet" href="${up}assets/css/deck.css">\n$style<script src="${up}assets/js/deck.js" defer></script>\n),
+    tabs => is_er($group) ? tabs($group) : '',
     body => <<"HTML",
 $open
 <div class="deck-head" id="top">
@@ -478,7 +512,7 @@ $items</div>
 
 
 # ── 덱별 기획 요약 보기: 세부 기획서와 작업 내역의 슬라이드만 설명 없이 모아 바로 발표 모드로 연다 ──
-for my $d (grep { $_->[1] ne 'study' && $_->[0] ne 'overview' } @DECKS) {
+for my $d (grep { is_er($_->[1]) && $_->[0] ne 'overview' } @DECKS) {
   my ($id, $group, $title) = @$d;
   my $n = $count{$id};
   my $items = join("\n", @{ $only{$id} });
@@ -621,9 +655,17 @@ for my $i (0 .. $#ESSAYS) {
   $ecards .= qq(<a class="card deck-card" href="$e->[0].html">\n<img src="../assets/img/$e->[5].webp" alt="">\n)
     . qq(<div class="body"><span class="num">$e->[1] · ${n}편 · $e->[4]</span><h3>$e->[2]</h3><p class="q">$e->[3]</p><p>$e->[6]</p></div>\n</a>\n);
 }
+# 발표 자료 덱 카드. 연재 글 아래에 따로 묶는다
+my @talk = grep { $_->[1] eq 'talk' } @DECKS;
+my $tcards = '';
+for my $d (@talk) {
+  $tcards .= qq(<a class="card deck-card" href="$d->[0].html">\n<img src="../assets/img/$d->[5].webp" alt="">\n)
+    . qq(<div class="body"><span class="num">$d->[6] · $d->[7]</span><h3>$d->[3]</h3><p class="q">$d->[8]</p><p>$d->[4]</p><span class="count">$count{$d->[0]}장</span></div>\n</a>\n);
+}
+my $talks = $tcards eq '' ? '' : qq(<p class="series-label">발표 자료 — 재미를 어떻게 정의하고, 기획자로서 무엇을 중요하게 보는가</p>\n<div class="grid two decks">\n$tcards</div>\n);
 spit("$root/essays/index.html", shell(
   title => '장대규 · 고찰',
-  desc => '게임 기획 고찰. ' . join(', ', map { "$_->[2]: $_->[3]" } @ESSAYS) . '.',
+  desc => '게임 기획 고찰. ' . join(', ', (map { "$_->[2]: $_->[3]" } @ESSAYS), (map { "발표 자료 $_->[3]" } @talk)) . '.',
   up => '../',
   nav => site_nav('../', 'essays'),
   head => <<'HTML',
@@ -631,12 +673,14 @@ spit("$root/essays/index.html", shell(
   .plan-head { padding: 40px 0 8px; }
   .plan-head h1 { font-size: 46px; margin: 8px 0 12px; }
   .series-label { margin-top: 28px; font-family: var(--semi); font-size: 15px; color: var(--ink-3); }
-  .decks { padding: 14px 0 72px; }
+  .decks { padding: 14px 0 24px; }
+  .decks:last-child { padding-bottom: 72px; }
   .deck-card { display: flex; flex-direction: column; color: var(--ink); transition: border-color 0.15s, transform 0.15s; }
   .deck-card:hover { text-decoration: none; border-color: var(--ink-3); transform: translateY(-2px); }
   .deck-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--dark); }
   .deck-card .body { display: flex; flex-direction: column; gap: 6px; }
   .deck-card .num { font-family: var(--semi); font-size: 13px; color: var(--accent); }
+  .deck-card .count { font-size: 13px; color: var(--ink-4); margin-top: 4px; }
   .deck-card .q { font-family: var(--semi); color: var(--ink-2); font-size: 16px; }
   .deck-card p { color: var(--ink-3); font-size: 15px; }
 </style>
@@ -651,8 +695,9 @@ HTML
 </div>
 <div class="grid two decks">
 $ecards</div>
+$talks
 HTML
   tail => '',
 ));
-print 'essays/index.html: 고찰 ' . scalar(@ESSAYS) . "편\n";
+print 'essays/index.html: 고찰 ' . scalar(@ESSAYS) . '편, 발표 자료 ' . scalar(@talk) . "개\n";
 die "짝이 없는 그림 ${missing}개 — tools/images.tsv에 넣을 것\n" if $missing;

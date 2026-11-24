@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내가 생각하는 게임의 재미, 그리고 중요한 부분 · 장대규 고찰</title>
+<meta name="description" content="장대규 고찰 내가 생각하는 게임의 재미, 그리고 중요한 부분. 재미를 판단 · 기대 · 피드백의 순환으로 정의하고, 재미가 몰입과 애정으로 쌓이는 구조를 세키로 · 사이버펑크 2077 · 원신 사례로 설명한 발표 자료입니다.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+.slide-frame.v5 section .card { border: 0; border-radius: 0; overflow: visible; }
+.slide-frame.v5 section .eyebrow { text-transform: none; }
+.slide-frame.v5 section .shot { background: none; }
+.slide-frame.v5 section h1, .slide-frame.v5 section h2 { font-synthesis: none; }
+.slide-frame.v5 > section { background: #F4F1EA; color: #15171C; font-family: 'Paperlogy Regular', Arial, sans-serif; padding: 128px 128px 160px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.slide-frame.v5 section div, .slide-frame.v5 section p, .slide-frame.v5 section h1, .slide-frame.v5 section h2, .slide-frame.v5 section h3, .slide-frame.v5 section img { box-sizing: border-box; }
+.slide-frame.v5 > section.dark { background: #15171C; color: #F4F1EA; }
+.slide-frame.v5 section .head { display: flex; flex-direction: column; gap: 12px; }
+.slide-frame.v5 section .eyebrow { font-size: 24px; color: #B8222E; font-family: 'Paperlogy Bold', Arial, sans-serif; letter-spacing: 2px; }
+.slide-frame.v5 section .eyebrow-gold { font-size: 24px; color: #C9A24A; font-family: 'Paperlogy Bold', Arial, sans-serif; letter-spacing: 2px; }
+.slide-frame.v5 section h2 { font-family: 'Paperlogy ExtraBold', Arial, sans-serif; font-size: 64px; font-weight: 800; line-height: 1.15; }
+.slide-frame.v5 section .lead { font-size: 32px; line-height: 1.45; color: #15171C; }
+.slide-frame.v5 section .lead-light { font-size: 32px; line-height: 1.45; color: #F4F1EA; }
+.slide-frame.v5 section .body { font-size: 27px; line-height: 1.45; color: #3C4149; }
+.slide-frame.v5 section .note { font-size: 24px; line-height: 1.4; color: #6B7280; }
+.slide-frame.v5 section .pageno { position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: #6B7280; }
+.slide-frame.v5 section .row { display: flex; flex-direction: row; gap: 24px; }
+.slide-frame.v5 section .col { display: flex; flex-direction: column; gap: 16px; }
+.slide-frame.v5 section .grow { flex: 1; }
+.slide-frame.v5 section .tbl { display: flex; flex-direction: column; }
+.slide-frame.v5 section .tr { display: flex; flex-direction: row; border-bottom: 1px solid #D9D3C4; }
+.slide-frame.v5 section .tr-hd { display: flex; flex-direction: row; background: #E9E4D8; }
+.slide-frame.v5 section .tr-alt { display: flex; flex-direction: row; border-bottom: 1px solid #D9D3C4; background: #FBFAF6; }
+.slide-frame.v5 section .th { font-size: 28px; line-height: 1.35; padding: 12px 18px; font-family: 'Paperlogy Bold', Arial, sans-serif; }
+.slide-frame.v5 section .td { font-size: 28px; line-height: 1.35; padding: 14px 18px; }
+.slide-frame.v5 section .td-b { font-size: 28px; line-height: 1.35; padding: 14px 18px; font-family: 'Paperlogy Bold', Arial, sans-serif; }
+.slide-frame.v5 section .card { display: flex; flex-direction: column; gap: 6px; background: #FBFAF6; padding: 20px 26px; border-left: 6px solid #B8222E; }
+.slide-frame.v5 section .card-gold { display: flex; flex-direction: column; gap: 6px; background: #FBFAF6; padding: 20px 26px; border-left: 6px solid #C9A24A; }
+.slide-frame.v5 section .card-dark { display: flex; flex-direction: column; gap: 6px; background: #15171C; padding: 20px 26px; border-radius: 14px; }
+.slide-frame.v5 section .card-plain { display: flex; flex-direction: column; gap: 6px; background: #FBFAF6; padding: 20px 26px; border: 1px solid #D9D3C4; border-radius: 14px; }
+.slide-frame.v5 section .ct { font-size: 27px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #15171C; }
+.slide-frame.v5 section .ct-gold { font-size: 27px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #C9A24A; }
+.slide-frame.v5 section .ct-red { font-size: 27px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #B8222E; }
+.slide-frame.v5 section .cb { font-size: 27px; line-height: 1.45; color: #3C4149; }
+.slide-frame.v5 section .cb-light { font-size: 27px; line-height: 1.45; color: #C9CDD3; }
+.slide-frame.v5 section .big { font-size: 44px; line-height: 1.3; font-family: 'Paperlogy ExtraBold', Arial, sans-serif; }
+.slide-frame.v5 section .node { position: absolute; display: flex; align-items: center; justify-content: center; background: #FBFAF6; border: 3px solid #15171C; border-radius: 12px; }
+.slide-frame.v5 section .node-dark { position: absolute; display: flex; align-items: center; justify-content: center; background: #15171C; border-radius: 12px; }
+.slide-frame.v5 section .node-red { position: absolute; display: flex; align-items: center; justify-content: center; background: #B8222E; border-radius: 12px; }
+.slide-frame.v5 section .node-gray { position: absolute; display: flex; align-items: center; justify-content: center; background: #E9E4D8; border-radius: 12px; }
+.slide-frame.v5 section .nt { font-size: 28px; font-family: 'Paperlogy Bold', Arial, sans-serif; text-align: center; line-height: 1.3; color: #15171C; }
+.slide-frame.v5 section .nt-light { font-size: 28px; font-family: 'Paperlogy Bold', Arial, sans-serif; text-align: center; line-height: 1.3; color: #F4F1EA; }
+.slide-frame.v5 section .lbl { position: absolute; font-size: 24px; color: #6B7280; line-height: 1.35; }
+.slide-frame.v5 section .lbl-c { position: absolute; font-size: 24px; color: #3C4149; line-height: 1.35; text-align: center; }
+.slide-frame.v5 section .shot { object-fit: cover; border-radius: 12px; }
+.slide-frame.v5 section .cap { font-size: 24px; line-height: 1.35; color: #3C4149; }
+.slide-frame.v5 section .cap-light { font-size: 24px; line-height: 1.35; color: #C9CDD3; }
+.slide-frame.v5 section .pill-blue { position: absolute; font-size: 26px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #F4F1EA; background: #2F6DB5; padding: 6px 22px; border-radius: 22px; }
+.slide-frame.v5 section .pill-amber { position: absolute; font-size: 26px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #15171C; background: #E0A52A; padding: 6px 22px; border-radius: 22px; }
+.slide-frame.v5 section .pill-red { position: absolute; font-size: 26px; font-family: 'Paperlogy Bold', Arial, sans-serif; color: #F4F1EA; background: #B8222E; padding: 6px 22px; border-radius: 22px; }
+.slide-frame.v5 section .mini { display: flex; flex-direction: column; gap: 4px; background: #FBFAF6; padding: 16px 22px; border-left: 6px solid #B8222E; }
+.slide-frame.v5 section .mini-dark { display: flex; flex-direction: column; gap: 4px; background: #15171C; padding: 16px 22px; border-radius: 12px; }
+.slide-frame.v5 section .mini-gold { display: flex; flex-direction: column; gap: 4px; background: #FBFAF6; padding: 16px 22px; border-left: 6px solid #C9A24A; }
+</style>
+<script src="../assets/js/deck.js" defer></script>
+</head>
+<body>
+<div class="scroll-root">
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../">장대규</a>
+<nav><a href="../">홈</a><a href="../edgerunners/">Edgerunners</a><a href="../analysis/">역기획서</a><a class="on" href="../essays/">고찰</a><a href="../ai/">AI 활용</a></nav>
+</div></header>
+<main class="wrap">
+
+
+<div class="deck-head" id="top">
+<p class="eyebrow">고찰 · 발표 자료</p>
+<h1>내가 생각하는 게임의 재미, 그리고 중요한 부분</h1>
+<p class="lead">재미를 판단 · 기대 · 피드백의 순환으로 정의하고, 재미가 몰입과 애정으로 쌓이는 구조를 세키로 · 사이버펑크 2077 · 원신 사례로 설명한 발표 자료입니다.</p>
+<div class="deck-tools">
+<button class="btn" type="button" data-present="0">슬라이드 보기</button>
+<span class="small">15장 · 슬라이드를 누르면 크게 보이고, 화살표 키로 넘길 수 있습니다</span>
+</div>
+</div>
+<div class="slides">
+<div class="sec-head" id="part1"><span class="sec-k">01</span><h2>재미있는 게임의 정의와 재미의 원천인 순환</h2></div>
+<div class="slide-item" id="s1">
+<div class="slide-frame v5">
+<section id="cover" class="dark" data-transition="fade" style="padding:128px;justify-content:space-between">
+<img src="../assets/img/limgrave_erdtree.webp" alt="엘든 링 림그레이브에서 황금 나무를 바라보는 장면" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0.45">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#15171C 0%,rgba(21,23,28,0.9) 45%,rgba(21,23,28,0.35) 100%)"></div>
+<div style="position:absolute;left:0;top:0;width:24px;height:1080px;background:#B8222E"></div>
+<div class="col" style="gap:28px;position:relative">
+<p class="eyebrow-gold" style="font-size:28px;letter-spacing:4px">11/16 자유 발표 · 주제 3</p>
+<h1 style="font-family:'Paperlogy ExtraBold', Arial, sans-serif;font-size:96px;font-weight:800;line-height:1.14;color:#F4F1EA">내가 생각하는 게임의 재미,<br>그리고 중요한 부분</h1>
+<p style="font-size:36px;line-height:1.4;color:#C9CDD3">판단 · 기대 · 피드백의 순환 → 재미 → 몰입 → 애정</p>
+</div>
+<div class="row" style="justify-content:space-between;align-items:flex-end;position:relative">
+<div class="col" style="gap:8px">
+<p style="font-size:32px;font-family:'Paperlogy Bold', Arial, sans-serif;color:#F4F1EA">장대규</p>
+<p style="font-size:24px;color:#C9CDD3">레벨 · 전투 디자이너 지망 기획자</p>
+</div>
+<p style="font-size:24px;color:#C9CDD3">2026.11.16</p>
+</div>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">01</span><div class="n-lead"><p>안녕하세요, 레벨과 전투 디자이너를 지망하는 장대규입니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>주제 3번, 제가 생각하는 게임의 재미와 그 안에서 중요하게 보는 부분을 말씀드리겠습니다. 결론부터 말씀드리면, 재미는 판단, 기대, 피드백의 순환에서 나오고, 그 재미가 쌓여 몰입이 되고 애정이 된다는 것입니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s2">
+<div class="slide-frame v5">
+<section id="definition" data-transition="fade">
+<div class="head">
+<p class="eyebrow">01 · 재미있는 게임의 정의</p>
+<h2>오래 하는 게임이 곧 재미있는 게임은 아님</h2>
+</div>
+<p class="lead">게임을 하는 이유는 재미. 그러나 플레이 시간 ≠ 재미</p>
+<div class="tbl">
+<div class="tr-hd"><p class="th" style="width:24%">구분</p><p class="th" style="width:76%">내용</p></div>
+<div class="tr"><p class="td-b" style="width:24%">숙제형 플레이</p><p class="td" style="width:76%">의무로 하는 반복 (출석 · 일일 과제).<br>재미 &lt; 피로</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%">매몰비용 플레이</p><p class="td" style="width:76%">쓴 돈과 시간이 아까워 접지 못함.<br>재미에 대한 기대 없음</p></div>
+</div>
+<p class="note"><b>비고 · 매몰비용</b>: 이미 지불해 되돌릴 수 없는 비용</p>
+<div class="card-dark"><p class="ct-gold">정리</p><p class="lead-light">재미는 플레이 시간이 아니라 플레이 구조에 있습니다.</p></div>
+<p class="pageno">02</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">02</span><div class="n-lead"><p>처음에는 계속하게 되는 게임이 재미있는 게임이라고 생각했습니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>그런데 출석이나 일일 과제를 의무로 도는 경우, 쓴 돈이 아까워서 못 접는 경우는 오래 해도 재미있다고 할 수 없었습니다. 그래서 재미는 플레이 시간이 아니라 플레이 구조에서 찾아야 한다고 정리했습니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s3">
+<div class="slide-frame v5">
+<section id="loop" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 · 재미의 원천</p>
+<h2>재미는 판단 · 기대 · 피드백의 계속적인 순환</h2>
+</div>
+
+<x-connector x1="448" y1="425" x2="548" y2="425" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="848" y1="425" x2="948" y2="425" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1248" y1="425" x2="1348" y2="425" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1498" y1="490" x2="1498" y2="640" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="1498" y1="640" x2="298" y2="640" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="298" y1="640" x2="298" y2="490" head="end" style="color:#6B7280;border-width:3px"></x-connector>
+
+<div class="node-dark" style="left:148px;top:360px;width:300px;height:130px"><p class="nt-light">문제 제기</p></div>
+<div class="node" style="left:548px;top:360px;width:300px;height:130px;border-color:#2F6DB5"><p class="nt"><span style="color:#2F6DB5">판단</span></p></div>
+<div class="node" style="left:948px;top:360px;width:300px;height:130px;border-color:#C98A00"><p class="nt"><span style="color:#C98A00">기대</span></p></div>
+<div class="node" style="left:1348px;top:360px;width:300px;height:130px;border-color:#B8222E"><p class="nt"><span style="color:#B8222E">피드백</span> (보상)</p></div>
+
+<p class="lbl-c" style="left:148px;top:500px;width:300px">할 거리가 주어짐</p>
+<p class="lbl-c" style="left:548px;top:500px;width:300px">어떻게 할지 고름</p>
+<p class="lbl-c" style="left:948px;top:500px;width:300px">결과를 궁금해함</p>
+<p class="lbl-c" style="left:1348px;top:500px;width:300px">결과와 보상을 받음</p>
+<p class="lbl" style="left:700px;top:650px;width:520px;text-align:center">다음 문제 제기로 (순환 1회 = 재미 1회)</p>
+
+<div class="card-dark" style="position:absolute;left:128px;top:724px;width:1664px"><p class="lead-light">순환이 재미를 만듭니다. (재미가 순환을 만드는 것이 아님)</p></div>
+<p class="note" style="position:absolute;left:128px;top:830px;width:1500px"><b>비고 · 코어 루프</b>: 게임에서 반복되는 핵심 행동 순환</p>
+<p class="pageno">03</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">03</span><div class="n-lead"><p>제가 정리한 재미의 원천은 이 순환입니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>게임이 문제를 던지면 플레이어가 판단하고, 결과를 기대하고, 피드백을 받습니다. 처음에는 실패 가능성을 넣었는데, 동물의 숲처럼 실패가 없는 게임도 재미있기 때문에 기대로 바꿨습니다. 이 순환이 한 번 돌 때마다 재미를 느낀다고 봅니다.</p></div></details></div>
+</div>
+<div class="sec-head" id="part2"><span class="sec-k">02</span><h2>판단 · 기대 · 피드백 각 단계와 변화의 조절</h2></div>
+<div class="slide-item" id="s4">
+<div class="slide-frame v5">
+<section id="judge" data-transition="fade">
+<div class="head">
+<p class="eyebrow">03 · <span style="color:#2F6DB5">판단</span></p>
+<h2>판단은 문제 제기에서 시작</h2>
+</div>
+<p class="lead">해결할 문제가 주어질 때 판단이 발생</p>
+<div class="row" style="gap:28px;align-items:flex-start">
+<div class="tbl" style="width:1000px">
+<div class="tr-hd"><p class="th" style="width:24%">문제 유형</p><p class="th" style="width:76%">예시</p></div>
+<div class="tr"><p class="td-b" style="width:24%">적</p><p class="td" style="width:76%">어떻게 상대할 것인가</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%">선택지</p><p class="td" style="width:76%">무기 · 스킬 · 대화</p></div>
+<div class="tr"><p class="td-b" style="width:24%">목표</p><p class="td" style="width:76%">가야 할 곳, 해야 할 일</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%">성장 · 파밍</p><p class="td" style="width:76%">무엇을 모으고 어떻게 강해질 것인가</p></div>
+<div class="tr"><p class="td-b" style="width:24%">스토리 진행</p><p class="td" style="width:76%">다음 이야기를 위한 과제</p></div>
+</div>
+<div class="col grow" style="gap:8px"><img class="shot" src="../assets/img/limgrave_tree_sentinel.webp" alt="엘든 링 림그레이브 초입의 트리 가드와 마주친 장면" style="width:636px;height:358px"><p class="cap">엘든 링 트리 가드 — 싸울지, 돌아갈지</p></div>
+</div>
+<div class="card-dark"><p class="ct-gold">기획자의 과제</p><p class="lead-light">할 거리를 계속 제시합니다.</p></div>
+<p class="pageno">04</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">04</span><div class="n-lead"><p>첫 단계인 판단은 문제가 있어야 생깁니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>적, 선택지, 목표, 성장과 파밍, 스토리 진행 모두 플레이어에게 '무엇을 할지'를 묻는 문제입니다. 그래서 기획자의 첫 과제는 할 거리를 끊기지 않게 제시하는 것이라고 봅니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s5">
+<div class="slide-frame v5">
+<section id="expect" data-transition="fade">
+<div class="head">
+<p class="eyebrow">04 · <span style="color:#C98A00">기대</span></p>
+<h2>기대는 호기심에서 시작</h2>
+</div>
+<p class="lead">판단 뒤에는 결과에 대한 기대가 필요. 실패가 없는 게임에도 기대는 존재 (동물의 숲)</p>
+<div class="row" style="gap:28px;align-items:flex-start">
+<div class="tbl" style="width:980px">
+<div class="tr-hd"><p class="th" style="width:24%">대상</p><p class="th" style="width:76%">호기심</p></div>
+<div class="tr"><p class="td-b" style="width:24%"><span style="color:#C98A00">패턴</span></p><p class="td" style="width:76%">다음 패턴은 무엇인가</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%"><span style="color:#C98A00">장소</span></p><p class="td" style="width:76%">저기 가면 무엇이 있는가</p></div>
+<div class="tr"><p class="td-b" style="width:24%"><span style="color:#C98A00">아이템 · 적</span></p><p class="td" style="width:76%">무엇을 얻고 누구를 만나는가</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%"><span style="color:#C98A00">이야기</span></p><p class="td" style="width:76%">다음 이야기, 인물의 동기</p></div>
+<div class="tr"><p class="td-b" style="width:24%"><span style="color:#C98A00">성장</span></p><p class="td" style="width:76%">얼마나 강해질 수 있는가</p></div>
+</div>
+<div class="col grow" style="gap:8px"><img class="shot" src="../assets/img/limgrave_overlook.webp" alt="엘든 링 림그레이브를 높은 곳에서 내려다본 전경" style="width:656px;height:369px"><p class="cap">엘든 링 — 저기 가면 무엇이 있는가</p></div>
+</div>
+<div class="card-dark"><p class="ct-gold">기획자의 과제</p><p class="lead-light">다음 결과를 궁금하게 만듭니다.</p></div>
+<p class="pageno">05</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">05</span><div class="n-lead"><p>판단을 한 다음에는 결과가 궁금해야 합니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>다음 패턴이 뭘까, 저기 가면 뭐가 있을까, 얼마나 강해질 수 있을까 같은 호기심입니다. 동물의 숲은 실패가 없지만 '뭐가 잡힐까' 하는 기대가 있어서 순환이 돕니다. 그래서 두 번째 과제는 다음 결과를 궁금하게 만드는 것입니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s6">
+<div class="slide-frame v5">
+<section id="feedback" data-transition="fade">
+<div class="head">
+<p class="eyebrow">05 · <span style="color:#B8222E">피드백</span></p>
+<h2>피드백 — 만족과 피로의 저울</h2>
+</div>
+
+<x-connector x1="428" y1="365" x2="540" y2="365" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="860" y1="365" x2="980" y2="320" head="end" style="color:#2E9E5B;border-width:3px"></x-connector>
+<x-connector x1="860" y1="365" x2="980" y2="410" head="end" style="color:#6B7280;border-width:3px"></x-connector>
+
+<div class="node" style="left:128px;top:310px;width:300px;height:110px;border-color:#B8222E"><p class="nt"><span style="color:#B8222E">피드백</span><br>성공 · 실패 · 보상</p></div>
+<x-shape kind="diamond" style="position:absolute;left:540px;top:290px;width:320px;height:150px;background:#FBFAF6;border:3px solid #15171C"></x-shape>
+<p class="nt" style="position:absolute;left:540px;top:345px;width:320px">만족 vs 피로</p>
+<div class="node-dark" style="left:980px;top:280px;width:812px;height:76px"><p class="nt-light">만족 &gt; 피로 → 다음 판단으로 (순환 유지)</p></div>
+<div class="node-gray" style="left:980px;top:372px;width:812px;height:76px"><p class="nt">만족 &lt; 피로 → 이탈</p></div>
+
+<div style="height:196px"></div>
+<p class="body">실패도 피드백. 보상의 만족이 실패 · 피로보다 커야 다음 판단으로 이어짐</p>
+<div class="row" style="gap:28px;align-items:flex-start">
+<div class="tbl" style="width:1080px">
+<div class="tr-hd"><p class="th" style="width:20%">피로의 출처</p><p class="th" style="width:80%">대응</p></div>
+<div class="tr"><p class="td-b" style="width:20%">반복</p><p class="td" style="width:80%">변화 제공 (양은 줄이지 않음)</p></div>
+<div class="tr-alt"><p class="td-b" style="width:20%">막막함</p><p class="td" style="width:80%">튜토리얼 · 보조 수단으로 초반 부담 완화.<br>필요한 막막함(탐험)은 유지</p></div>
+</div>
+<div class="col grow" style="gap:8px"><img class="shot" src="../assets/img/limgrave_map_found.webp" alt="엘든 링에서 지도 조각을 발견한 MAP FOUND 화면" style="width:556px;height:250px"><p class="cap">엘든 링 지도 발견 — 막막함을 더는 보상</p></div>
+</div>
+<p class="pageno">06</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">06</span><div class="n-lead"><p>세 번째 단계인 피드백에는 실패도 포함됩니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>중요한 것은 저울입니다. 보상이 주는 만족이 실패와 피로보다 커야 다음 판단을 기꺼이 합니다. 반대가 되면 이탈합니다. 피로는 반복과 막막함 두 군데서 옵니다. 반복은 양을 줄이는 게 아니라 변화로 풀고, 막막함은 튜토리얼과 보조 수단으로 낮춥니다. 엘든 링이 영체와 전회, 성장으로 허들을 낮춘 것이 그 예입니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s7">
+<div class="slide-frame v5">
+<section id="change" data-transition="fade">
+<div class="head">
+<p class="eyebrow">06 · 변화의 조절</p>
+<h2>변화는 덧붙이지 않고 확장</h2>
+</div>
+<div class="row" style="gap:16px">
+<div class="card-plain grow"><p class="ct" style="color:#6B7280">변화가 너무 적음</p><p class="cb">같은 것의 반복 → 반복 피로</p></div>
+<div class="card-dark grow"><p class="ct-gold">적정한 변화</p><p class="cb-light">배운 것을 활용하는 확장</p></div>
+<div class="card-plain grow"><p class="ct" style="color:#6B7280">변화가 너무 많음</p><p class="cb">새로 배울 것의 누적 → 막막함</p></div>
+</div>
+<div class="card"><p class="ct-red">판단 기준</p><p class="cb">이미 배운 판단이 그대로 쓰이면 확장, 처음부터 다시 배워야 하면 덧붙임</p></div>
+<div class="row" style="gap:16px;align-items:stretch">
+<div class="card-dark" style="width:380px;justify-content:center"><p class="ct-gold">사례 · 세키로</p><p class="cb-light">기반: 튕겨내기 (타이밍 판단)</p></div>
+<div class="card-plain grow" style="flex-direction:row;gap:18px;align-items:center;padding:14px 18px"><img class="shot" src="../assets/img/sekiro_mikiri.webp" alt="세키로에서 위험 찌르기를 간파로 받아 칼을 밟는 장면" style="width:290px;height:163px"><div class="col" style="gap:4px"><p class="ct">危 (위험할 위) 찌르기 → 간파</p><p class="cap">타이밍 판단 + 방향(전방)</p></div></div>
+<div class="card-plain grow" style="flex-direction:row;gap:18px;align-items:center;padding:14px 18px"><img class="shot" src="../assets/img/sekiro_jump.webp" alt="세키로에서 하단 베기를 점프로 넘어 밟는 장면" style="width:290px;height:163px"><div class="col" style="gap:4px"><p class="ct">危 (위험할 위) 하단 베기 → 점프</p><p class="cap">타이밍 판단 + 버튼(점프)</p></div></div>
+</div>
+<p class="pageno">07</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">07</span><div class="n-lead"><p>변화가 너무 적으면 반복 피로가, 너무 많으면 막막함이 옵니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>그 정도를 조절하는 것이 기획자의 역량이라고 생각합니다. 제 기준은 이미 배운 것을 쓰게 하느냐입니다. 세키로는 튕겨내기의 타이밍 판단을 기반으로, 위험 공격에 간파와 점프를 추가합니다. 전혀 새로운 것이 아니라 같은 뿌리에서 확장한 것입니다.</p></div></details></div>
+</div>
+<div class="sec-head" id="part3"><span class="sec-k">03</span><h2>전투와 장르별 사례</h2></div>
+<div class="slide-item" id="s8">
+<div class="slide-frame v5">
+<section id="combat" data-transition="fade">
+<div class="head">
+<p class="eyebrow">07 · 사례</p>
+<h2>전투는 순환의 연속</h2>
+</div>
+<p class="lead">매 순간이 순환 → 높은 몰입</p>
+<div class="row" style="gap:28px;align-items:flex-start">
+<div class="col" style="width:820px;gap:12px">
+<div class="row" style="gap:12px">
+<div class="col" style="gap:6px"><img src="../assets/img/sekiro_deflect.webp" alt="세키로에서 적의 공격을 튕겨내는 순간의 불꽃 이펙트" style="width:404px;height:227px;object-fit:cover;border-radius:10px"><p class="note">튕겨내기 — 소리와 불꽃</p></div>
+<div class="col" style="gap:6px"><img src="../assets/img/sekiro_mark.webp" alt="적 체간이 가득 차 붉은 인살 표식이 뜬 장면" style="width:404px;height:227px;object-fit:cover;border-radius:10px"><p class="note">체간이 가득 차면 인살 표식</p></div>
+</div>
+<div class="card-dark"><p class="ct-gold">정리</p><p class="cb-light">주기가 짧고 촘촘할수록 몰입이 강해집니다.</p></div>
+</div>
+<div class="tbl grow">
+<div class="tr-hd"><p class="th" style="width:24%">단계</p><p class="th" style="width:76%">전투에서의 형태</p></div>
+<div class="tr"><p class="td-b" style="width:24%"><span style="color:#2F6DB5">판단</span></p><p class="td" style="width:76%">막기 · 회피 · 선공 캔슬 중 선택</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%"><span style="color:#C98A00">기대</span></p><p class="td" style="width:76%">다음 패턴, 대응 성공 여부</p></div>
+<div class="tr"><p class="td-b" style="width:24%"><span style="color:#B8222E">피드백</span></p><p class="td" style="width:76%">소리 · 이펙트 · 체간 변화로 즉시 확인</p></div>
+</div>
+</div>
+<p class="pageno">08</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">08</span><div class="n-lead"><p>제가 전투를 좋아하는 이유도 이 구조로 설명됩니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>세키로 전투는 막을지, 피할지, 먼저 쳐서 끊을지를 판단하고, 다음 패턴을 기대하고, 튕겨내는 소리와 불꽃, 체간 게이지로 결과를 바로 확인합니다. 이 순환이 1~2초마다 돌기 때문에 몰입이 강합니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s9">
+<div class="slide-frame v5">
+<section id="genres" data-transition="fade" style="gap:18px">
+<div class="head">
+<p class="eyebrow">08 · 장르별 순환 비교</p>
+<h2>장르는 달라도 같은 순환 구조</h2>
+</div>
+<div class="tbl">
+<div class="tr-hd"><p class="th" style="width:19%">게임</p><p class="th" style="width:27%"><span style="color:#2F6DB5">판단</span></p><p class="th" style="width:27%"><span style="color:#C98A00">기대</span></p><p class="th" style="width:27%"><span style="color:#B8222E">피드백</span></p></div>
+<div class="tr"><p class="td-b" style="width:19%">세키로</p><p class="td" style="width:27%">튕겨내기 타이밍</p><p class="td" style="width:27%">다음 패턴</p><p class="td" style="width:27%">튕겨내기 소리 · 체간</p></div>
+<div class="tr-alt"><p class="td-b" style="width:19%">테트리스</p><p class="td" style="width:27%">블록 배치 위치</p><p class="td" style="width:27%">다음 블록</p><p class="td" style="width:27%">줄 삭제</p></div>
+<div class="tr"><p class="td-b" style="width:19%">동물의 숲</p><p class="td" style="width:27%">낚시 · 채집 장소</p><p class="td" style="width:27%">무엇이 잡히는가</p><p class="td" style="width:27%">도감 · 수집</p></div>
+<div class="tr-alt"><p class="td-b" style="width:19%">엘든 링</p><p class="td" style="width:27%">탐험 경로</p><p class="td" style="width:27%">저기에 무엇이 있는가</p><p class="td" style="width:27%">아이템 · 새 지역</p></div>
+</div>
+<div class="row" style="gap:20px;align-items:flex-start">
+<div class="col" style="gap:6px"><img class="shot" src="../assets/img/sekiro_deflect.webp" alt="세키로에서 공격을 튕겨내는 장면" style="width:360px;height:190px"><p class="cap">세키로 — 초 단위 순환</p></div>
+<div class="col" style="gap:6px"><img class="shot" src="../assets/img/limgrave_overlook.webp" alt="엘든 링 림그레이브 전경" style="width:360px;height:190px"><p class="cap">엘든 링 — 분 단위 순환</p></div>
+<div class="col grow" style="gap:12px">
+<div class="mini"><p class="ct">실패가 없어도 성립</p><p class="cap">동물의 숲 — 기대와 피드백만으로 순환</p></div>
+<div class="mini"><p class="ct">주기는 게임마다 다름</p><p class="cap">전투는 초 단위, 탐험은 분 단위</p></div>
+</div>
+</div>
+<div class="mini-dark"><p class="cb-light">소재는 달라도 판단 · 기대 · 피드백의 구조는 같습니다.</p></div>
+<p class="pageno">09</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">09</span><div class="n-lead"><p>이 구조는 전투에만 해당하지 않습니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>테트리스는 블록을 어디 놓을지 판단하고, 다음 블록을 기대하고, 줄이 지워지는 피드백을 받습니다. 동물의 숲은 실패가 없지만 무엇이 잡힐지 기대하고 도감이 채워지는 피드백이 있습니다. 엘든 링의 탐험도 같습니다. 장르는 달라도 순환 구조는 같다고 봅니다.</p></div></details></div>
+</div>
+<div class="sec-head" id="part4"><span class="sec-k">04</span><h2>재미에서 몰입, 애정으로 쌓이는 구조와 결론</h2></div>
+<div class="slide-item" id="s10">
+<div class="slide-frame v5">
+<section id="ladder" data-transition="fade">
+<div class="head">
+<p class="eyebrow">09 · 재미 → 몰입 → 애정</p>
+<h2>순환이 재미가 되고, 쌓여서 몰입과 애정으로</h2>
+</div>
+
+<x-connector x1="478" y1="700" x2="546" y2="600" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="896" y1="590" x2="964" y2="490" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1314" y1="480" x2="1382" y2="380" head="end" style="color:#15171C;border-width:3px"></x-connector>
+
+<div class="node" style="left:128px;top:640px;width:350px;height:120px"><p class="nt">순환<br><span style="color:#2F6DB5">판단</span> · <span style="color:#C98A00">기대</span> · <span style="color:#B8222E">피드백</span></p></div>
+<div class="node" style="left:546px;top:530px;width:350px;height:120px"><p class="nt">재미</p></div>
+<div class="node-dark" style="left:964px;top:420px;width:350px;height:120px"><p class="nt-light">몰입</p></div>
+<div class="node-red" style="left:1382px;top:310px;width:350px;height:120px"><p class="nt-light">애정</p></div>
+
+<p class="lbl" style="left:546px;top:664px;width:350px">순환이 한 번 돌 때마다</p>
+<p class="lbl" style="left:964px;top:554px;width:350px">재미의 누적</p>
+<p class="lbl" style="left:1382px;top:444px;width:350px">몰입 시간의 누적</p>
+
+<p class="lead" style="position:absolute;left:128px;top:300px;width:760px">재미가 쌓이면 몰입,<br>몰입의 시간이 쌓이면 애정</p>
+<div class="card-dark" style="position:absolute;left:128px;top:800px;width:1664px"><p class="cb-light">방향은 한쪽 — 순환이 재미를 만들고, 몰입과 애정은 그 결과입니다.</p></div>
+<p class="pageno">10</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">10</span><div class="n-lead"><p>여기가 제 생각의 핵심입니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>순환이 돌 때마다 재미를 느끼고, 그 재미가 쌓이면 몰입이 되고, 몰입한 시간이 길어지면 그 게임을 애정하게 됩니다. 몰입이나 애정이 먼저가 아니라, 순환에서 나온 재미가 쌓인 결과라는 점이 중요합니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s11">
+<div class="slide-frame v5">
+<section id="immersion" data-transition="fade">
+<div class="head">
+<p class="eyebrow">10 · 몰입의 두 갈래</p>
+<h2>몰입의 대상은 게임 속 플레이어와 게임 자체</h2>
+</div>
+<div class="row" style="gap:24px;align-items:stretch">
+<div class="card-dark grow" style="gap:12px;padding:30px 32px"><img class="shot" src="../assets/img/ref2077_gorilla.webp" alt="사이버펑크 2077의 고릴라 암즈 사이버웨어를 장착한 1인칭 화면" style="width:736px;height:210px"><p class="ct-gold">게임 속 플레이어에 대한 몰입</p><p class="big" style="color:#F4F1EA">성장 · 숙련</p><p class="cb-light">아바타의 성장 = 대리만족.<br>플레이어 자신의 숙련 포함</p><p class="cb-light">순환과의 연결: <span style="color:#F4F1EA"><b>피드백</b></span>의 누적</p></div>
+<div class="card-plain grow" style="gap:12px;padding:30px 32px"><img class="shot" src="../assets/img/limgrave_arrival.webp" alt="엘든 링 림그레이브에 처음 도착한 장면" style="width:736px;height:210px"><p class="ct-red">게임 자체에 대한 몰입</p><p class="big">내러티브 · 전투 · 탐험</p><p class="cb">세계와 이야기, 규칙에 빠져듦</p><p class="cb">순환과의 연결: <b>판단</b> · <b>기대</b>의 대상</p></div>
+</div>
+<div class="card"><p class="ct">몰입을 제공하는 방식은 게임마다 다름</p><p class="cb">성장 · 서사 · 전투 · 탐험 — 게임마다 몰입을 만드는 길이 다름</p></div>
+<p class="pageno">11</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">11</span><div class="n-lead"><p>몰입은 두 갈래로 나눠 봤습니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>하나는 게임 속 나에 대한 몰입입니다. 캐릭터가 강해지고 제 실력이 느는 데서 오는 대리만족입니다. 다른 하나는 게임 자체에 대한 몰입으로, 이야기, 인물, 전투, 탐험에 빠져드는 것입니다. 게임마다 어느 쪽으로 몰입을 주는지가 다릅니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s12">
+<div class="slide-frame v5">
+<section id="affection" data-transition="fade">
+<div class="head">
+<p class="eyebrow">11 · 애정의 역할과 한계</p>
+<h2>애정은 잠시 머물게 하지만 영구적이지 않음</h2>
+</div>
+<div class="row" style="gap:24px;align-items:stretch">
+<div class="card grow"><p class="ct">역할</p><p class="cb">재미가 없어도 잠시 머무르게 함.<br>떠났다가도 다시 돌아오게 함</p></div>
+<div class="card-gold grow"><p class="ct">한계</p><p class="cb">영구적이지 않음.<br>만족 &lt; 피로가 계속되면 이탈</p></div>
+</div>
+<div class="tbl">
+<div class="tr-hd"><p class="th" style="width:20%">구분</p><p class="th" style="width:40%">애정</p><p class="th" style="width:40%">매몰비용</p></div>
+<div class="tr"><p class="td-b" style="width:20%">머무는 이유</p><p class="td" style="width:40%">다시 재미있어질 것이라는 기대</p><p class="td" style="width:40%">이미 쓴 돈과 시간이 아까움</p></div>
+<div class="tr-alt"><p class="td-b" style="width:20%">기대</p><p class="td" style="width:40%"><span style="color:#B8222E"><b>있음</b></span></p><p class="td" style="width:40%"><span style="color:#6B7280"><b>없음</b></span></p></div>
+</div>
+<div class="card-dark"><p class="lead-light">결국 게임은 재미있어서 해야 합니다.</p></div>
+<p class="pageno">12</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">12</span><div class="n-lead"><p>애정은 당장 재미가 없어도 잠시 머물게 하고, 떠났다가도 다시 돌아오게 합니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>하지만 영구적이지 않습니다. 저는 명조를 300시간 넘게 했지만, 새로운 재미 없이 반복만 남아 피로가 더 커지면서 결국 접었습니다. 매몰비용과의 차이는 기대입니다. 애정은 다시 재미있어질 거라는 기대가 있고, 매몰비용은 기대 없이 아까워서 남는 것입니다. 결국 게임은 재미있어서 해야 합니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s13">
+<div class="slide-frame v5">
+<section id="cyberpunk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">12 · 적용 사례 1 — 사이버펑크 2077</p>
+<h2>같은 임무를 다르게 푸는 선택이 순환의 중심</h2>
+</div>
+
+<x-connector x1="652" y1="470" x2="696" y2="470" head="end" style="color:#15171C;border-width:4px"></x-connector>
+<x-connector x1="1224" y1="470" x2="1268" y2="470" head="end" style="color:#15171C;border-width:4px"></x-connector>
+<x-connector x1="1532" y1="692" x2="1532" y2="712" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="1532" y1="712" x2="388" y2="712" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="388" y1="712" x2="388" y2="692" head="end" style="color:#6B7280;border-width:3px"></x-connector>
+<p class="pill-blue" style="left:128px;top:276px">1 · 판단</p>
+<img class="shot" src="../assets/img/ref2077_cyberdeck.webp" alt="사이버펑크 2077의 사이버덱 메뉴. 퀵핵과 장비를 고르는 화면" style="position:absolute;left:128px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:128px;top:620px;width:520px">어떤 방식으로 풀 것인가<br>해킹 · 잠입 · 정면 돌파, 빌드</p>
+<p class="pill-amber" style="left:700px;top:276px">2 · 기대</p>
+<img class="shot" src="../assets/img/ref2077_katana.webp" alt="카타나를 들고 구역에 진입하는 1인칭 화면" style="position:absolute;left:700px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:700px;top:620px;width:520px">이 방식이 통할 것인가<br>다음 사이버웨어로 가능해질 것</p>
+<p class="pill-red" style="left:1272px;top:276px">3 · 피드백</p>
+<img class="shot" src="../assets/img/ref2077_sandevistan.webp" alt="산데비스탄을 발동해 적을 상대하는 장면" style="position:absolute;left:1272px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:1272px;top:620px;width:520px">고른 방식대로 풀리는 전투<br>성장 · 새 장비</p>
+<p class="lbl" style="left:460px;top:720px;width:1000px;text-align:center">다음 임무로 — 빌드가 달라지면 같은 임무도 다른 판단</p>
+<div class="row" style="position:absolute;left:128px;top:772px;width:1664px;gap:16px;align-items:stretch">
+<div class="mini-dark grow"><p class="ct-gold">몰입 — 두 갈래 모두</p><p class="cap-light">강해지는 V + 나이트 시티 · 인물 서사</p></div>
+<div class="mini grow"><p class="ct">변화 — 확장</p><p class="cap">기존 선택지의 조합으로 푸는 방법이 달라짐</p></div>
+<div class="mini-gold grow"><p class="ct">사다리 — 플레이 약 400시간</p><p class="cap">재미 → 몰입 → 애정으로 쌓인 사례</p></div>
+</div>
+<p class="pageno">13</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">13</span><div class="n-lead"><p>앞의 구조를 제가 오래 한 게임 두 개에 적용해 보겠습니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>첫 번째는 400시간 정도 한 사이버펑크 2077입니다. 판단은 같은 임무를 해킹으로 풀지, 잠입으로 풀지, 정면으로 뚫을지 고르는 것입니다. 그 방식이 통할지 기대하고, 실제로 고른 방식대로 전투가 풀리는 피드백을 받습니다. 임무는 반복되지만 빌드에 따라 푸는 방법이 달라져서 순환이 계속 새로웠습니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s14">
+<div class="slide-frame v5">
+<section id="genshin" data-transition="fade">
+<div class="head">
+<p class="eyebrow">13 · 적용 사례 2 — 원신</p>
+<h2>탐험의 순환, 그리고 라이브 게임이 순환을 유지하는 조건</h2>
+</div>
+
+<x-connector x1="652" y1="470" x2="696" y2="470" head="end" style="color:#15171C;border-width:4px"></x-connector>
+<x-connector x1="1224" y1="470" x2="1268" y2="470" head="end" style="color:#15171C;border-width:4px"></x-connector>
+<x-connector x1="1532" y1="692" x2="1532" y2="712" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="1532" y1="712" x2="388" y2="712" head="none" style="color:#6B7280;border-width:3px"></x-connector>
+<x-connector x1="388" y1="712" x2="388" y2="692" head="end" style="color:#6B7280;border-width:3px"></x-connector>
+<p class="pill-blue" style="left:128px;top:276px">1 · 판단</p>
+<img class="shot" src="../assets/img/genshin_02.webp" alt="원신 몬드 지역 지도. 워프 포인트와 목적지가 표시된 화면" style="position:absolute;left:128px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:128px;top:620px;width:520px">어디로 가서 무엇을 모을 것인가<br>목적지와 경로 선택</p>
+<p class="pill-amber" style="left:700px;top:276px">2 · 기대</p>
+<img class="shot" src="../assets/img/genshin_01.webp" alt="높은 곳에서 내려다본 몬드 평원과 먼 산" style="position:absolute;left:700px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:700px;top:620px;width:520px">저 산 너머에는 무엇이 있는가<br>다음 지역 · 다음 캐릭터</p>
+<p class="pill-red" style="left:1272px;top:276px">3 · 피드백</p>
+<img class="shot" src="../assets/img/genshin_09.webp" alt="바람 신의 눈동자를 발견한 장면과 미니맵" style="position:absolute;left:1272px;top:330px;width:520px;height:280px">
+<p class="cap" style="position:absolute;left:1272px;top:620px;width:520px">신의 눈동자 · 상자 · 워프 포인트<br>탐험 보상 → 성장</p>
+<p class="lbl" style="left:460px;top:720px;width:1000px;text-align:center">다음 목적지로 — 전투도 같은 순환 (원소 반응 조합 → 피해 · 이펙트)</p>
+<div class="row" style="position:absolute;left:128px;top:772px;width:1664px;gap:16px;align-items:stretch">
+<div class="mini-dark grow"><p class="ct-gold">변화 — 확장</p><p class="cap-light">새 캐릭터 · 원소가 기존 반응 체계를 넓힘</p></div>
+<div class="mini grow"><p class="ct">피로의 위험 — 숙제형 플레이</p><p class="cap">일일 의뢰 · 반복 파밍 (02쪽)</p></div>
+<div class="mini-gold grow"><p class="ct">라이브 게임의 조건</p><p class="cap">새 지역 · 새 이야기로 기대를 계속 공급</p></div>
+</div>
+<p class="pageno">14</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">14</span><div class="n-lead"><p>두 번째는 원신입니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>원신의 탐험은 지도에서 어디로 갈지 판단하고, 저 너머에 뭐가 있을지 기대하고, 신의 눈동자나 상자, 워프 포인트로 피드백을 받는 순환입니다. 전투도 원소 반응 조합이라는 같은 구조입니다. 다만 라이브 게임이라 일일 의뢰와 반복 파밍이 숙제가 될 위험이 있고, 결말이 없기 때문에 새 지역과 새 이야기로 기대를 계속 공급해야 순환이 유지된다고 봅니다.</p></div></details></div>
+</div>
+<div class="slide-item" id="s15">
+<div class="slide-frame v5">
+<section id="conclusion" class="dark" data-transition="fade">
+<div class="head">
+<p class="eyebrow-gold">14 · 결론</p>
+<h2 style="color:#F4F1EA">기획자로서 중요하게 보는 네 가지</h2>
+</div>
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="col grow" style="gap:8px;background:#1F2229;padding:24px 26px;border-radius:14px;border-top:6px solid #2F6DB5"><p class="ct" style="color:#6FA3E0">1 · 판단</p><p class="cb-light">판단할 문제를 계속 제시</p></div>
+<div class="col grow" style="gap:8px;background:#1F2229;padding:24px 26px;border-radius:14px;border-top:6px solid #C98A00"><p class="ct" style="color:#E0A52A">2 · 기대</p><p class="cb-light">다음 결과를 궁금하게</p></div>
+<div class="col grow" style="gap:8px;background:#1F2229;padding:24px 26px;border-radius:14px;border-top:6px solid #B8222E"><p class="ct" style="color:#E25B66">3 · 피드백</p><p class="cb-light">실패 · 피로보다 큰 보상</p></div>
+<div class="col grow" style="gap:8px;background:#1F2229;padding:24px 26px;border-radius:14px;border-top:6px solid #C9A24A"><p class="ct-gold">4 · 변화</p><p class="cb-light">덧붙이지 않고 확장</p></div>
+</div>
+<div class="col" style="gap:10px;background:#FBFAF6;padding:30px 34px;border-radius:14px"><p class="big" style="color:#15171C">이 순환이 쌓여 재미가 되고, 몰입이 되고, 애정이 됩니다.</p><p class="cb">레벨 = 문제 제기, 전투 = 판단과 피드백의 가장 촘촘한 순환</p></div>
+<p class="pageno">15</p>
+
+</section>
+</div>
+<div class="slide-note"><div class="n-head"><span class="num">15</span><div class="n-lead"><p>정리하면, 기획자로서 제가 중요하게 보는 것은 네 가지입니다.</p></div></div><details class="n-more"><summary>자세히 보기</summary><div class="n-aside"><p>판단할 문제를 계속 주고, 다음 결과를 궁금하게 만들고, 실패와 피로보다 큰 보상을 돌려주고, 변화는 덧붙이지 않고 확장하는 것입니다. 이 순환이 쌓여 재미가 되고, 몰입이 되고, 애정이 된다고 생각합니다. 감사합니다.</p></div></details></div>
+</div>
+</div>
+<nav class="deck-nav"><a href="./">← 고찰 목록</a> <a href="./">고찰 목록 →</a></nav>
+
+</main>
+<footer class="foot"><div class="wrap">© 장대규 · 글꼴: 페이퍼로지(Paperlogy, SIL OFL 1.1)</div></footer>
+</div>
+<div class="present" aria-modal="true" role="dialog">
+<div class="stage"></div>
+<div class="bar"><button class="prev" type="button">← 이전</button><span class="count"></span><button class="next" type="button">다음 →</button><button class="close" type="button">닫기 (Esc)</button></div>
+</div>
+</body>
+</html>
