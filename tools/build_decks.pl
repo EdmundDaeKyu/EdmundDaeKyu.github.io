@@ -13,6 +13,8 @@
 # 장마다 아래에 붙는 설명은 src/decks/<덱>/notes/<id>.md에서 온다(형식: tools/NOTES_FORMAT.md).
 # 그 파일이 없으면 슬라이드의 <aside>(발표자 노트)를 한 문단으로 쓴다.
 # /_blob/<id> 그림은 tools/images.tsv에 적힌 assets/img/<이름>.webp로 바꾸고, 짝이 없으면 멈춘다.
+# 그림에 붙은 영상(data-video="/_blob/<id>")은 tools/videos.tsv에 적힌 assets/video/<이름>.mp4로 바꾼다.
+# 페이지에서는 그 그림을 누르면 영상이 재생된다(assets/js/deck.js).
 use strict;
 use warnings;
 use utf8;
@@ -37,6 +39,7 @@ my @DECKS = (
   ['clash',    'study', '클래시로얄 레벨디자인 역기획', '아레나 레벨디자인', '고정된 전장의 대칭과 다리 · 강이 만드는 선택, 엘릭서 비용, 공격 · 방어의 분화를 정리하고 전장 변경안을 제안했습니다.', 'clash_01', '클래시 로얄'],
   # 발표 자료 — 고찰(essays/)에 싣는 덱. 고찰 목록과 홈 카드에 이 순서로 나간다
   ['fun',      'talk',  '내가 생각하는 게임의 재미, 그리고 중요한 부분', '게임의 재미 — 판단 · 기대 · 피드백의 순환', '재미를 판단 · 기대 · 피드백의 순환으로 정의하고, 재미가 몰입과 애정으로 쌓이는 구조를 세키로 · 사이버펑크 2077 · 원신 사례로 설명한 발표 자료입니다.', 'limgrave_erdtree', '발표 자료', '2026.11.16', '순환이 재미가 되고, 쌓여서 몰입과 애정으로'],
+  ['feel',     'talk',  '좋은 전투 손맛의 특징 — 1부', '전투의 손맛 — 세키로와 팬텀 블레이드 제로', '공격 한 번을 휘두름 · 닿음 · 결과의 세 순간으로 나누고, 직접 플레이한 영상을 프레임 단위로 확인해 세키로와 팬텀 블레이드 제로의 손맛을 비교한 발표 자료입니다.', 'feel_sek_cover', '발표 자료', '2026.11', '한땀한땀 쌓아가는 공방과 흐름으로 밀고 들어가는 공방'],
 );
 
 # Edgerunners 묶음(기획서 · 작업 내역)인가. 역기획서('study')와 발표 자료('talk')는 사이트 뿌리 바로 아래 폴더로 나간다
@@ -168,6 +171,17 @@ for my $line (split /\n/, slurp("$root/tools/images.tsv")) {
   $img{$id} = $name;
 }
 
+# ── 영상 짝 ──
+
+my %vid;
+if (-e "$root/tools/videos.tsv") {
+  for my $line (split /\n/, slurp("$root/tools/videos.tsv")) {
+    next if $line =~ /^\s*(#|$)/;
+    my ($id, $name) = split /\t/, $line;
+    $vid{$id} = $name;
+  }
+}
+
 # 형식 v5 덱은 꾸밈을 클래스로 적고 src/decks/<덱>/deck.css에 둔다.
 # 사이트 스타일(.card · .eyebrow 등)과 섞이지 않게 선택자를 .slide-frame.v5 안으로 좁혀 페이지 머리에 싣는다.
 sub scoped_css {
@@ -176,7 +190,7 @@ sub scoped_css {
   my $out = <<'CSS';
 .slide-frame.v5 section .card { border: 0; border-radius: 0; overflow: visible; }
 .slide-frame.v5 section .eyebrow { text-transform: none; }
-.slide-frame.v5 section .shot { background: none; }
+.slide-frame.v5 section .shot { background: none; border-radius: 0; }
 .slide-frame.v5 section h1, .slide-frame.v5 section h2 { font-synthesis: none; }
 CSS
   while ($css =~ /([^{}]+)\{([^{}]*)\}/g) {
@@ -335,6 +349,10 @@ for my $d (@DECKS) {
     my $aside = '';
     if ($html =~ s{<aside>(.*?)</aside>}{}s) { $aside = $1; $aside =~ s/^\s+|\s+$//g; }
     $raw{"$id/$sid"} = $html;
+    $html =~ s{data-video="/_blob/([0-9a-f]{32})"}{
+      if (exists $vid{$1}) { qq(data-video="${up}assets/video/$vid{$1}.mp4") }
+      else { warn "$id/$sid: 영상 짝 없음 $1\n"; $missing++; 'data-video=""' }
+    }ge;
     $html =~ s{/_blob/([0-9a-f]{32})}{
       if (exists $img{$1}) { "${up}assets/img/$img{$1}.webp" }
       else { warn "$id/$sid: 그림 짝 없음 $1\n"; $missing++; "" }
@@ -662,7 +680,7 @@ for my $d (@talk) {
   $tcards .= qq(<a class="card deck-card" href="$d->[0].html">\n<img src="../assets/img/$d->[5].webp" alt="">\n)
     . qq(<div class="body"><span class="num">$d->[6] · $d->[7]</span><h3>$d->[3]</h3><p class="q">$d->[8]</p><p>$d->[4]</p><span class="count">$count{$d->[0]}장</span></div>\n</a>\n);
 }
-my $talks = $tcards eq '' ? '' : qq(<p class="series-label">발표 자료 — 재미를 어떻게 정의하고, 기획자로서 무엇을 중요하게 보는가</p>\n<div class="grid two decks">\n$tcards</div>\n);
+my $talks = $tcards eq '' ? '' : qq(<p class="series-label">발표 자료 — 게임의 재미와 전투의 손맛을 어떻게 정의하고 분석했는가</p>\n<div class="grid two decks">\n$tcards</div>\n);
 spit("$root/essays/index.html", shell(
   title => '장대규 · 고찰',
   desc => '게임 기획 고찰. ' . join(', ', (map { "$_->[2]: $_->[3]" } @ESSAYS), (map { "발표 자료 $_->[3]" } @talk)) . '.',
@@ -700,4 +718,4 @@ HTML
   tail => '',
 ));
 print 'essays/index.html: 고찰 ' . scalar(@ESSAYS) . '편, 발표 자료 ' . scalar(@talk) . "개\n";
-die "짝이 없는 그림 ${missing}개 — tools/images.tsv에 넣을 것\n" if $missing;
+die "짝이 없는 그림 · 영상 ${missing}개 — tools/images.tsv · tools/videos.tsv에 넣을 것\n" if $missing;

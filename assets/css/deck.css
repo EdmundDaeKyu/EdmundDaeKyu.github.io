@@ -72,6 +72,8 @@
   display: flex; flex-direction: column;
 }
 .slide-frame section, .slide-frame section * { box-sizing: border-box; }
+/* 영상이 붙은 그림(data-video)은 누르면 그 자리에서 재생된다 */
+.slide-frame section img[data-video] { cursor: pointer; }
 /* 한글은 어절 단위로 줄을 바꾼다(기본값은 글자 단위라 "찌/른다"처럼 끊긴다) */
 .slide-frame section { word-break: keep-all; overflow-wrap: break-word; }
 /* 형식: display가 없는 div는 세로 flex. display:flex를 직접 적은 div는 브라우저 기본값(가로)을 따른다 */

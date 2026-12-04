@@ -117,6 +117,26 @@
     root.querySelectorAll("x-connector").forEach(drawConnector);
   }
 
+  // 영상 — data-video가 붙은 그림을 누르면 그 자리에서 재생한다(data-video-sound="on"이면 소리도 켠다)
+  const VIDEO = "video, img[data-video]";
+  function playVideo(img) {
+    const video = document.createElement("video");
+    video.src = img.getAttribute("data-video");
+    video.poster = img.currentSrc || img.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.muted = img.getAttribute("data-video-sound") !== "on";
+    video.className = img.className;
+    video.style.cssText = img.style.cssText + ";object-fit:contain;background:#000;cursor:auto;";
+    video.setAttribute("aria-label", img.alt || "영상");
+    img.replaceWith(video);
+    const started = video.play();
+    if (started && started.catch) started.catch(function () {});
+  }
+  function pauseVideos(root) {
+    root.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  }
+
   // ── 발표 모드 ──
   let current = 0;
   function openPresent(index) {
@@ -125,6 +145,7 @@
     if (!layer || items.length === 0) return;
     current = Math.max(0, Math.min(items.length - 1, index));
     const stage = layer.querySelector(".stage");
+    pauseVideos(document);
     stage.innerHTML = "";
     const frame = items[current].querySelector(".slide-frame").cloneNode(true);
     stage.appendChild(frame);
@@ -146,7 +167,9 @@
   }
   function closePresent() {
     const layer = document.querySelector(".present");
-    if (layer) layer.classList.remove("on");
+    if (!layer) return;
+    pauseVideos(layer);
+    layer.classList.remove("on");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -168,13 +191,19 @@
     });
     document.querySelectorAll(".slides .slide-frame").forEach(function (frame, i) {
       frame.style.cursor = "zoom-in";
-      frame.addEventListener("click", function () { openPresent(i); });
+      frame.addEventListener("click", function (e) { if (!e.target.closest(VIDEO)) openPresent(i); });
+    });
+    // 영상 그림은 목록에서도, 발표 모드에서도 누르면 재생한다(슬라이드 넘김보다 먼저)
+    document.addEventListener("click", function (e) {
+      const img = e.target.closest && e.target.closest("img[data-video]");
+      if (img && img.getAttribute("data-video")) playVideo(img);
     });
     if (layer) {
       layer.querySelector(".prev").addEventListener("click", function () { openPresent(current - 1); });
       layer.querySelector(".next").addEventListener("click", function () { openPresent(current + 1); });
       layer.querySelector(".close").addEventListener("click", closePresent);
       layer.querySelector(".stage").addEventListener("click", function (e) {
+        if (e.target.closest(VIDEO)) return;
         const half = window.innerWidth / 2;
         openPresent(e.clientX > half ? current + 1 : current - 1);
       });
