@@ -234,10 +234,10 @@ sub tabs {
   return '<nav class="tabs">' . join('', map { '<a' . ($_->[0] eq $on ? ' class="on"' : '') . qq( href="$_->[1]">$_->[2]</a>) } @t) . '</nav>';
 }
 
-# 머리 메뉴. $on은 'edgerunners' 또는 'analysis'
+# 머리 메뉴. $on은 'edgerunners' 또는 'analysis' (전투 combat/ 페이지는 손으로 쓴 것이라 메뉴를 거기서도 고친다)
 sub site_nav {
   my ($up, $on) = @_;
-  my @m = (['home', '', '홈'], ['edgerunners', 'edgerunners/', 'Edgerunners'], ['analysis', 'analysis/', '역기획서'], ['essays', 'essays/', '고찰'], ['ai', 'ai/', 'AI 활용']);
+  my @m = (['home', '', '홈'], ['edgerunners', 'edgerunners/', 'Edgerunners'], ['combat', 'combat/', '전투'], ['analysis', 'analysis/', '역기획서'], ['essays', 'essays/', '고찰'], ['ai', 'ai/', 'AI 활용']);
   return '<nav>' . join('', map { '<a' . ($_->[0] eq $on ? ' class="on"' : '') . qq( href="$up$_->[1]">$_->[2]</a>) } @m) . '</nav>';
 }
 

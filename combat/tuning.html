@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조정 기록 · 도구 · Edgerunners 보스전 · 장대규</title>
+<meta name="description" content="Edgerunners 보스전의 수치 조정 기록과 도구 — 플레이테스트로 바꾼 수치의 전 → 후와 이유, 엑셀 표에서 게임까지의 데이터 파이프라인, 패턴 검증 도구.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/combat.css">
+</head>
+<body>
+<div class="scroll-root">
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../">장대규</a>
+<nav><a href="../">홈</a><a href="../edgerunners/">Edgerunners</a><a class="on" href="./">전투</a><a href="../analysis/">역기획서</a><a href="../essays/">고찰</a><a href="../ai/">AI 활용</a></nav>
+</div></header>
+
+<main class="wrap">
+<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a class="on" href="tuning.html">조정 기록 · 도구</a></nav>
+
+<section class="cb-head">
+<div>
+<p class="eyebrow">Edgerunners 보스전 · 조정 기록 · 도구</p>
+<h1>플레이테스트로 바꾼 수치 <span class="wip">진행 중</span></h1>
+<p class="lead">수치를 바꿀 때마다 <b>날짜 · 항목 · 전 → 후 · 이유 · 결과</b>를 한 줄씩 기록합니다. 지난 줄은 고치지 않고 새 줄을 쌓습니다.<br>수치는 엑셀 표 하나에서만 관리하고, 표에서 게임까지는 도구로 옮깁니다.</p>
+</div>
+<p class="notice">아래의 ‘후’ 값은 확정값이 아니라 2026.12.17 기준 <b>현재 튜닝값</b>입니다.</p>
+</section>
+
+<section class="block" id="log">
+<h2>수치 조정 기록 — 대표 사례</h2>
+<p class="sub">직접 플레이한 판단이 원인이 된 변경입니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>날짜</th><th>항목</th><th>전 → 후</th><th>이유</th></tr>
+<tr><td class="nw">2026.10.27</td><td>플레이어 이동 속도</td><td class="nw">5.25 → 4.2 m/s</td><td>원작은 빠른 탑다운 로그라이트라 그 속도가 맞았습니다.<br>3인칭 보스전은 타이밍과 템포 조절이 중요한 액션이라 낮췄습니다.</td></tr>
+<tr><td class="nw">2026.10.27</td><td>보스가 무너지기 전 받는 피해 감소</td><td class="nw">70% → 50%</td><td>무기를 카타나 · 리볼버로 고정하면 원작의 보호 규칙이 대부분 필요 없다고 판단했습니다.<br>1초 피해 상한 규칙도 함께 없앴습니다.</td></tr>
+<tr><td class="nw">2026.11.01</td><td>보스 공격 프레임</td><td class="nw">원작 × 0.5</td><td>원작의 속도로는 콤보가 단순해 핵앤슬래시에 가까웠습니다.<br>연타를 패리로 받는 전투에 맞게 전체를 절반으로 줄였습니다.</td></tr>
+<tr><td class="nw">2026.11.11 – 12</td><td>보스의 쳐내기</td><td>없음 → 3번 맞고 쳐낸 뒤 반격<br>→ 반격 없음 → 2번 맞고 쳐냄</td><td>보스도 플레이어의 공격을 중간에 한 번씩 막고 쳐내도록 했습니다.<br>반격은 필요 없다고 판단해 빼고, 쳐내는 시점을 앞당겼습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>보스 체간 최대치</td><td class="nw">900 → 1350</td><td>보스가 더 빨리 쳐내도록 바꾼 날, 체간 게이지도 함께 늘리기로 했습니다.</td></tr>
+<tr><td class="nw">2026.11.13</td><td>2페이즈 선딜 배율</td><td class="nw">× 0.7 → × 0.85</td><td>2페이즈가 너무 빨라 대응하기 어려웠습니다.</td></tr>
+<tr><td class="nw">2026.12.15 – 16</td><td><a href="p18.html">전류 폭발</a>의 성공 판정 시간</td><td class="nw">14 → 24 → 60 → 40f</td><td>짧다는 판단과 여유롭다는 판단 사이를 오가며 좁혔습니다.<br>40f는 임시값입니다.</td></tr>
+</table></div>
+<p class="src-note">패턴별 조정 과정은 <a href="p02.html">3연격</a>, <a href="p18.html">전류 폭발</a>, <a href="sandevistan.html">산데비스탄</a> 페이지에 있습니다.</p>
+</section>
+
+<section class="block" id="pipeline">
+<h2>표 → 데이터 → 게임</h2>
+<p class="sub">수치의 출처는 엑셀 표 하나입니다.</p>
+<div class="flowrow">
+<div><em>수치의 유일한 출처</em><b>엑셀 표</b><span>패턴 · 단계 · 보스 공통 · 플레이어 기준값 · 플레이어 공격 시트</span></div>
+<i aria-hidden="true">→</i>
+<div><em>에디터 도구</em><b>표 가져오기</b><span>표의 열 이름이 곧 코드의 필드 이름입니다.</span></div>
+<i aria-hidden="true">→</i>
+<div><em>Unity</em><b>데이터 에셋</b><span>패턴 하나 = 단계 여러 개(선딜 · 활성 · 후딜)</span></div>
+<i aria-hidden="true">→</i>
+<div class="hot"><em>게임</em><b>상태 기계가 재생</b><span>공격 상태 하나가 패턴 데이터를 읽어 실행합니다.</span></div>
+</div>
+<div class="two" style="margin-top:18px">
+<div class="box"><h3>기획자 결정값과 임시값의 구분</h3><p>표에는 값마다 출처를 적습니다. 기획자가 정한 값과 확인 전인 임시값을 구분하고, 임시값은 확인 목록으로 따로 관리합니다.<br>임시값을 남기지 않는 것이 목표입니다(기둥 ④).</p></div>
+<div class="box"><h3>문서도 표에서 생성</h3><p>패턴 목록, 이어 치기, 패턴별 단계 문서는 표에서 자동으로 만듭니다. 표를 고치면 문서를 다시 생성합니다.</p></div>
+</div>
+<!-- 그림 자리 8-1: 엑셀 표 화면 -->
+<figure class="figure slot" data-slot="table" hidden style="margin-top:24px"><img src="../assets/img/combat_tool_table.webp" alt="보스 패턴 수치 표의 단계 시트" loading="lazy"><figcaption>수치 표의 단계 시트입니다. 열 이름이 코드의 필드 이름과 같습니다.</figcaption></figure>
+</section>
+
+<section class="block" id="tools">
+<h2>검증 도구</h2>
+<p class="sub">패턴 하나를 반복해서 보고, 수치가 의도대로 동작하는지 확인하기 위한 도구입니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>도구</th><th>하는 일</th><th>쓰는 때</th></tr>
+<tr><td class="nw">패턴 측정 도구</td><td>패턴을 자동으로 여러 번 실행해 프레임 · 거리 · 적중을 기록합니다.</td><td>수치를 바꾼 뒤 표의 값대로 동작하는지 확인할 때</td></tr>
+<tr><td class="nw">패턴 테스트 창</td><td>고른 패턴만 나오게 합니다.</td><td>한 패턴의 예고와 타이밍을 반복해서 볼 때</td></tr>
+<tr><td class="nw">클립 보기 창</td><td>애니메이션 클립을 확인합니다.</td><td>패턴에 쓰는 클립의 구간을 볼 때</td></tr>
+<tr><td class="nw">연습 모드 (F3)</td><td>패턴 하나를 반복합니다.</td><td>플레이로 대응 난이도를 판단할 때</td></tr>
+<tr><td class="nw">판정 표시 (F2)</td><td>칼날 판정을 화면에 그립니다.</td><td>그려진 칼과 판정이 일치하는지 볼 때</td></tr>
+<tr><td class="nw">상태 표시 (F1)</td><td>보스의 현재 상태와 프레임을 화면에 띄웁니다.</td><td>보스가 왜 그 행동을 하는지 확인할 때</td></tr>
+</table></div>
+<!-- 그림 자리 8-2: 패턴 테스트 창 · 연습 모드 화면 -->
+<div class="two" style="margin-top:24px" hidden data-slot="tools">
+<figure class="figure"><img src="../assets/img/combat_tool_pattern_test.webp" alt="패턴 테스트 창 화면" loading="lazy"><figcaption>고른 패턴만 나오게 하는 패턴 테스트 창입니다.</figcaption></figure>
+<figure class="figure"><img src="../assets/img/combat_tool_practice.webp" alt="연습 모드 화면" loading="lazy"><figcaption>패턴 하나를 반복하는 연습 모드(F3)입니다.</figcaption></figure>
+</div>
+</section>
+
+<section class="block" id="next">
+<h2>남은 기록 작업</h2>
+<p class="sub">아직 하지 않은 것입니다.</p>
+<ul class="list" style="max-width:940px">
+<li>외부 테스터의 플레이테스트 기록</li>
+<li>전투 기획서의 공식 · 예외 상황 · 의존성 · 조정 값 · 합격 기준 장</li>
+<li>확인 전인 임시값을 결정값으로 바꾸는 작업</li>
+</ul>
+</section>
+
+<section class="block">
+<div class="pn">
+<a href="sandevistan.html"><em>← 이전</em><b>산데비스탄 — 강습 · 연격 · 추격</b></a>
+<a class="next" href="./"><em>처음으로 →</em><b>개요</b></a>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">© 장대규 · 글꼴: 페이퍼로지(Paperlogy, SIL OFL 1.1)</div></footer>
+</div>
+</body>
+</html>

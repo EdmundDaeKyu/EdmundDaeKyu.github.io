@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>장대규 · 게임 기획 포트폴리오</title>
-<meta name="description" content="게임 기획 포트폴리오. Edgerunners — 사이버펑크 2077을 탑다운 로그라이트로 재구성한 게임. 리그 오브 레전드 · 엘든 링 · 원신 · 클래시 로얄 역기획서. 프래그마타 · 연운 고찰, 게임의 재미 · 전투의 손맛 발표 자료.">
+<meta name="description" content="게임 기획 포트폴리오. Edgerunners — 사이버펑크 2077을 탑다운 로그라이트로 재구성한 게임. Edgerunners 보스전 — 3인칭 세키로형 공방 보스전 버티컬 슬라이스(Unity). 리그 오브 레전드 · 엘든 링 · 원신 · 클래시 로얄 역기획서. 프래그마타 · 연운 고찰, 게임의 재미 · 전투의 손맛 발표 자료.">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .hero { padding: 88px 0 72px; }
@@ -35,7 +35,11 @@
   @media (max-width: 900px) { .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .studies { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) { .hero { padding: 56px 0 44px; } .hero h1 { font-size: 42px; } }
-  .guide { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 40px; }
+  .guide { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 40px; }
+  .project .shot img.concept { object-position: 50% 30%; }
+  .combat-points { margin-top: 18px; }
+  .combat-points div { display: flex; flex-direction: column; }
+  .combat-points .more-link { margin-top: auto; padding-top: 10px; }
   .guide a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
   .guide a:hover { text-decoration: none; border-color: var(--ink-3); }
   .guide span { font-family: var(--semi); font-size: 13px; color: var(--accent); }
@@ -65,7 +69,7 @@
 <div class="scroll-root">
 <header class="site-head"><div class="wrap">
 <a class="brand" href="./">장대규</a>
-<nav><a class="on" href="./">홈</a><a href="edgerunners/">Edgerunners</a><a href="analysis/">역기획서</a><a href="essays/">고찰</a><a href="ai/">AI 활용</a></nav>
+<nav><a class="on" href="./">홈</a><a href="edgerunners/">Edgerunners</a><a href="combat/">전투</a><a href="analysis/">역기획서</a><a href="essays/">고찰</a><a href="ai/">AI 활용</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -77,9 +81,10 @@
 <nav class="guide" aria-label="포트폴리오 구성">
 <a href="#game"><span>01</span><b>게임</b><em>직접 만든 게임의 재미</em></a>
 <a href="#design"><span>02</span><b>기획 역량</b><em>의도 → 과정 → 결과</em></a>
-<a href="#analysis"><span>03</span><b>역기획서</b><em>출시작 분석과 보완 기획</em></a>
-<a href="#essays"><span>04</span><b>고찰</b><em>레벨 · 월드와 서사</em></a>
-<a href="#ai"><span>05</span><b>AI 활용</b><em>지침과 검증 방식</em></a>
+<a href="#combat"><span>03</span><b>전투</b><em>3인칭 보스전 설계</em></a>
+<a href="#analysis"><span>04</span><b>역기획서</b><em>출시작 분석과 보완 기획</em></a>
+<a href="#essays"><span>05</span><b>고찰</b><em>레벨 · 월드와 서사</em></a>
+<a href="#ai"><span>06</span><b>AI 활용</b><em>지침과 검증 방식</em></a>
 </nav>
 </section>
 
@@ -144,8 +149,29 @@
 <div class="btn-row more"><a class="btn" href="edgerunners/plan/">기획서 전체 보기</a><a class="btn ghost" href="edgerunners/plan/summary.html">기획 요약 보기 · 14장</a><a class="btn ghost" href="edgerunners/log/">작업 내역 보기</a></div>
 </section>
 
+<section class="block" id="combat">
+<p class="sec-no">03 · 전투</p>
+<h2>Edgerunners 보스전</h2>
+<p class="sub">Edgerunners의 최종 보스를 3인칭 세키로형 공방 보스전으로 다시 설계하고 있습니다. 탑다운에서 되던 것이 3인칭에서 무엇이 깨지고, 그것을 어떻게 다시 설계했는지를 정리했습니다.</p>
+<article class="card project">
+<a class="shot" href="combat/"><img class="concept" src="assets/img/combat_char_boss_weapon.webp" alt="직접 그린 보스 기업 히트맨의 컨셉 스케치. 상반신과 땅에 세운 대검을 쥔 도입부 자세" loading="lazy"></a>
+<div class="body">
+<p class="eyebrow">2026.10 – 진행 중 · Unity 6</p>
+<h3>Edgerunners 보스전</h3>
+<p class="muted">보스 ‘기업 히트맨’과의 1:1 보스전 버티컬 슬라이스입니다.<br>공격을 쳐내서(패리) 체간을 무너뜨리고 처형으로 끝냅니다. 미완성이며 수치는 현재 튜닝값입니다.</p>
+<div class="tags"><span>3인칭 액션 · 1:1 보스전</span><span>Unity 6</span><span>전투 규칙 · 보스 AI · 패턴 · 수치</span></div>
+<div class="btn-row"><a class="btn" href="combat/">전투 포폴 보기</a><a class="btn ghost" href="combat/patterns.html">패턴 보기</a></div>
+</div>
+</article>
+<div class="ai-points combat-points">
+<div><b>패리 중심의 대응 체계</b><p>패리를 1차 대응으로, 막기와 회피를 보조로 정했습니다. 체간을 채워 무너뜨린 뒤 처형으로 끝냅니다.</p><a class="more-link" href="combat/rules.html">전투 규칙 →</a></div>
+<div><b>보스 AI — 상태 기계(FSM)</b><p>상태 14개와 패턴 19개입니다. 패턴은 표의 데이터이고, 거리 → 페이즈 → 쿨다운 → 가중치 순서로 고릅니다.</p><a class="more-link" href="combat/boss-ai.html">보스 AI →</a></div>
+<div><b>플레이테스트로 조정한 수치</b><p>수치를 바꿀 때마다 전 → 후와 이유를 기록했습니다. 예고의 성공 판정 시간은 14 → 24 → 60 → 40f로 좁혔습니다.</p><a class="more-link" href="combat/tuning.html">조정 기록 →</a></div>
+</div>
+</section>
+
 <section class="block" id="analysis">
-<p class="sec-no">03 · 역기획서</p>
+<p class="sec-no">04 · 역기획서</p>
 <h2>출시작을 기획자 입장에서 다시 설계</h2>
 <p class="sub">레벨과 시스템이 왜 그 배치와 그 수치인지, 설계 목표에서부터 다시 짚었습니다. 문제가 보이는 구간에는 보완 기획을 붙였습니다.</p>
 <div class="studies">
@@ -159,7 +185,7 @@
 </section>
 
 <section class="block" id="essays">
-<p class="sec-no">04 · 고찰</p>
+<p class="sec-no">05 · 고찰</p>
 <h2>레벨과 월드는 이야기와 맞물리는가</h2>
 <p class="sub">직접 플레이한 게임에서 레벨과 월드가 서사와 어긋나는 지점을 짚고, 바로잡을 방법을 제안한 짧은 글입니다. 연재 「세계의 상태와 서사」로 이어집니다. 게임의 재미를 판단 · 기대 · 피드백의 순환으로 정리한 발표 자료와, 세키로와 팬텀 블레이드 제로의 전투 손맛을 비교한 발표 자료도 함께 실었습니다.</p>
 <div class="cases">
@@ -172,7 +198,7 @@
 </section>
 
 <section class="block" id="ai">
-<p class="sec-no">05 · AI 활용</p>
+<p class="sec-no">06 · AI 활용</p>
 <h2>AI에게 일을 맡기는 방식</h2>
 <p class="sub">세션이 바뀌어도 끊기지 않는 인수인계와, 구현 · 검증을 나눈 교차 검증에 가장 공을 들였습니다.</p>
 <div class="ai-points">

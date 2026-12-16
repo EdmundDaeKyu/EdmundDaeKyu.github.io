@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산데비스탄 · Edgerunners 보스전 · 장대규</title>
+<meta name="description" content="Edgerunners 보스전의 산데비스탄 패턴 — 잔상을 끌며 플레이어의 등 뒤로 돌아가는 강습, 2페이즈의 연격, 도망을 막는 추격과 조정 과정.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/combat.css">
+</head>
+<body>
+<div class="scroll-root">
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../">장대규</a>
+<nav><a href="../">홈</a><a href="../edgerunners/">Edgerunners</a><a class="on" href="./">전투</a><a href="../analysis/">역기획서</a><a href="../essays/">고찰</a><a href="../ai/">AI 활용</a></nav>
+</div></header>
+
+<main class="wrap">
+<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<p class="crumb"><a href="patterns.html">패턴</a> › 산데비스탄</p>
+
+<section class="cb-head" style="padding-top:14px">
+<div>
+<p class="eyebrow">P08 강습 · P17 연격 · P19 추격</p>
+<h1>산데비스탄 — 원작의 정체성</h1>
+<p class="lead">산데비스탄은 사이버펑크 2077에서 가져온 사이버웨어입니다. 원작 게임에서는 일정 시간 주변 시간을 늦추고 사용자만 정상 속도로 움직입니다.<br><a href="../edgerunners/">Edgerunners</a>의 보스가 쓰던 산데비스탄 강습을, 3인칭에서는 <b>잔상을 끌며 플레이어 둘레를 돌아 등 뒤에서 공격하는 패턴</b>으로 옮겼습니다.</p>
+</div>
+<!-- 영상 자리 4: 산데비스탄 강습 · 연격 -->
+<figure class="figure slot" data-slot="sande" hidden><video controls preload="none" src="../assets/video/combat_sande.mp4"></video><figcaption>산데비스탄 강습과 2페이즈의 산데비스탄 연격입니다.</figcaption></figure>
+<p class="notice">프레임 · 거리 · 피해는 2026.12.17 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
+</section>
+
+<section class="block" id="three">
+<h2>세 가지 패턴</h2>
+<p class="sub">같은 이동 방식을 서로 다른 목적에 씁니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>패턴</th><th>페이즈</th><th>발동</th><th>구성</th><th>역할</th></tr>
+<tr><td class="nw">P08 산데비스탄 강습</td><td class="nw">1 · 2</td><td>0 ~ 40m, 쿨다운 8초<br>멀리 있을수록 자주 고릅니다.</td><td>기 모으기 → 산데비스탄 이동 → 도약 찌르기 1번</td><td>거리를 한 번에 좁히고, 플레이어가 돌아서서 받게 합니다.</td></tr>
+<tr><td class="nw">P17 산데비스탄 연격</td><td class="nw">2</td><td>0 ~ 40m, 쿨다운 8초</td><td>베며 통과 3번(9m · 9m · 13.5m) → 도약 찌르기</td><td>2페이즈 전용의 연속 공격입니다.</td></tr>
+<tr><td class="nw">P19 산데비스탄 추격</td><td class="nw">1 · 2</td><td>플레이어가 20m 넘게 멀어지거나 8m 밖에서 2초 동안 버틸 때<br>쿨다운 6초</td><td>산데비스탄 이동 → 반드시 이어 치기(3연격 · 대검 난무 · 4연격 A)</td><td>패턴 고르기를 거치지 않고 바로 발동합니다.<br>플레이어를 지나쳐 달아나는 쪽에 서서 퇴로를 막습니다.</td></tr>
+</table></div>
+</section>
+
+<section class="block" id="p08">
+<h2>P08 산데비스탄 강습의 흐름</h2>
+<p class="sub">이동에는 판정이 없고, 마지막 도약 찌르기에만 판정이 있습니다.</p>
+<div class="flowrow">
+<div><em>1 · 선딜 90f</em><b>기 모으기</b><span>멈춰 서서 기를 모읍니다. 발동을 알리는 예고입니다.</span></div>
+<i aria-hidden="true">→</i>
+<div><em>2 · 판정 없음</em><b>산데비스탄 이동</b><span>잔상을 끌며 플레이어 둘레를 크게 돌아 등 뒤로 갑니다.</span></div>
+<i aria-hidden="true">→</i>
+<div><em>3 · 선딜 102f</em><b>급정지 → 기 모으기</b><span>관성으로 밀리며 멈춘 뒤 다시 기를 모읍니다.</span></div>
+<i aria-hidden="true">→</i>
+<div class="hot"><em>4 · 활성 8f</em><b>박차고 도약 찌르기</b><span>칼날 판정, 피해 120. 후딜은 20f입니다.</span></div>
+</div>
+<h3 class="h3s">대응과 결과</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>대응</th><th>결과</th></tr>
+<tr class="key"><td class="nw">돌아서서 패리 (1차 대응)</td><td>체간 +150<br>모으기 공격이므로 패리하면 보스가 90f 동안 휘청입니다.<br>락온 중이면 플레이어의 몸이 보스를 따라 돕니다.</td></tr>
+<tr><td class="nw">막기</td><td>강력한 공격이라 막으면 가드가 깨집니다.</td></tr>
+<tr><td class="nw">회피</td><td>보스가 멀어지는 쪽으로 회피합니다.</td></tr>
+<tr><td class="nw">실패</td><td>피해 120 (2페이즈는 피해 × 1.3)</td></tr>
+</table></div>
+</section>
+
+<section class="block" id="concept">
+<h2>컨셉 스케치</h2>
+<p class="sub">산데비스탄 잔상과 찌르기 동작, 2페이즈 연출을 직접 그린 구상입니다.</p>
+<figure class="figure"><img src="../assets/img/combat_char_boss_sande.webp" alt="보스의 산데비스탄 잔상, 2페이즈 연출, 웅크렸다가 박차고 나가 찌르는 산데비스탄 찌르기 동작 스케치" loading="lazy"><figcaption>산데비스탄 잔상, 2페이즈 연출, 1 · 2페이즈 공통의 산데비스탄 찌르기. 웅크림 → 박차기 → 찌르기 → 착지의 순서입니다.</figcaption></figure>
+</section>
+
+<section class="block" id="tuning">
+<h2>조정 과정 — P08 강습의 동작과 박자</h2>
+<p class="sub">플레이테스트에서 나온 판단에 따라 이동, 멈춤, 찌르기의 박자를 차례로 고쳤습니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>날짜</th><th>바꾼 것</th><th>이유</th></tr>
+<tr><td class="nw">2026.11.10</td><td>패턴 추가</td><td>잔상과 함께 플레이어의 뒤로 한 번에 곡선을 그리며 돌아가는 공격을 넣기로 했습니다.</td></tr>
+<tr><td class="nw">2026.11.11</td><td>원호로 돌다가 특정 지점에서 플레이어를 향해 직진 돌진 · 찌르기</td><td>찌르는 동작이 더 빨라야 했습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>이동 속도 26 → 36 m/s, 도는 거리 8 → 12m</td><td>더 빠르게, 더 크게 돌도록 했습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>발동 전 기 모으기 추가(선딜 21 → 45f)</td><td>기를 모았다가 발동하도록 했습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>찌르기 직전에 한 박자 멈춤과 박차는 이펙트 추가</td><td>대시 전에 잠깐 멈추고 강하게 박차고 나가는 느낌이 필요했습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>관성 급정지 추가</td><td>달리다 멈출 때 관성으로 밀리는 느낌을 넣었습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>달리는 시간 단축, 멈춤과 기 모으기 연장</td><td>기 모으는 길이를 다른 모으기 공격과 같게 맞췄습니다.</td></tr>
+<tr><td class="nw">2026.11.12</td><td>멀리 구간의 가중치 2000 → 40</td><td>나오지 않는 패턴이 많다는 플레이테스트 판단에 따라 가중치를 다시 나눴습니다.</td></tr>
+</table></div>
+</section>
+
+<section class="block">
+<div class="pn">
+<a href="p18.html"><em>← 이전</em><b>P18 전류 폭발 — 회피 방향 예고</b></a>
+<a class="next" href="tuning.html"><em>다음 →</em><b>조정 기록 · 도구</b></a>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">© 장대규 · 글꼴: 페이퍼로지(Paperlogy, SIL OFL 1.1)</div></footer>
+</div>
+</body>
+</html>

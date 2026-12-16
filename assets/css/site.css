@@ -176,3 +176,7 @@ dialog.lightbox p { color: #E6E8EC; text-align: center; margin-top: 12px; font-s
   .essay-body td:first-child { white-space: normal; }
 }
 @media (max-width: 400px) { .site-head .brand { font-size: 17px; } .site-head nav { gap: 9px; } .site-head nav a { font-size: 13.5px; } }
+/* 메뉴가 여섯 개라 좁은 화면에서는 이름(홈과 같은 곳)을 숨기고, 그래도 넘치면 메뉴만 옆으로 민다 */
+.site-head nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-head nav::-webkit-scrollbar { display: none; }
+@media (max-width: 480px) { .site-head .brand { display: none; } .site-head nav { margin-left: 0; gap: 10px; } .site-head nav a { font-size: 13.5px; } }

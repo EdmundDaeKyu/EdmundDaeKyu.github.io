@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전투 · Edgerunners 보스전 · 장대규</title>
+<meta name="description" content="Edgerunners 보스전 — 탑다운 로그라이트의 최종 보스를 3인칭 세키로형 공방 보스전으로 다시 설계한 Unity 버티컬 슬라이스. 기둥, 대응 체계, 보스 AI, 패턴, 수치 조정 기록.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/combat.css">
+</head>
+<body>
+<div class="scroll-root">
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../">장대규</a>
+<nav><a href="../">홈</a><a href="../edgerunners/">Edgerunners</a><a class="on" href="./">전투</a><a href="../analysis/">역기획서</a><a href="../essays/">고찰</a><a href="../ai/">AI 활용</a></nav>
+</div></header>
+
+<main class="wrap">
+<nav class="tabs"><a class="on" href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+
+<section class="cb-head">
+<div>
+<p class="eyebrow">2026.10.27 – 진행 중 · Unity 6</p>
+<h1>Edgerunners 보스전 <span class="wip">진행 중</span></h1>
+<p class="lead">탑다운 로그라이트 <a href="../edgerunners/">Edgerunners</a>의 최종 보스 ‘기업 히트맨’을 3인칭 <b>세키로형 공방 보스전</b> 하나로 다시 설계한 버티컬 슬라이스입니다.<br>보스의 공격을 쳐내서(패리) 체간을 무너뜨리고 처형으로 끝냅니다.</p>
+</div>
+<!-- 영상 자리 1: 전체 한 판(등장 컷신 → 2페이즈 → 처형). 파일을 넣은 뒤 hidden을 지운다 — README "전투 페이지에 영상 · 그림을 넣을 때" -->
+<figure class="figure slot" data-slot="full" hidden><video controls preload="none" src="../assets/video/combat_full.mp4"></video><figcaption>전체 한 판 — 등장 컷신부터 2페이즈, 처형까지. 아레나는 그레이박스이며 전투를 보기 위한 영상입니다.</figcaption></figure>
+<dl class="facts">
+<div><dt>장르 · 시점</dt><dd>3인칭 액션, 1:1 보스전</dd></div>
+<div><dt>엔진</dt><dd>Unity 6 · URP</dd></div>
+<div><dt>플레이어 · 보스</dt><dd>카타나 + 리볼버 · 대검</dd></div>
+<div><dt>참고 게임</dt><dd>세키로, 스텔라 블레이드</dd></div>
+</dl>
+<div class="stats">
+<div><b>19</b><span>보스 패턴</span></div>
+<div><b>14</b><span>보스 AI 상태(FSM)</span></div>
+<div><b>2</b><span>페이즈 · 체력 50%에서 전환</span></div>
+<div><b>92</b><span>효과음</span></div>
+</div>
+<p class="notice"><b>미완성 프로젝트입니다.</b> 보스전은 등장 컷신부터 1페이즈, 2페이즈, 처형까지 플레이됩니다. 수치 조정과 일부 기능이 남아 있고, 레벨 · 탐험은 범위에 넣기로만 정한 상태입니다. 이 섹션의 수치는 모두 2026.12.17 기준 <b>현재 튜닝값</b>입니다.</p>
+</section>
+
+<section class="block" id="question">
+<h2>탑다운에서 3인칭으로 — 깨진 것과 다시 설계한 것</h2>
+<p class="sub cb-sub">이 포트폴리오가 답하려는 질문은 하나입니다. <b>탑다운에서 되던 것이 3인칭에서 무엇이 깨지고, 그것을 어떻게 다시 설계했는가.</b></p>
+<div class="split">
+<figure class="figure"><img src="../assets/img/portfolio_boss.webp" alt="원작 Edgerunners의 탑다운 보스전. 보스가 잔상을 끌며 다가오고 바닥에 주황색 부채꼴 공격 범위가 그려져 있다" loading="lazy"><figcaption>원작 Edgerunners의 보스전(탑다운, Godot). 공격 범위를 바닥에 그려 예고합니다. 3인칭에서는 카메라 뒤와 화면 밖의 바닥 표시가 보이지 않습니다.</figcaption></figure>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>원작(탑다운)</th><th>3인칭에서 다시 정한 것</th><th>이유</th></tr>
+<tr><td>공격 범위를 바닥에 그려 예고</td><td>범위를 화면에 그리지 않습니다.<br>예고는 <em>동작 · 소리 · 섬광</em>으로 합니다.</td><td>3인칭에서는 카메라 뒤나 화면 밖 공격의 바닥 표시가 보이지 않습니다.</td></tr>
+<tr><td>회피(대시 무적) 중심</td><td><em>패리가 1차 대응</em>, 회피는 보조입니다.<br>아슬아슬한 회피만 슬로모션으로 보상합니다.</td><td>모든 보스 공격의 1차 대응을 ‘읽고 쳐내기’로 정했습니다(기둥 ①).</td></tr>
+<tr><td>보스 공격 = 데이터로 정한 도형(부채꼴 · 원)</td><td><em>칼날 판정</em>: 화면에 그려진 칼날이 지나간 자리가 몸에 닿아야 맞습니다.</td><td>부채꼴 판정은 탑다운에서 인디케이터와 애니메이션이 부족해 쓰던 방식입니다.<br>3인칭에서는 그럴 필요가 없습니다.</td></tr>
+<tr><td>체간이 무너지기 전 피해 −70% · 1초 피해 상한</td><td>피해 −50%, 상한 없음</td><td>무기를 카타나 · 리볼버로 고정하면 원작의 보호 규칙이 대부분 필요 없다고 판단했습니다.</td></tr>
+</table></div>
+</div>
+<h3 class="h3s">그 밖에 바꾼 것</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>원작(탑다운)</th><th>3인칭에서 다시 정한 것</th></tr>
+<tr><td>패턴 뒤 제자리 후딜 + 재배치</td><td>패턴 사이에 <em>맴돌기</em>: 다음 패턴의 발동 거리로 넓히거나 좁히며 옆걸음으로 돕니다.</td></tr>
+<tr><td>보스가 칼과 총을 반반 사용</td><td>대검만 사용</td></tr>
+<tr><td>받는 법 셋(평소 · 색 A · 색 B)</td><td>하나 + <span class="danger">危</span> (위험할 위, 막기 · 패리 불가)</td></tr>
+</table></div>
+</section>
+
+<section class="block" id="pillars">
+<h2>기둥 — 판단 기준 네 가지</h2>
+<p class="sub">규칙이 서로 충돌하면 ① &gt; ② &gt; ③ &gt; ④ 순서로 판단합니다.</p>
+<div class="pillars">
+<div><span>①</span><b>쳐내기가 주, 아슬아슬한 회피가 보상</b><p>모든 보스 공격은 ‘읽고 쳐내기’가 1차 대응입니다. 회피는 보조이며 완벽 회피만 슬로모션으로 보상합니다.</p></div>
+<div><span>②</span><b>체간 → 처형이 끝내는 방법</b><p>체력 깎기는 보조입니다. 패리로 체간을 채워 무너뜨리고 처형으로 큰 피해를 넣습니다.</p></div>
+<div><span>③</span><b>연출이 타격감의 반</b><p>히트스톱 · 카메라 · 궤적 · 소리를 수치와 같은 급으로 설계합니다.</p></div>
+<div><span>④</span><b>모든 수치는 기획자가 정한 값</b><p>목표입니다. 현재는 확인 전인 임시값이 남아 있어, 표에서 따로 구분해 관리합니다.</p></div>
+</div>
+<div class="two" style="margin-top:18px">
+<div class="box"><h3>이 게임이 아닌 것</h3><ul>
+<li>스태미나 관리 게임</li>
+<li>거리를 벌리고 쏘기만 해서 이기는 안전 지대</li>
+<li>예고 없이 외워야 하는 패턴</li>
+<li>아트 완성도 경쟁</li>
+</ul></div>
+<div class="box"><h3>목표 감정</h3><p>“읽었다 → 쳐냈다 → 무너뜨렸다”의 3박자입니다.<br>연타를 받아내는 긴장이 처형에서 해소되도록 구성했습니다.</p></div>
+</div>
+</section>
+
+<section class="block" id="loop">
+<h2>핵심 루프</h2>
+<p class="sub">보스가 먼저 오고, 플레이어는 예고를 읽어 받아낸 뒤 틈에 벱니다.</p>
+<div class="flowrow">
+<div><em>1</em><b>예고를 읽는다</b><span>보스가 맴돌다 패턴을 발동합니다. 예고는 동작 · 소리 · 危입니다.</span></div>
+<i aria-hidden="true">→</i>
+<div class="hot"><em>2</em><b>쳐낸다(패리)</b><span>보스 체간이 찹니다. 읽지 못하면 막거나(가드 게이지 소모) 회피합니다.</span></div>
+<i aria-hidden="true">→</i>
+<div><em>3</em><b>틈에 벤다</b><span>후딜에 공격합니다. 체간이 다 차면 보스가 무너집니다.</span></div>
+<i aria-hidden="true">→</i>
+<div><em>4</em><b>처형</b><span>무너진 보스를 처형합니다. 체력 50%에서 2페이즈로 넘어가 패턴이 빨라지고 새 패턴이 열립니다.</span></div>
+</div>
+</section>
+
+<section class="block" id="pages">
+<h2>세부 페이지</h2>
+<p class="sub">항목마다 의도 → 규칙 → 조정 과정 순서로 정리했습니다. 플레이 영상은 녹화하는 대로 항목마다 추가합니다.</p>
+<div class="doors">
+<a href="rules.html"><span>전투 규칙</span><b>대응 체계와 주도권</b><em>패리 · 막기 · 회피 · 처형, 체간, 보스의 쳐내기, 리볼버 견제 규칙, 칼날 판정</em><i>보기 →</i></a>
+<a href="boss-ai.html"><span>보스 AI</span><b>상태 기계(FSM) 14개 상태</b><em>상태와 전이, 패턴 고르기 네 단계, FSM을 고른 이유와 약점</em><i>보기 →</i></a>
+<a href="patterns.html"><span>패턴</span><b>패턴 19개와 대표 패턴</b><em>3연격, 전류 폭발(危), 산데비스탄을 의도 · 규칙 · 조정 과정으로 정리</em><i>보기 →</i></a>
+<a href="tuning.html"><span>조정 기록 · 도구</span><b>플레이테스트로 바꾼 수치</b><em>전 → 후와 이유, 표 → 데이터 → 게임 파이프라인, 검증 도구</em><i>보기 →</i></a>
+</div>
+</section>
+
+<section class="block" id="character">
+<h2>캐릭터 디자인</h2>
+<p class="sub">보스 ‘기업 히트맨’과 플레이어 캐릭터(PC)를 직접 그린 컨셉 스케치입니다. 누르면 크게 볼 수 있습니다.</p>
+<div class="gallery">
+<button type="button" data-full="../assets/img/combat_char_boss_costume.webp"><figure><img src="../assets/img/combat_char_boss_costume.webp" alt="보스 기업 히트맨의 체형 · 복장 · 얼굴 스케치와 색 지정" loading="lazy"></figure><span class="cap"><b>보스 · 기업 히트맨 — 복장과 색</b><span>흰 상의, 검은 바지 · 이너 · 장갑에 노란색 포인트를 넣었습니다. 흰 머리와 금색 눈입니다.</span></span></button>
+<button type="button" data-full="../assets/img/combat_char_boss_weapon.webp"><figure><img src="../assets/img/combat_char_boss_weapon.webp" alt="보스의 상반신 스케치와 땅에 세운 대검을 쥔 도입부 자세" loading="lazy"></figure><span class="cap"><b>보스 — 무기와 도입부 연출</b><span>무기는 대검입니다. 땅에 세운 대검을 쥐고 선 자세는 보스전 도입부 연출 구상입니다.</span></span></button>
+<button type="button" data-full="../assets/img/combat_char_boss_sande.webp"><figure><img src="../assets/img/combat_char_boss_sande.webp" alt="보스의 산데비스탄 잔상, 2페이즈 연출, 산데비스탄 찌르기 동작 스케치" loading="lazy"></figure><span class="cap"><b>보스 — 2페이즈와 산데비스탄</b><span>산데비스탄 잔상, 2페이즈 연출, 1 · 2페이즈 공통의 산데비스탄 찌르기 동작입니다.</span></span></button>
+<button type="button" data-full="../assets/img/combat_char_pc.webp"><figure><img src="../assets/img/combat_char_pc.webp" alt="플레이어 캐릭터의 전신 · 얼굴 스케치. 카타나와 기계 왼팔" loading="lazy"></figure><span class="cap"><b>플레이어 캐릭터(PC)</b><span>주무장은 카타나이고 왼팔은 기계 팔입니다.</span></span></button>
+</div>
+<p class="src-note">캐릭터 모델은 Tripo(생성형 3D)로 제작했습니다.</p>
+</section>
+
+<section class="block" id="role">
+<h2>역할</h2>
+<p class="sub">기획 결정과 판단은 직접 했고, 구현은 AI 코딩 도구로 했습니다. AI에게 일을 맡기는 방식은 <a href="../ai/">AI 활용</a>에 정리했습니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>구분</th><th>내용</th><th>도구</th></tr>
+<tr class="key"><td class="nw">직접 한 것</td><td>방향 · 규칙 · 수치의 결정<br>플레이테스트와 타격감 · 타이밍 판단<br>캐릭터 컨셉 스케치, 캐릭터 모델 제작, 에셋 선정, 레벨 제작</td><td>Unity 6, Tripo(생성형 3D)</td></tr>
+<tr><td class="nw">AI 도구로 한 것</td><td>코드 · 에디터 도구 구현, 문서 정리<br>효과음 생성</td><td>Claude Code, ElevenLabs</td></tr>
+<tr><td class="nw">외부 에셋</td><td>칼 애니메이션, VFX 프리팹, 이동 애니메이션 일부</td><td>Unity 에셋 스토어 팩, Adobe Mixamo</td></tr>
+</table></div>
+</section>
+
+<section class="block" id="status">
+<h2>진행 상태 — 된 것 · 임시인 것 · 아직 없는 것</h2>
+<p class="sub">2026.12.17 기준입니다.</p>
+<div class="three">
+<div class="box done"><p class="tagline">플레이로 동작</p><h3>된 것</h3><ul>
+<li>플레이어: 이동 · 질주 · 8방향 회피 · 완벽 회피 · 콤보 · 막기 · 패리 · 락온 · 조준 사격 · 처형</li>
+<li>보스: 패턴 19개 · 맴돌기 · 이어 치기 · 뒤로 뛰기 · 쳐내기 · 체간 · 무너짐 · 2페이즈 전환 연출 · 등장 컷신 · 죽음</li>
+<li>칼날 판정 · 히트스톱 · 슬로모션 · 카메라 연출 · 칼 궤적 · 잔상 · 효과음 · 전투 HUD · 연습 모드</li>
+</ul></div>
+<div class="box temp"><p class="tagline">현재 튜닝값</p><h3>임시인 것</h3><ul>
+<li>수치의 상당수가 기획자 확인 전입니다. 표에서 기획자 결정값과 임시값을 구분해 둡니다.</li>
+<li>최근 작업인 전류 폭발의 예고 시점 · 성공 판정 시간 · 이펙트와 4연격 A의 어깨 들이받기는 플레이 확인 전입니다.</li>
+<li>스킬 6개는 틀(게이지 · 보스 경직 · 발동 조건)만 남기고 다시 설계할 예정입니다.</li>
+</ul></div>
+<div class="box todo"><p class="tagline">남은 작업</p><h3>아직 없는 것</h3><ul>
+<li>레벨 · 탐험: 범위에 넣기로 정했고 내용은 아직 정하지 않았습니다.</li>
+<li>예고를 피한 뒤의 제압 모션, 잡기 패턴</li>
+<li>아레나 아트: 현재 데모는 회색 그레이박스 원형 아레나입니다.</li>
+<li>클리어 · 사망 화면, 배경음악 · 목소리, 게임패드 지원</li>
+<li>외부 테스터 플레이테스트 기록, 실행 파일(빌드)</li>
+</ul></div>
+</div>
+</section>
+
+<section class="block" id="credit">
+<h2>크레딧</h2>
+<p class="sub">에셋 출처입니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>무엇</th><th>출처</th></tr>
+<tr><td>플레이어 · 보스 캐릭터 모델</td><td>Tripo(생성형 3D)로 제작</td></tr>
+<tr><td>칼 모델 2개, 플레이어 백플립 애니메이션</td><td>프로젝트에서 직접 제작(Blender)</td></tr>
+<tr><td>칼 애니메이션(카타나 · 대검)</td><td>Grruzam “Powerful Sword Pack(Great Sword + Katana)” — Unity 에셋 스토어</td></tr>
+<tr><td>이동 애니메이션 일부</td><td>Adobe Mixamo</td></tr>
+<tr><td>VFX 프리팹 · 빛 텍스처</td><td>Hovl Studio “Sword slashes PRO” — Unity 에셋 스토어</td></tr>
+<tr><td>피 · 바닥 부서짐 · 잔상 · 예고 고리 등</td><td>프로젝트에서 직접 제작(코드로 만든 텍스처 · 메시)</td></tr>
+<tr><td>효과음 92개</td><td>ElevenLabs로 생성 후 후처리</td></tr>
+</table></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">© 장대규 · 글꼴: 페이퍼로지(Paperlogy, SIL OFL 1.1)</div></footer>
+</div>
+
+<dialog class="lightbox" id="lightbox"><img alt=""><p></p></dialog>
+<script>
+  (function () {
+    const box = document.getElementById("lightbox");
+    document.querySelectorAll(".gallery [data-full]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        box.querySelector("img").src = b.getAttribute("data-full");
+        box.querySelector("img").alt = b.querySelector("img").alt;
+        box.querySelector("p").textContent = b.querySelector(".cap b").textContent;
+        box.showModal();
+      });
+    });
+    box.addEventListener("click", function () { box.close(); });
+  })();
+</script>
+</body>
+</html>
