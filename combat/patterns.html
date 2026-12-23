@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>패턴 · Edgerunners 보스전 · 장대규</title>
-<meta name="description" content="Edgerunners 보스전의 보스 패턴 19개 — 선딜 · 활성 · 후딜 구조, 묶음별 목록, 이어 치기, 대표 패턴 3연격 · 전류 폭발 · 산데비스탄.">
+<meta name="description" content="Edgerunners 보스전의 보스 패턴 23개 — 선딜 · 활성 · 후딜 구조, 묶음별 목록, 이어 치기, 대표 패턴 3연격 · 전류 폭발 · 산데비스탄.">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/combat.css">
 </head>
@@ -16,15 +16,15 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 
 <section class="cb-head">
 <div>
 <p class="eyebrow">Edgerunners 보스전 · 패턴</p>
-<h1>보스 패턴 19개 <span class="wip">진행 중</span></h1>
+<h1>보스 패턴 23개 <span class="wip">진행 중</span></h1>
 <p class="lead">보스 ‘기업 히트맨’의 패턴 목록입니다. 패턴은 모두 표의 데이터이고, 단계마다 <b>선딜 → 활성 → 후딜</b>로 이루어집니다.<br>기록이 충분한 대표 패턴 세 가지는 의도 → 규칙 → 조정 과정 순서로 따로 정리했습니다.</p>
 </div>
-<p class="notice">프레임 · 거리 · 피해는 모두 2026.12.17 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
+<p class="notice">프레임 · 거리 · 피해는 모두 2026.12.24 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
 </section>
 
 <section class="block" id="featured">
@@ -32,8 +32,8 @@
 <p class="sub">패턴마다 설계한 의도가 다릅니다.</p>
 <div class="doors three-col">
 <a href="p02.html"><span>P02 · 1페이즈</span><b>3연격 — 패리 입문 리듬</b><em>느린 첫 박자로 예고하고, 지연된 3타로 박자를 바꿉니다. 패리 3번으로 받는 기본 패턴입니다.</em><i>보기 →</i></a>
-<a href="p18.html"><span>P18 · 危</span><b>전류 폭발 — 회피 방향 예고</b><em>막기 · 패리가 불가능한 공격입니다. 색으로 회피 방향을 알리고, 제때 맞는 쪽으로 회피하면 보스가 무력화됩니다.</em><i>보기 →</i></a>
-<a href="sandevistan.html"><span>P08 · P17 · P19</span><b>산데비스탄 — 원작의 정체성</b><em>잔상을 끌며 플레이어 둘레를 돌아 등 뒤에서 공격합니다. 강습 · 연격 · 추격 세 패턴입니다.</em><i>보기 →</i></a>
+<a href="p18.html"><span>P18 · 색 예고</span><b>전류 폭발 — 회피 방향 예고</b><em>막기 · 패리가 불가능한 공격입니다. 색으로 회피 방향을 알리고, 맞게 회피한 뒤 반격하면 보스가 무력화됩니다.</em><i>보기 →</i></a>
+<a href="sandevistan.html"><span>P08 · P17 · P19 · P20</span><b>산데비스탄 — 원작의 정체성</b><em>잔상을 끌며 플레이어 둘레를 돌아 등 뒤에서 공격합니다. 강습 · 연격 · 추격 · 우회 네 패턴입니다.</em><i>보기 →</i></a>
 </div>
 </section>
 
@@ -59,37 +59,50 @@
 <tr><td class="nw">P05 돌아 베기</td><td class="nw">1 · 2</td><td class="nw">0 ~ 3m</td><td>몸을 감았다가 한 바퀴 돌며 벱니다.<br>붙어서 공격하는 플레이어를 떼어 놓습니다.</td></tr>
 <tr><td class="nw">P06 대검 난무</td><td class="nw">1 · 2</td><td class="nw">0 ~ 5m</td><td>끝나면 반드시 다른 패턴으로 이어 칩니다.</td></tr>
 <tr><td class="nw">P16 4연격 A</td><td class="nw">1 · 2</td><td class="nw">0 ~ 4.5m</td><td>첫 타격이 칼이 아니라 어깨 들이받기입니다.</td></tr>
-<tr><td class="nw" rowspan="4">거리 좁히기</td><td class="nw">P07 기습 찌르기</td><td class="nw">1 · 2</td><td class="nw">5 ~ 40m</td><td>멀리서 달려와 찌릅니다.<br>막으면 가드가 깨집니다.</td></tr>
-<tr><td class="nw">P14 쇄도 베기</td><td class="nw">1 · 2</td><td class="nw">3 ~ 15m</td><td>옆으로 한 번 스텝을 밟은 뒤 달려들어 벱니다.</td></tr>
+<tr><td class="nw" rowspan="5">거리 좁히기</td><td class="nw">P07 기습 찌르기</td><td class="nw">1 · 2</td><td class="nw">5 ~ 14m</td><td>기를 모은 뒤 땅을 박차고 날아와 찌릅니다.<br>막으면 가드가 깨집니다.</td></tr>
+<tr><td class="nw">P14 쇄도 베기</td><td class="nw">1 · 2</td><td class="nw">3 ~ 12m</td><td>옆으로 4m를 구른 뒤 플레이어를 5m 지나치며 벱니다.</td></tr>
 <tr><td class="nw"><a href="sandevistan.html">P08 산데비스탄 강습</a></td><td class="nw">1 · 2</td><td class="nw">0 ~ 40m</td><td>잔상을 끌며 플레이어의 등 뒤로 돌아가 공격합니다.<br>쿨다운 8초</td></tr>
-<tr><td class="nw"><a href="sandevistan.html">P19 산데비스탄 추격</a></td><td class="nw">1 · 2</td><td class="nw">조건 발동</td><td>플레이어가 멀리 도망치면 고르기 없이 바로 발동합니다.</td></tr>
-<tr><td class="nw" rowspan="5">2페이즈 전용</td><td class="nw">P09 도약 베기</td><td class="nw">2</td><td class="nw">0 ~ 5m</td><td>도약하며 벱니다.</td></tr>
-<tr><td class="nw">P10 쇄도 내려찍기</td><td class="nw">2</td><td class="nw">5 ~ 40m</td><td>달려와 도약해 내려찍습니다.</td></tr>
+<tr><td class="nw"><a href="sandevistan.html">P19 산데비스탄 추격</a></td><td class="nw">1 · 2</td><td class="nw">제한 없음</td><td>보통 추첨에도 나오고, 플레이어가 멀리 도망치면 추첨 없이 바로 발동합니다.<br>쿨다운 6초</td></tr>
+<tr><td class="nw"><a href="sandevistan.html">P20 산데비스탄 우회</a></td><td class="nw">1 · 2</td><td class="nw">보통 패턴 앞</td><td>보통 패턴을 시작하기 직전 40% 확률로 끼어들어, 반 바퀴 돌아 건너편에서 시작합니다.</td></tr>
+<tr><td class="nw" rowspan="4">2페이즈 전용</td><td class="nw">P09 도약 베기</td><td class="nw">2</td><td class="nw">0 ~ 5m</td><td>도약하며 벱니다.</td></tr>
 <tr><td class="nw">P12 도약 베기 → 모아 돌아 베기</td><td class="nw">2</td><td class="nw">0 ~ 5m</td><td>도약 베기에 모아서 도는 베기를 붙인 2단 패턴입니다.</td></tr>
 <tr><td class="nw">P15 7연격</td><td class="nw">2</td><td class="nw">0 ~ 2m</td><td>여섯 번 벤 뒤 도약 내려찍기로 끝냅니다.</td></tr>
 <tr><td class="nw"><a href="sandevistan.html">P17 산데비스탄 연격</a></td><td class="nw">2</td><td class="nw">0 ~ 40m</td><td>베며 통과를 세 번 한 뒤 찌릅니다.<br>쿨다운 8초</td></tr>
-<tr><td class="nw"><span class="danger">危</span></td><td class="nw"><a href="p18.html">P18 전류 폭발</a></td><td class="nw">1 · 2</td><td class="nw">0 ~ 4.5m</td><td>막기 · 패리가 불가능합니다.<br>색으로 회피 방향을 예고합니다. 쿨다운 8초</td></tr>
+<tr><td class="nw" rowspan="4"><span class="danger">색 예고</span></td><td class="nw"><a href="p18.html">P18 전류 폭발</a></td><td class="nw">1 · 2</td><td class="nw">0 ~ 4.5m</td><td>보라빛, 뒤로 회피합니다.<br>몸 둘레 9m에 전류가 폭발합니다. 쿨다운 8초</td></tr>
+<tr><td class="nw">P22 잡기</td><td class="nw">1 · 2</td><td class="nw">0 ~ 14m</td><td>파란빛, 앞으로 회피합니다.<br>대검을 바닥에 던져 꽂고 맨손으로 달려와 붙잡습니다. 쿨다운 11초</td></tr>
+<tr><td class="nw">P23 대검 투척</td><td class="nw">1 · 2</td><td class="nw">6 ~ 18m</td><td>노란빛, 어느 방향으로든 회피합니다.<br>던진 대검이 돌면서 보스에게 돌아갑니다. 쿨다운 12초</td></tr>
+<tr><td class="nw">P24 대검 투척 → 공중 회수 내려찍기</td><td class="nw">1 · 2</td><td class="nw">6 ~ 14m</td><td>노란빛 두 번입니다. 1타에 맞으면 굳어서 2타까지 맞습니다.<br>1타를 피하면 2타의 성공 판정 시간이 늘어납니다. 쿨다운 12초</td></tr>
 <tr><td class="nw">숨 돌리기</td><td class="nw">P13 숨 고르기</td><td class="nw">1 · 2</td><td class="nw">뒤로 뛴 뒤에만</td><td>뒤로 걸으며 체간을 회복합니다.</td></tr>
 </table></div>
-<p class="src-note">P11 강습 돌아 베기는 가중치를 0으로 두어 현재 나오지 않습니다. 패턴 목록과 단계 표는 수치 표에서 자동으로 만든 문서를 기준으로 옮겼습니다.</p>
+<p class="src-note">P11 강습 돌아 베기와 P21 잡기의 다른 버전은 보류 중이라 현재 나오지 않습니다. P10은 삭제한 번호입니다. 색 예고 공격은 모두 막기 · 패리가 불가능합니다. 패턴 목록과 단계 표는 수치 표에서 자동으로 만든 문서를 기준으로 옮겼습니다.</p>
 </section>
 
 <section class="block" id="followup">
 <h2>이어 치기 — 패턴과 패턴을 바로 잇는 규칙</h2>
-<p class="sub">패턴의 마지막 단계가 끝나면 정해진 확률로 후보 중 하나를 맴돌지 않고 바로 잇습니다. 후보는 같은 확률로 뽑습니다.</p>
+<p class="sub">패턴의 마지막 단계가 끝나면 정해진 확률로 후보 중 하나를 맴돌지 않고 바로 잇습니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>규칙</th><th>1페이즈</th><th>2페이즈</th><th>목적</th></tr>
+<tr><td class="nw">한 번에 이어지는 수</td><td class="nw">최대 3개</td><td class="nw">최대 4개</td><td>2페이즈에서 더 길게 몰아붙입니다.</td></tr>
+<tr><td class="nw">이을 확률</td><td class="nw">아래 표</td><td class="nw">아래 표 + 15%</td><td>2페이즈에서 연계가 더 자주 나옵니다.</td></tr>
+<tr><td class="nw">후보를 뽑는 비율</td><td class="nw">모두 같음</td><td class="nw">모으기 공격은 절반</td><td>2페이즈에서는 연격끼리 이어지는 경우를 늘립니다.</td></tr>
+<tr><td class="nw">마지막 이음</td><td class="nw" colspan="2">모으기 공격만</td><td>플레이어가 끝을 알아보고 공격할 때를 정합니다.</td></tr>
+<tr><td class="nw">같은 패턴 반복</td><td class="nw" colspan="2">이어지는 동안 다시 나오지 않음</td><td>한 가지 대응만 반복하지 않게 합니다.</td></tr>
+</table></div>
+<h3 class="h3s">패턴별 확률과 후보</h3>
 <div class="tbl-wrap"><table class="tbl">
 <tr><th>끝난 패턴</th><th>이어 칠 확률</th><th>이어지는 후보</th></tr>
-<tr><td class="nw">P02 3연격</td><td class="nw">60%</td><td>내려찍기 · 모아 베기 · 돌아 베기</td></tr>
-<tr><td class="nw">P03 4연격</td><td class="nw">50%</td><td>돌아 베기 · 모아 베기</td></tr>
-<tr><td class="nw">P04 내려찍기</td><td class="nw">50%</td><td>모아 베기 · 돌아 베기</td></tr>
-<tr><td class="nw">P06 대검 난무</td><td class="nw">100%</td><td>3연격 · 4연격 · 내려찍기 · 모아 베기 · 돌아 베기 · 도약 베기 → 모아 돌아 베기</td></tr>
-<tr><td class="nw">P07 기습 찌르기</td><td class="nw">50%</td><td>3연격 · 4연격</td></tr>
-<tr><td class="nw">P08 산데비스탄 강습</td><td class="nw">50%</td><td>3연격 · 대검 난무</td></tr>
-<tr><td class="nw">P09 도약 베기</td><td class="nw">50%</td><td>내려찍기 · 3연격 · 모아 베기 · 돌아 베기</td></tr>
-<tr><td class="nw">P10 쇄도 내려찍기</td><td class="nw">60%</td><td>3연격 · 4연격 · 대검 난무 · 돌아 베기 · 도약 베기 · 도약 베기 → 모아 돌아 베기</td></tr>
-<tr><td class="nw">P14 쇄도 베기</td><td class="nw">80%</td><td>3연격 · 4연격 · 대검 난무 · 돌아 베기 · 도약 베기 · 도약 베기 → 모아 돌아 베기</td></tr>
-<tr><td class="nw">P16 4연격 A</td><td class="nw">50%</td><td>돌아 베기 · 모아 베기</td></tr>
-<tr><td class="nw">P19 산데비스탄 추격</td><td class="nw">100%</td><td>3연격 · 대검 난무 · 4연격 A</td></tr>
+<tr><td class="nw">P02 3연격</td><td class="nw">85%</td><td>내려찍기 · 모아 베기 · 돌아 베기 · 4연격 · 대검 난무 · 4연격 A</td></tr>
+<tr><td class="nw">P03 4연격</td><td class="nw">85%</td><td>돌아 베기 · 모아 베기 · 3연격 · 내려찍기 · 대검 난무 · 4연격 A</td></tr>
+<tr><td class="nw">P04 내려찍기</td><td class="nw">70%</td><td>모아 베기 · 돌아 베기 · 3연격 · 4연격 A</td></tr>
+<tr><td class="nw">P06 대검 난무</td><td class="nw">100%</td><td>3연격 · 4연격 · 내려찍기 · 모아 베기 · 돌아 베기 · 도약 베기 · 도약 베기 → 모아 돌아 베기 · 쇄도 베기 · 7연격 · 4연격 A</td></tr>
+<tr><td class="nw">P07 기습 찌르기</td><td class="nw">60%</td><td>3연격 · 4연격 · 대검 난무 · 도약 베기 · 7연격 · 4연격 A</td></tr>
+<tr><td class="nw">P08 산데비스탄 강습</td><td class="nw">70%</td><td>3연격 · 대검 난무 · 도약 베기 · 쇄도 베기 · 7연격 · 4연격 A</td></tr>
+<tr><td class="nw">P09 도약 베기</td><td class="nw">80%</td><td>내려찍기 · 3연격 · 모아 베기 · 돌아 베기 · 대검 난무 · 도약 베기 → 모아 돌아 베기 · 쇄도 베기 · 7연격 · 4연격 A</td></tr>
+<tr><td class="nw">P12 도약 베기 → 모아 돌아 베기</td><td class="nw">40%</td><td>대검 난무 · 도약 베기 · 4연격 A</td></tr>
+<tr><td class="nw">P14 쇄도 베기</td><td class="nw">90%</td><td>3연격 · 4연격 · 대검 난무 · 돌아 베기 · 도약 베기 · 도약 베기 → 모아 돌아 베기 · 7연격 · 4연격 A</td></tr>
+<tr><td class="nw">P15 7연격</td><td class="nw">50%</td><td>돌아 베기 · 도약 베기 → 모아 돌아 베기 · 쇄도 베기 · 4연격 A</td></tr>
+<tr><td class="nw">P16 4연격 A</td><td class="nw">85%</td><td>돌아 베기 · 모아 베기 · 3연격 · 4연격 · 대검 난무 · 도약 베기 · 도약 베기 → 모아 돌아 베기 · 쇄도 베기 · 7연격</td></tr>
+<tr><td class="nw">P19 산데비스탄 추격</td><td class="nw">100%</td><td>3연격 · 대검 난무 · 도약 베기 · 7연격 · 4연격 A</td></tr>
 </table></div>
 <p class="src-note">후보 가운데 현재 페이즈에 나오지 않는 패턴은 빠집니다. 패턴을 고르는 전체 순서는 <a href="boss-ai.html#pick">보스 AI</a>에 있습니다.</p>
 </section>

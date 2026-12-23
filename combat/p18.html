@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P18 전류 폭발 · Edgerunners 보스전 · 장대규</title>
-<meta name="description" content="Edgerunners 보스전의 P18 전류 폭발 — 막기 · 패리가 불가능한 危 공격. 색으로 알리는 회피 방향 예고, 성공 판정 시간, 무력화 보상과 플레이테스트 조정 과정.">
+<meta name="description" content="Edgerunners 보스전의 P18 전류 폭발 — 막기 · 패리가 불가능한 공격. 색으로 알리는 회피 방향 예고, 성공 판정 시간, 무력화 보상과 플레이테스트 조정 과정.">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/combat.css">
 </head>
@@ -16,33 +16,33 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 <p class="crumb"><a href="patterns.html">패턴</a> › P18 전류 폭발</p>
 
 <section class="cb-head" style="padding-top:14px">
 <div>
 <p class="eyebrow">P18 · 1 · 2페이즈 · 발동 거리 0 ~ 4.5m · 쿨다운 8초</p>
-<h1>전류 폭발 — <span class="danger">危</span>와 회피 방향 예고</h1>
-<p class="lead">막기와 패리가 모두 불가능한 <b>危 (위험할 위)</b> 공격입니다. 스텔라 블레이드의 예고 → 회피 → 무력화 구조를 참고했습니다.<br>보스가 길게 기를 모으는 동안 <b>빛의 색으로 회피 방향을 알리고</b>, 제때 맞는 쪽으로 회피하면 보스가 무력화됩니다.</p>
+<h1>전류 폭발 — 색으로 알리는 회피 방향</h1>
+<p class="lead">막기와 패리가 모두 불가능한 공격입니다. 스텔라 블레이드의 예고 → 회피 → 무력화 구조를 참고했습니다.<br>보스가 길게 기를 모으는 동안 <b>빛의 색으로 회피 방향을 알리고</b>, 제때 맞는 쪽으로 회피한 뒤 반격하면 보스가 무력화됩니다.</p>
 </div>
 <!-- 영상 자리 3: 전류 폭발 — 예고 → 뒤로 회피 성공 → 무력화 / 실패해서 맞는 장면 -->
 <figure class="figure slot" data-slot="p18" hidden><video controls preload="none" src="../assets/video/combat_p18.mp4"></video><figcaption>전류 폭발의 예고를 보고 뒤로 회피해 보스를 무력화하는 장면과, 실패해서 맞는 장면입니다.</figcaption></figure>
-<p class="notice"><b>가장 최근에 작업한 패턴입니다.</b> 예고 시점(판정 70f 전)과 성공 판정 시간(40f), 이펙트는 플레이 확인 전의 임시값입니다. 1초는 60f입니다.</p>
+<p class="notice">예고 시점(판정 70f 전)과 성공 판정 시간(40f), 예고 빛의 순서와 소리는 2026.12.24 기준 <b>현재 튜닝값</b>이며 플레이 확인이 남아 있습니다. 1초는 60f입니다.</p>
 </section>
 
 <section class="block" id="intent">
 <h2>의도</h2>
 <p class="sub">패리가 1차 대응인 전투에서, 패리로 받을 수 없는 공격은 회피의 방향과 타이밍을 읽게 합니다.</p>
 <div class="three">
-<div class="box"><p class="tagline">예외 규칙</p><h3>危 — 막기 · 패리 불가</h3><p>대응 수단을 회피 하나로 좁힙니다. 危 예고는 효과음과 함께 나옵니다.</p></div>
-<div class="box"><p class="tagline">읽을 것</p><h3>색이 회피 방향을 알림</h3><p>보라빛은 뒤로 회피, 파란빛은 앞으로 회피입니다. 전류 폭발은 보라빛입니다. 파란빛은 잡기 패턴에 붙일 예정이며 아직 없습니다.</p></div>
-<div class="box"><p class="tagline">보상</p><h3>맞게 피하면 무력화</h3><p>어느 쪽으로 회피해도 공격은 피할 수 있습니다. 보상은 색에 맞는 쪽으로 제때 회피했을 때만 줍니다.</p></div>
+<div class="box"><p class="tagline">예외 규칙</p><h3>막기 · 패리 불가</h3><p>대응 수단을 회피 하나로 좁힙니다. 예고는 효과음과 함께 나옵니다.</p></div>
+<div class="box"><p class="tagline">읽을 것</p><h3>색이 회피 방향을 알림</h3><p>보라빛은 뒤로, 파란빛은 앞으로, 노란빛은 어느 방향으로든 회피합니다. 전류 폭발은 보라빛, 잡기는 파란빛, 대검 투척은 노란빛입니다.</p></div>
+<div class="box"><p class="tagline">보상</p><h3>맞게 피하면 무력화</h3><p>어느 쪽으로 회피해도 공격은 피할 수 있습니다. 보상은 색에 맞는 쪽으로 제때 회피한 뒤 반격까지 이어야 얻습니다.</p></div>
 </div>
 </section>
 
 <section class="block" id="flow">
-<h2>예고의 흐름 — 노랑 → 보라 → 번쩍임</h2>
-<p class="sub">예고 빛은 계속 켜 두지 않고 세 박자로 지나갑니다. 막대의 길이는 프레임 수에 비례합니다.</p>
+<h2>예고의 흐름 — 노란 구체 → 보라빛 → 하얀 번쩍임</h2>
+<p class="sub">바깥의 큰 고리가 조여들고, 고리가 닿는 순간이 회피할 때입니다. 단계마다 소리도 다릅니다. 막대의 길이는 프레임 수에 비례합니다.</p>
 <div class="panel" style="overflow-x:auto">
 <div class="cue-tl" style="min-width:760px">
 <div class="bar"><i class="su" style="flex:160"></i><i class="ac" style="flex:4"></i><i class="re" style="flex:40"></i></div>
@@ -53,14 +53,19 @@
 </div>
 <div class="legend"><span><i class="su"></i>선딜 160f — 기 모으기</span><span><i class="ac"></i>활성 4f — 원 9m, 피해 118</span><span><i class="re"></i>후딜 40f</span><span><i class="win"></i>성공 판정 시간 40f</span></div>
 </div>
+<div class="three" style="margin-top:20px">
+<figure class="figure"><img src="../assets/img/bossplan_cue_yellow.webp" alt="보스 몸 둘레에 노란 구체가 뜨고 바깥에서 보라색 큰 고리가 조여드는 장면" loading="lazy"><figcaption>예고 시작 — 노란 구체와 조여드는 고리</figcaption></figure>
+<figure class="figure"><img src="../assets/img/bossplan_cue_purple.webp" alt="보스 몸 둘레의 고리가 보라색으로 바뀌고 바깥 고리가 가까워진 장면" loading="lazy"><figcaption>방향 — 보라빛은 뒤로 회피</figcaption></figure>
+<figure class="figure"><img src="../assets/img/bossplan_cue_flash.webp" alt="고리가 닿는 순간 빛이 하얗게 터지고 플레이어의 검도 빛나는 장면" loading="lazy"><figcaption>회피할 때 — 하얗게 터지고 검도 빛남</figcaption></figure>
+</div>
 <div class="flowrow" style="margin-top:20px">
 <div><em>1</em><b>기 모으기</b><span>보스가 칼을 모아 쥐고 길게 기를 모읍니다.</span></div>
 <i aria-hidden="true">→</i>
-<div><em>2</em><b>경고음 · 노란빛 → 보라빛</b><span>판정 70f 전에 경고음과 함께 노란빛이 나오고 곧 보라빛으로 바뀝니다.</span></div>
+<div><em>2</em><b>경고음 · 노란빛 → 보라빛</b><span>판정 70f 전에 경고음과 함께 노란 구체가 뜨고 곧 보라빛으로 바뀝니다. 바깥의 큰 고리가 조여들기 시작합니다.</span></div>
 <i aria-hidden="true">→</i>
-<div class="hot"><em>3</em><b>번쩍임 — 회피할 때</b><span>판정 39f 전, 보스와 플레이어의 검이 같이 번쩍입니다. 이때부터 성공 판정 시간 40f가 시작됩니다.</span></div>
+<div class="hot"><em>3</em><b>번쩍임 — 회피할 때</b><span>판정 39f 전, 고리가 닿으며 빛이 하얗게 터지고 플레이어의 검도 번쩍입니다. 짧은 칼 울림 소리와 함께 성공 판정 시간 40f가 시작됩니다.</span></div>
 <i aria-hidden="true">→</i>
-<div><em>4</em><b>판정</b><span>보스가 칼을 치켜드는 순간 몸 둘레에 전류가 터집니다.</span></div>
+<div><em>4</em><b>판정</b><span>보스가 대검을 내려찍는 순간 몸 둘레 9m에 전류가 폭발합니다.</span></div>
 </div>
 </section>
 
@@ -69,7 +74,8 @@
 <p class="sub">성공 여부는 회피를 누른 순간에 가립니다.</p>
 <div class="tbl-wrap"><table class="tbl">
 <tr><th>플레이어의 행동</th><th>결과</th></tr>
-<tr class="key"><td class="nw">검이 번쩍일 때 뒤로 회피</td><td>회피가 백플립으로 바뀌고 성공 신호가 나옵니다.<br>보스는 180f 동안 무력화되고 체간이 150 쌓입니다.</td></tr>
+<tr class="key"><td class="nw">검이 번쩍일 때 뒤로 회피</td><td>회피가 백플립으로 바뀌고 성공 소리가 납니다. 보스는 내려찍은 자세로 버팁니다.<br>이어서 반격을 맞히면 보스가 180f 동안 무력화되고 체간이 150 쌓입니다.</td></tr>
+<tr><td class="nw">회피에 성공했지만 반격하지 않음</td><td>보스가 그대로 일어섭니다. 무력화되지 않습니다.</td></tr>
 <tr><td class="nw">다른 방향으로 회피 · 시점이 어긋난 회피</td><td>무적 시간으로 공격을 피할 수는 있습니다.<br>보상은 없습니다.</td></tr>
 <tr><td class="nw">막기 · 패리</td><td>불가능합니다.</td></tr>
 <tr><td class="nw">실패</td><td>피해 118, 멀리 밀려납니다.</td></tr>
@@ -94,15 +100,15 @@
 <tr><td class="nw">2</td><td>몸을 물들이던 빛 → 보스의 예고 빛과 플레이어 검의 고리</td><td>빛나야 하는 것은 몸이 아니라 인디케이터라고 판단했습니다.</td></tr>
 <tr><td class="nw">3</td><td>계속 켜 두던 빛 → 세 박자(노랑 → 보라 → 번쩍임)</td><td>빛나는 시간이 길어 예고가 늘어졌습니다.<br>번쩍이는 순간에 보스와 플레이어의 검이 함께 반응하도록 했습니다.</td></tr>
 <tr><td class="nw">4</td><td>선과 원반으로 그린 빛 → VFX 팩의 빛 텍스처</td><td>빛의 모양만 바꿨습니다.<br>박자 · 색 · 판정 시간은 그대로 두었습니다.</td></tr>
+<tr><td class="nw">5</td><td>조여드는 큰 고리와 단계별 소리 추가</td><td>색은 방향만 알리고 시점은 알리지 못했습니다.<br>고리가 닿아 하얗게 터지는 순간을 회피할 때로 정하고, 예고 시작 · 회피할 때 · 성공의 소리를 나눴습니다.</td></tr>
 </table></div>
 </section>
 
 <section class="block" id="todo">
 <h2>남은 작업</h2>
-<p class="sub">아직 만들지 않은 부분입니다.</p>
+<p class="sub">아직 하지 않은 것입니다.</p>
 <ul class="list" style="max-width:940px">
-<li>무력화된 보스를 제압하는 전용 모션: 방식을 정하는 중입니다.</li>
-<li>파란빛 예고(앞으로 회피)를 쓰는 잡기 패턴</li>
+<li>처음 보는 플레이어가 색의 뜻을 몇 번 만에 익히는지 확인하는 외부 테스트</li>
 <li>현재의 40f · 70f를 플레이로 확인한 뒤 기획자 결정값으로 바꾸는 작업</li>
 </ul>
 </section>
@@ -110,7 +116,7 @@
 <section class="block">
 <div class="pn">
 <a href="p02.html"><em>← 이전</em><b>P02 3연격 — 패리 입문 리듬</b></a>
-<a class="next" href="sandevistan.html"><em>다음 →</em><b>산데비스탄 — 강습 · 연격 · 추격</b></a>
+<a class="next" href="sandevistan.html"><em>다음 →</em><b>산데비스탄 — 강습 · 연격 · 추격 · 우회</b></a>
 </div>
 </section>
 </main>

@@ -1,0 +1,45 @@
+<section id="ai" data-transition="fade">
+<div class="trk"><p class="trk-i">개요</p><p class="trk-i">전투의 핵심</p><p class="trk-i">캐릭터 디자인</p><p class="trk-on">보스 설계</p><p class="trk-i">결론</p></div>
+<p class="trk-deck">기업 히트맨 보스전 기획서</p>
+<div class="rule-top"></div>
+<div class="head">
+<h2>보스 AI — 거리로 거르고 확률로 고르는 흐름</h2>
+<p class="lead">판단하는 곳은 ‘패턴 고르기’ 한 곳입니다. 상태 16개, 패턴 23개를 데이터로 나눠 관리합니다.</p>
+</div>
+<div style="position:relative;width:1664px;height:400px">
+<div class="node-dark" style="left:0px;top:16px;width:200px;height:104px"><p class="nt-light">패턴이 끝남</p></div>
+<div class="node" style="left:270px;top:16px;width:230px;height:104px"><p class="nt">플레이어가<br>너무 먼가</p></div>
+<div class="node" style="left:604px;top:16px;width:200px;height:104px"><p class="nt">① 거리<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">4.5m · 11m</span></p></div>
+<div class="node" style="left:834px;top:16px;width:200px;height:104px"><p class="nt">② 페이즈<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">1 또는 2</span></p></div>
+<div class="node" style="left:1064px;top:16px;width:200px;height:104px"><p class="nt">③ 쿨다운<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">끝난 것만</span></p></div>
+<div class="node-gray" style="left:1294px;top:16px;width:200px;height:104px"><p class="nt">④ 가중치<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">추첨</span></p></div>
+<div class="node" style="left:1294px;top:226px;width:200px;height:104px"><p class="nt">맴돌기<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">60 ~ 120f</span></p></div>
+<div class="node-red" style="left:934px;top:226px;width:270px;height:104px"><p class="nt-light">공격<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">선딜 → 활성 → 후딜</span></p></div>
+<div class="node-red" style="left:270px;top:226px;width:230px;height:104px"><p class="nt-light">산데비스탄<br>추격</p></div>
+<div class="node" style="left:604px;top:226px;width:240px;height:104px"><p class="nt">이어 치기<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">40 ~ 100% 확률</span></p></div>
+<x-connector x1="200" y1="68" x2="266" y2="68" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="500" y1="68" x2="600" y2="68" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="804" y1="68" x2="830" y2="68" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1034" y1="68" x2="1060" y2="68" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1264" y1="68" x2="1290" y2="68" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1394" y1="120" x2="1394" y2="222" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1294" y1="278" x2="1208" y2="278" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="934" y1="278" x2="848" y2="278" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="385" y1="120" x2="385" y2="222" head="end" style="color:#B8222E;border-width:3px"></x-connector>
+<x-connector x1="724" y1="330" x2="724" y2="366" head="none" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="724" y1="366" x2="1069" y2="366" head="none" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1069" y1="366" x2="1069" y2="334" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<p class="lbl" style="left:510px;top:28px;width:84px">아니요</p><p class="lbl" style="left:400px;top:152px;width:460px">예: 20m 밖, 또는 8m 밖에서 2초</p><p class="lbl" style="left:0;top:134px;width:250px">상태가 끝날 때마다<br>한 번 계산</p><p class="lbl" style="left:1512px;top:244px;width:152px">발동 거리로<br>이동</p><p class="lbl" style="left:1090px;top:350px;width:560px">잇지 않으면 처음부터 다시 고름</p>
+</div>
+<div class="tbl">
+<div class="tr-hd"><p class="th" style="width:24%">규칙</p><p class="th" style="width:76%">설계 목표와 근거</p></div>
+<div class="tr"><p class="td-b" style="width:24%;padding-top:8px;padding-bottom:8px">거리로 먼저 거름</p><p class="td" style="width:76%;padding-top:8px;padding-bottom:8px">플레이어가 서 있는 거리가 다음 패턴의 범위를 정하므로, 거리 조절이 예측 수단이 됩니다.</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%;padding-top:8px;padding-bottom:8px">맴돌기 60 ~ 120f</p><p class="td" style="width:76%;padding-top:8px;padding-bottom:8px">패턴 사이에 숨 돌릴 시간을 주고, 길이를 매번 바꿔 시작 시점을 외울 수 없게 합니다.</p></div>
+<div class="tr"><p class="td-b" style="width:24%;padding-top:8px;padding-bottom:8px">이어 치기의 상한</p><p class="td" style="width:76%;padding-top:8px;padding-bottom:8px">1페이즈는 최대 3연속, 2페이즈는 최대 4연속이며 마지막은 모으기 공격입니다. 그 뒤가 공격할 시간입니다.</p></div>
+<div class="tr-alt"><p class="td-b" style="width:24%;padding-top:8px;padding-bottom:8px">2번 맞으면 쳐냄</p><p class="td" style="width:76%;padding-top:8px;padding-bottom:8px">보스가 플레이어의 연속 공격을 끊어, 평타만으로 주도권을 잡지 못하게 합니다.</p></div>
+</div>
+<div class="rule-bot"></div>
+<p class="ftn">예: 가까이에서 3연격 28, 대검 난무 24, 돌아 베기 20이 남으면 3연격이 나올 확률은 28 ÷ 72 = 39%</p>
+<p class="pageno">12</p>
+<aside>보스는 패턴이 끝날 때마다 다음 패턴을 한 번 고릅니다. 먼저 거리, 그다음 페이즈와 쿨다운으로 거르고, 남은 것 중에서 가중치로 추첨합니다. 거리로 먼저 거르기 때문에 플레이어는 서 있는 위치로 보스의 선택지를 좁힐 수 있습니다. 고른 뒤에는 맴돌며 발동 거리를 맞춥니다. 거리를 20미터 넘게 벌리거나 8미터 밖에서 2초를 버티면 추첨 없이 추격합니다. 패턴이 끝나면 맴돌지 않고 다음 패턴을 바로 잇기도 합니다. 1페이즈는 세 번, 2페이즈는 네 번까지 이어지고, 마지막은 모으기 공격이라 플레이어가 끝을 알아볼 수 있습니다. 구현은 상태 기계 하나이고, 패턴은 표에 줄을 더해 늘립니다.</aside>
+</section>

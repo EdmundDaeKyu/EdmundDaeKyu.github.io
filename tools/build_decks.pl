@@ -5,7 +5,7 @@
 #
 # src/decks/<덱>/deck.json의 order 순서로 slides/<id>.html을 읽어 페이지 하나로 만든다.
 # 기획서 덱은 edgerunners/plan/<덱>.html, 작업 내역 덱은 edgerunners/log/index.html,
-# 역기획서 덱은 analysis/<덱>.html로 나간다. 기획서 목록(edgerunners/plan/index.html)과
+# 역기획서 덱은 analysis/<덱>.html, 보스전 기획서('fight' 묶음)는 combat/plan.html로 나간다. 기획서 목록(edgerunners/plan/index.html)과
 # 역기획서 목록(analysis/index.html)도 여기서 만든다(장 수가 덱과 어긋나지 않게).
 # 고찰(essays/)은 src/essays/<id>.html 본문을 @ESSAYS 순서로 감싸 essays/<id>.html과 목록으로 낸다.
 # 고찰에 싣는 발표 자료 덱('talk' 묶음)은 essays/<덱>.html로 나가고, 고찰 목록에 카드가 붙는다.
@@ -37,6 +37,8 @@ my @DECKS = (
   ['limgrave', 'study', '엘든 링 림그레이브 레벨디자인 기획서', '림그레이브 레벨디자인', '지도 · 밀도 · 시야 · 인식거리의 장단점을 정리하고, 축복의 인도가 만드는 초반 공백과 이탈을 짚어 성장할 곳을 알려 주는 개선안 3가지를 제안했습니다.', 'limgrave_card', '엘든 링'],
   ['genshin',  'study', '원신 몬드 레벨디자인 역기획', '몬드 레벨디자인', '몬드성과 신상을 기준점으로 외곽 보스 · 보상 배치와 정비 · 탐험 순환이 탐험 범위를 넓히는 구조를 정리하고 개선안을 제안했습니다.', 'genshin_01', '원신'],
   ['clash',    'study', '클래시로얄 레벨디자인 역기획', '아레나 레벨디자인', '고정된 전장의 대칭과 다리 · 강이 만드는 선택, 엘릭서 비용, 공격 · 방어의 분화를 정리하고 전장 변경안을 제안했습니다.', 'clash_01', '클래시 로얄'],
+  # 보스전 기획서 — 전투(combat/) 섹션에 싣는 덱. combat/plan.html로 나간다
+  ['bossfight', 'fight', '기업 히트맨 보스전 기획서', '보스전 기획서', '전투의 핵심 구조와 플레이어 대응 체계, 예고, 캐릭터 컨셉과 디자인, 보스 AI와 패턴, 타격 연출을 다룹니다.', 'bossplan_cover'],
   # 발표 자료 — 고찰(essays/)에 싣는 덱. 고찰 목록과 홈 카드에 이 순서로 나간다
   ['fun',      'talk',  '내가 생각하는 게임의 재미, 그리고 중요한 부분', '게임의 재미 — 판단 · 기대 · 피드백의 순환', '재미를 판단 · 기대 · 피드백의 순환으로 정의하고, 재미가 몰입과 애정으로 쌓이는 구조를 세키로 · 사이버펑크 2077 · 원신 사례로 설명한 발표 자료입니다.', 'limgrave_erdtree', '발표 자료', '2026.11.16', '순환이 재미가 되고, 쌓여서 몰입과 애정으로'],
   ['feel',     'talk',  '좋은 전투 손맛의 특징 — 1부', '전투의 손맛 — 세키로와 팬텀 블레이드 제로', '공격 한 번을 휘두름 · 닿음 · 결과의 세 순간으로 나누고, 직접 플레이한 영상을 프레임 단위로 확인해 세키로와 팬텀 블레이드 제로의 손맛을 비교한 발표 자료입니다.', 'feel_sek_cover', '발표 자료', '2026.11', '한땀한땀 쌓아가는 공방과 흐름으로 밀고 들어가는 공방'],
@@ -211,6 +213,7 @@ sub page_path {
   return 'edgerunners/log/index.html' if $d->[1] eq 'log';
   return "analysis/$d->[0].html" if $d->[1] eq 'study';
   return "essays/$d->[0].html" if $d->[1] eq 'talk';
+  return 'combat/plan.html' if $d->[1] eq 'fight';
   return 'edgerunners/plan/index.html' if $d->[0] eq 'overview';  # 기획서 탭을 누르면 개요 기획서가 바로 보인다
   return "edgerunners/plan/$d->[0].html";
 }
@@ -232,6 +235,13 @@ sub tabs {
   my ($on) = @_;
   my @t = (['game', '../', '게임'], ['plan', '../plan/', '기획서'], ['log', '../log/', '작업 내역']);
   return '<nav class="tabs">' . join('', map { '<a' . ($_->[0] eq $on ? ' class="on"' : '') . qq( href="$_->[1]">$_->[2]</a>) } @t) . '</nav>';
+}
+
+# 전투 섹션의 탭. 나머지 여덟 장은 손으로 쓴 페이지라 메뉴를 바꾸면 거기서도 고친다
+sub combat_tabs {
+  my ($on) = @_;
+  my @t = (['', './', '개요'], ['plan', 'plan.html', '기획서'], ['rules', 'rules.html', '전투 규칙'], ['ai', 'boss-ai.html', '보스 AI'], ['patterns', 'patterns.html', '패턴'], ['tuning', 'tuning.html', '조정 기록 · 도구']);
+  return '<nav class="tabs" style="flex-wrap: wrap">' . join('', map { '<a' . ($_->[0] eq $on ? ' class="on"' : '') . qq( href="$_->[1]">$_->[2]</a>) } @t) . '</nav>';
 }
 
 # 머리 메뉴. $on은 'edgerunners' 또는 'analysis' (전투 combat/ 페이지는 손으로 쓴 것이라 메뉴를 거기서도 고친다)
@@ -386,12 +396,12 @@ for my $d (@DECKS) {
 
   my @same = grep { $_->[1] eq $group } @DECKS;
   my ($pos) = grep { $same[$_][0] eq $id } 0 .. $#same;
-  my %first = (plan => '<a href="../">← 게임</a>', log => '<a href="../plan/">← 기획서</a>', study => '<a href="./">← 역기획서 목록</a>', talk => '<a href="./">← 고찰 목록</a>');
-  my %last = (plan => '<a href="../log/">작업 내역 →</a>', log => '<a href="../">게임 →</a>', study => '<a href="./">역기획서 목록 →</a>', talk => '<a href="./">고찰 목록 →</a>');
+  my %first = (plan => '<a href="../">← 게임</a>', log => '<a href="../plan/">← 기획서</a>', study => '<a href="./">← 역기획서 목록</a>', talk => '<a href="./">← 고찰 목록</a>', fight => '<a href="./">← 전투 개요</a>');
+  my %last = (plan => '<a href="../log/">작업 내역 →</a>', log => '<a href="../">게임 →</a>', study => '<a href="./">역기획서 목록 →</a>', talk => '<a href="./">고찰 목록 →</a>', fight => '<a href="rules.html">전투 규칙 →</a>');
   my $prev = $pos > 0 ? '<a href="' . link_to($d, $same[$pos - 1]) . "\">← $same[$pos - 1][2]</a>" : $first{$group};
   my $next = $pos < $#same ? '<a href="' . link_to($d, $same[$pos + 1]) . "\">$same[$pos + 1][2] →</a>" : $last{$group};
-  my $eyebrow = $group eq 'plan' ? 'Edgerunners 기획서' : $group eq 'study' ? "역기획서 · $d->[6]" : $group eq 'talk' ? "고찰 · $d->[6]" : 'Edgerunners';
-  my $site = $group eq 'study' ? '장대규 역기획서' : $group eq 'talk' ? '장대규 고찰' : 'Edgerunners';
+  my $eyebrow = $group eq 'plan' ? 'Edgerunners 기획서' : $group eq 'study' ? "역기획서 · $d->[6]" : $group eq 'talk' ? "고찰 · $d->[6]" : $group eq 'fight' ? 'Edgerunners 보스전 · 기획서' : 'Edgerunners';
+  my $site = $group eq 'study' ? '장대규 역기획서' : $group eq 'talk' ? '장대규 고찰' : $group eq 'fight' ? 'Edgerunners 보스전' : 'Edgerunners';
   my $style = $v5 eq '' ? '' : "<style>\n$v5</style>\n";
   my $body = join("\n", @items);
   my ($open, $close, $pdf) = ('', '', '');
@@ -408,9 +418,9 @@ for my $d (@DECKS) {
     title => "$title · $site",
     desc => "$site $title. $desc",
     up => $up,
-    nav => site_nav($up, $group eq 'study' ? 'analysis' : $group eq 'talk' ? 'essays' : 'edgerunners'),
+    nav => site_nav($up, $group eq 'study' ? 'analysis' : $group eq 'talk' ? 'essays' : $group eq 'fight' ? 'combat' : 'edgerunners'),
     head => qq(<link rel="stylesheet" href="${up}assets/css/deck.css">\n$style<script src="${up}assets/js/deck.js" defer></script>\n),
-    tabs => is_er($group) ? tabs($group) : '',
+    tabs => is_er($group) ? tabs($group) : $group eq 'fight' ? combat_tabs('plan') : '',
     body => <<"HTML",
 $open
 <div class="deck-head" id="top">

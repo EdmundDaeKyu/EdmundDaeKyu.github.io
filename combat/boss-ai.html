@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>보스 AI · Edgerunners 보스전 · 장대규</title>
-<meta name="description" content="Edgerunners 보스전의 보스 AI — 상태 14개의 상태 기계(FSM), 전이와 끼어드는 사건, 패턴 고르기 네 단계, 패턴을 데이터로 다루는 구조, FSM을 고른 이유와 약점.">
+<meta name="description" content="Edgerunners 보스전의 보스 AI — 상태 16개의 상태 기계(FSM), 전이와 끼어드는 사건, 패턴 고르기 네 단계, 패턴을 데이터로 다루는 구조, FSM을 고른 이유와 약점.">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/combat.css">
 </head>
@@ -16,21 +16,21 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a class="on" href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a class="on" href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 
 <section class="cb-head">
 <div>
 <p class="eyebrow">Edgerunners 보스전 · 보스 AI</p>
 <h1>상태 기계(FSM) <span class="wip">진행 중</span></h1>
-<p class="lead">보스는 <b>한 번에 한 가지 상태에만</b> 있습니다. 상태마다 지금 무엇을 하는지와 언제 어디로 넘어가는지가 정해져 있습니다.<br>상태는 14개이고, 다음 행동을 판단하는 곳은 ‘패턴 고르기’ 한 곳입니다.</p>
+<p class="lead">보스는 <b>한 번에 한 가지 상태에만</b> 있습니다. 상태마다 지금 무엇을 하는지와 언제 어디로 넘어가는지가 정해져 있습니다.<br>상태는 16개이고, 다음 행동을 판단하는 곳은 ‘패턴 고르기’ 한 곳입니다.</p>
 </div>
 <div class="stats">
-<div><b>14</b><span>상태</span></div>
-<div><b>19</b><span>패턴 · 공격 상태 1개가 재생</span></div>
+<div><b>16</b><span>상태</span></div>
+<div><b>23</b><span>패턴 · 공격 상태 1개가 재생</span></div>
 <div><b>4</b><span>패턴 고르기 단계</span></div>
 <div><b>60f</b><span>= 1초 · 시간은 프레임으로 셈</span></div>
 </div>
-<p class="notice">수치는 모두 2026.12.17 기준 <b>현재 튜닝값</b>입니다.</p>
+<p class="notice">수치는 모두 2026.12.24 기준 <b>현재 튜닝값</b>입니다.</p>
 </section>
 
 <section class="block" id="loop">
@@ -79,7 +79,7 @@
 </section>
 
 <section class="block" id="states">
-<h2>상태 14개</h2>
+<h2>상태 16개</h2>
 <p class="sub">보스는 늘 이 중 하나에만 있습니다.</p>
 <div class="tbl-wrap"><table class="tbl">
 <tr><th>상태</th><th>하는 일</th><th>끝나면</th><th>이 동안 칼에 맞으면</th></tr>
@@ -91,10 +91,12 @@
 <tr class="key"><td class="nw">공격</td><td>고른 패턴의 단계를 차례로 실행합니다(선딜 → 활성 → 후딜).</td><td>마지막 단계가 끝나면 이어 치기 또는 고르기</td><td>들어가지만 패턴은 끊기지 않음<br>후딜에는 쳐낼 수 있음</td></tr>
 <tr><td class="nw">쳐내기 · 막기</td><td>플레이어의 칼을 쳐내고 36f 동안 막는 자세를 잡습니다.</td><td>고르기</td><td>전부 막힘(피해 0)</td></tr>
 <tr><td class="nw">패리당함</td><td>모으기 공격을 패리당해 90f 동안 휘청입니다.</td><td>고르기</td><td>들어감. 쳐내지 않음(공격할 틈)</td></tr>
-<tr><td class="nw">스킬 경직</td><td>플레이어 스킬에 맞아 그 스킬의 경직 길이만큼 휘청입니다.</td><td>고르기</td><td>들어감. 쳐내지 않음</td></tr>
-<tr><td class="nw">무력화</td><td>회피 방향 예고를 플레이어가 맞는 쪽으로 제때 회피했습니다.<br>180f 동안 틈을 줍니다.</td><td>고르기</td><td>들어감. 쳐내지 않음<br>처형은 불가</td></tr>
-<tr><td class="nw">무너짐</td><td>체간이 다 차서 300f 동안 웅크립니다.</td><td>일어서서 고르기<br>처형 마지막 타격에 맞으면 쓰러짐</td><td>전부 들어감(피해 감소가 풀림)<br>처형 가능</td></tr>
-<tr><td class="nw">쓰러짐</td><td>처형당해 쓰러졌다가 일어납니다.</td><td>바로 공격</td><td>들어가지 않음(무적)</td></tr>
+<tr><td class="nw">스킬 경직</td><td>플레이어의 반격이나 스킬에 맞아 그 기술의 경직 길이만큼 휘청입니다.</td><td>고르기</td><td>들어감. 쳐내지 않음</td></tr>
+<tr><td class="nw">앞으로 무너짐</td><td>파란빛 잡기를 피해 등 뒤로 돌아간 플레이어의 옆차기에 맞아 앞으로 쓰러집니다.</td><td>무릎까지 일어나 무력화</td><td>들어감. 쳐내지 않음</td></tr>
+<tr><td class="nw">무력화</td><td>색 예고 공격을 맞게 회피한 플레이어의 반격에 맞았습니다.<br>180f 동안 틈을 줍니다.</td><td>고르기</td><td>들어감. 쳐내지 않음<br>처형은 불가</td></tr>
+<tr><td class="nw">대검 회수</td><td>대검을 땅에 꽂아 둔 채 틈이 끝났을 때, 거리를 벌리고 손을 들어 대검을 불러들입니다.</td><td>고르기</td><td>들어감. 쳐내지 않음</td></tr>
+<tr><td class="nw">무너짐</td><td>체간이 다 차서 300f 동안 웅크립니다.</td><td>일어서서 고르기<br>처형 마지막 타격이나 넘어뜨리는 스킬에 맞으면 쓰러짐</td><td>전부 들어감(피해 감소가 풀림)<br>처형 가능</td></tr>
+<tr><td class="nw">쓰러짐</td><td>처형이나 스킬에 맞아 쓰러졌다가 일어납니다.</td><td>바로 공격<br>무너진 채 스킬에 쓰러졌으면 다시 무너짐</td><td>들어가지 않음(무적)</td></tr>
 <tr><td class="nw">페이즈 전환</td><td>체력 50%에서 2페이즈 전환 연출을 합니다.</td><td>바로 공격</td><td>들어가지 않음(무적)</td></tr>
 <tr><td class="nw">대기</td><td>아무것도 하지 않습니다(한쪽이 죽은 뒤).</td><td>끝나지 않음</td><td>—</td></tr>
 </table></div>
@@ -109,9 +111,11 @@
 <tr><td>체간이 다 참(1350)</td><td class="nw">무너짐</td><td>페이즈 전환 · 쓰러짐 중</td></tr>
 <tr><td>무너진 동안 처형 마지막 타격</td><td class="nw">쓰러짐</td><td>—</td></tr>
 <tr><td>모으기 공격을 패리당함</td><td class="nw">패리당함</td><td>그 패리로 체간이 다 차면 무너짐이 먼저</td></tr>
-<tr><td>회피 방향 예고 공격을 플레이어가 맞는 쪽으로 제때 회피함</td><td class="nw">무력화</td><td>그때 쌓이는 체간으로 다 차면 무너짐이 먼저</td></tr>
+<tr><td>파란빛 잡기를 앞으로 회피한 플레이어의 옆차기에 맞음</td><td class="nw">앞으로 무너짐</td><td>페이즈 전환 · 쓰러짐 · 무너짐 중</td></tr>
+<tr><td>보라빛 공격을 뒤로 회피한 플레이어의 반격에 맞음</td><td class="nw">무력화</td><td>그때 쌓이는 체간으로 다 차면 무너짐이 먼저</td></tr>
 <tr><td>칼로 2번 맞은 뒤의 다음 한 대</td><td class="nw">쳐내기 · 막기</td><td>선딜 · 활성 · 무너짐 · 쓰러짐 · 전환 중</td></tr>
-<tr><td>플레이어 스킬에 맞음</td><td class="nw">스킬 경직</td><td>페이즈 전환 · 쓰러짐 · 무너짐 · 무력화 중</td></tr>
+<tr><td>반격이나 스킬 E에 맞음</td><td class="nw">스킬 경직</td><td>페이즈 전환 · 쓰러짐 · 무너짐 · 무력화 중</td></tr>
+<tr><td>넘어뜨리는 스킬(R · F)에 맞음</td><td class="nw">쓰러짐</td><td>페이즈 전환 · 쓰러짐 중<br>무너짐 중이면 남은 시간이 멈췄다가 다시 이어짐</td></tr>
 <tr><td>보스 또는 플레이어가 죽음</td><td class="nw">대기</td><td>—</td></tr>
 </table></div>
 <p class="cb-p" style="margin-top:18px">보통 칼에 맞는 것만으로는 패턴이 끊기지 않습니다. 이 규칙의 의도는 <a href="rules.html#initiative">전투 규칙의 주도권 표</a>에 정리했습니다.</p>
@@ -130,8 +134,9 @@
 <h3 class="h3s">고르기 순서를 거치지 않는 장치</h3>
 <div class="tbl-wrap"><table class="tbl">
 <tr><th>장치</th><th>규칙</th><th>목적</th></tr>
-<tr><td class="nw">이어 치기</td><td>패턴이 끝나면 정해진 확률로 다른 패턴을 맴돌지 않고 바로 잇습니다.<br>예: 3연격 뒤 60%로 내려찍기 · 모아 베기 · 돌아 베기 중 하나</td><td>패턴과 패턴 사이의 박자를 고정하지 않고 연결합니다.</td></tr>
+<tr><td class="nw">이어 치기</td><td>패턴이 끝나면 정해진 확률로 다른 패턴을 맴돌지 않고 바로 잇습니다.<br>예: 3연격 뒤 85%로 4연격 · 대검 난무 · 모아 베기 등<br>1페이즈는 최대 3연속, 2페이즈는 최대 4연속이며 마지막은 모으기 공격입니다.</td><td>패턴과 패턴 사이의 박자를 고정하지 않고 연결합니다.<br>끝을 모으기 공격으로 고정해 공격할 때를 알립니다.</td></tr>
 <tr><td class="nw">뒤로 뛰기</td><td>뛰어드는 패턴을 너무 가까이에서 고르면 먼저 뒤로 뛰어 거리를 만듭니다.</td><td>패턴이 의도한 거리에서 시작되게 합니다.</td></tr>
+<tr><td class="nw">우회</td><td>보통 패턴을 발동하는 순간 40% 확률로, 산데비스탄으로 반 바퀴 돌아 건너편에 선 뒤 그 패턴을 시작합니다.</td><td>같은 패턴도 다른 방향에서 시작되게 합니다.</td></tr>
 <tr><td class="nw">추격</td><td>플레이어가 20m 넘게 멀어지거나 8m 밖에서 2초 동안 버티면 산데비스탄 추격을 바로 발동합니다.</td><td>거리를 벌려 도망치는 플레이를 막습니다.</td></tr>
 </table></div>
 </section>
@@ -148,7 +153,7 @@
 <i aria-hidden="true">→</i>
 <div class="hot"><em>상태 기계</em><b>공격 상태가 재생</b><span>단계마다 선딜 → 활성 → 후딜. 판정은 활성에만 켜집니다.</span></div>
 </div>
-<p class="cb-p" style="margin-top:20px">패턴이 19개로 늘어나는 동안 상태는 늘지 않았습니다. 표에 줄을 더하면 패턴이 생기고, 프레임 값은 표에서 고칩니다. 단계의 다른 칸은 그 단계의 성격을 바꿉니다(막기 불가, 도약, 달려오기, 산데비스탄 이동, 베며 통과, 모으기 등).<br>패턴 목록과 단계 구성은 <a href="patterns.html">패턴</a> 페이지에 있습니다.</p>
+<p class="cb-p" style="margin-top:20px">패턴이 23개로 늘어나는 동안 공격 상태는 하나 그대로입니다. 표에 줄을 더하면 패턴이 생기고, 프레임 값은 표에서 고칩니다. 단계의 다른 칸은 그 단계의 성격을 바꿉니다(막기 불가, 도약, 산데비스탄 이동, 베며 통과, 모으기, 잡기, 대검 던지기 등).<br>패턴 목록과 단계 구성은 <a href="patterns.html">패턴</a> 페이지에 있습니다.</p>
 </section>
 
 <section class="block" id="why">
@@ -163,7 +168,7 @@
 <h3 class="h3s">이 프로젝트의 조건</h3>
 <ul class="list" style="max-width:940px">
 <li><b>적은 보스 하나입니다.</b> BT는 행동 조각을 여러 몬스터가 나눠 쓸 때 효과가 있는데, 나눠 쓸 대상이 없습니다.</li>
-<li><b>보스의 다양함은 판단이 아니라 패턴 데이터에서 나옵니다.</b> 패턴 19개는 상태 19개가 아니라 표의 줄입니다. 상태가 늘지 않아 FSM의 약점이 드러나지 않습니다.</li>
+<li><b>보스의 다양함은 판단이 아니라 패턴 데이터에서 나옵니다.</b> 패턴 23개는 상태 23개가 아니라 표의 줄입니다. 상태는 잡기처럼 새로운 규칙이 필요할 때만 늘렸습니다(14 → 16개).</li>
 <li><b>프레임 단위 타이밍이 중심입니다.</b> 선딜 · 활성 · 후딜을 프레임으로 세고, 화면에 현재 상태와 프레임을 그대로 띄워 놓고 조정합니다. 상태가 하나뿐이라 보스가 지금 왜 이 행동을 하는지 바로 확인할 수 있습니다.</li>
 <li><b>끼어들기가 단순합니다.</b> 무너짐 · 페이즈 전환 · 패리당함은 모두 ‘하던 것을 끊고 정해진 시간 뒤 다시 고른다’입니다.</li>
 </ul>
@@ -185,7 +190,7 @@
 <section class="block" id="qa">
 <h2>예상 질문</h2>
 <div class="qa">
-<div><b>패턴을 추첨으로 고르면 불합리하지 않은가</b><p>추첨 전에 거리로 먼저 거릅니다. 플레이어가 서 있는 거리가 나올 패턴의 범위를 정하므로, 플레이어는 거리로 보스의 선택지를 좁힐 수 있습니다. 같은 패턴이 연달아 나오는 것은 쿨다운으로 막습니다.</p></div>
+<div><b>패턴을 추첨으로 고르면 불합리하지 않은가</b><p>추첨 전에 거리로 먼저 거릅니다. 플레이어가 서 있는 거리가 나올 패턴의 범위를 정하므로, 플레이어는 거리로 보스의 선택지를 좁힐 수 있습니다. 강한 패턴이 연달아 나오는 것은 쿨다운으로 막고, 이어 치는 동안에는 같은 패턴이 다시 나오지 않습니다.</p></div>
 <div><b>보스가 맞아도 끊기지 않는 이유</b><p>평타가 아니라 패리 · 체간 · 스킬로 주도권을 가져오도록 설계했습니다. 끊기는 조건은 <a href="rules.html#initiative">주도권 표</a>에 있습니다.</p></div>
 <div><b>FSM의 단점</b><p>상태가 늘면 전이가 급격히 늘고, 전이 규칙이 코드 곳곳에 흩어집니다. 몬스터 종류가 늘어나면 BT로 옮기는 것이 맞습니다.</p></div>
 </div>

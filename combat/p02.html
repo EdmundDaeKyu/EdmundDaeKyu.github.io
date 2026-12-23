@@ -16,7 +16,7 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 <p class="crumb"><a href="patterns.html">패턴</a> › P02 3연격</p>
 
 <section class="cb-head" style="padding-top:14px">
@@ -27,16 +27,16 @@
 </div>
 <!-- 영상 자리 2: 3연격을 패리 3번으로 받기 -->
 <figure class="figure slot" data-slot="p02" hidden><video controls preload="none" src="../assets/video/combat_p02.mp4"></video><figcaption>3연격을 패리 3번으로 받는 장면입니다.</figcaption></figure>
-<p class="notice">프레임과 피해는 2026.12.17 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
+<p class="notice">프레임과 피해는 2026.12.24 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
 </section>
 
 <section class="block" id="intent">
 <h2>의도</h2>
-<p class="sub">1페이즈의 가까운 거리에서 가중치가 가장 높은 패턴입니다. 여기서 ‘읽고 쳐내기’를 익히게 합니다.</p>
+<p class="sub">1페이즈의 가까운 거리에서 자주 나오는 패턴입니다. 여기서 ‘읽고 쳐내기’를 익히게 합니다.</p>
 <div class="three">
 <div class="box"><p class="tagline">1타</p><h3>느린 첫 박자로 예고</h3><p>칼을 다 든 자세에서 준비 동작을 천천히 재생합니다. 연타가 시작된다는 것을 동작으로 알립니다.</p></div>
 <div class="box"><p class="tagline">2타</p><h3>빠르게 이어지는 박자</h3><p>1타와 2타는 짧은 간격으로 빠르게 이어집니다.</p></div>
-<div class="box"><p class="tagline">3타</p><h3>지연으로 박자 변화</h3><p>칼을 높이 들고 지연한 뒤 벱니다. 판정 직전에 칼끝이 십자 모양으로 번쩍여 타이밍을 알립니다.</p></div>
+<div class="box"><p class="tagline">3타</p><h3>지연으로 박자 변화</h3><p>칼을 높이 들고 지연한 뒤 벱니다. 판정 직전에 칼끝이 번쩍여 타이밍을 알립니다.</p></div>
 </div>
 </section>
 
@@ -65,7 +65,7 @@
 <tr><td class="nw">실패</td><td>한 대에 피해 72</td></tr>
 </table></div>
 <h3 class="h3s">패턴이 끝난 뒤</h3>
-<p class="cb-p">60% 확률로 내려찍기 · 모아 베기 · 돌아 베기 중 하나를 맴돌지 않고 바로 잇습니다. 나머지 40%는 다시 패턴을 고릅니다.</p>
+<p class="cb-p">85% 확률로 4연격 · 대검 난무 · 4연격 A · 내려찍기 · 모아 베기 · 돌아 베기 중 하나를 맴돌지 않고 바로 잇습니다. 나머지 15%는 다시 패턴을 고릅니다.<br>1페이즈에서는 최대 3개까지 이어지고, 마지막은 모으기 공격입니다. 전체 규칙은 <a href="patterns.html#followup">이어 치기</a>에 있습니다.</p>
 </section>
 
 <section class="block" id="walk">
@@ -80,7 +80,7 @@
 <tr><td class="nw">95 ~ 147</td><td class="nw">1단 후딜 → 2단</td><td>2단 선딜 22f, 활성 7f, 후딜 13f가 이어집니다.</td></tr>
 <tr><td class="nw">147 ~ 186</td><td class="nw">공격 3단 선딜</td><td>칼을 높이 들고 지연합니다.<br>판정 직전에 칼끝이 번쩍입니다.</td></tr>
 <tr class="key"><td class="nw">186 ~ 193</td><td class="nw">공격 3단 활성</td><td>판정. 세 번째 패리</td></tr>
-<tr><td class="nw">193 ~ 233</td><td class="nw">공격 3단 후딜</td><td>공격할 틈입니다.<br>끝나면 60%로 이어 치기, 40%로 다시 고르기</td></tr>
+<tr><td class="nw">193 ~ 233</td><td class="nw">공격 3단 후딜</td><td>공격할 틈입니다.<br>끝나면 85%로 이어 치기, 15%로 다시 고르기</td></tr>
 </table></div>
 <p class="cb-p" style="margin-top:18px">도중에 사건이 끼어들면 흐름이 바뀝니다. 패리로 체간이 1350에 닿으면 그 자리에서 무너지고, 체력이 50%가 되면 하던 3연격을 버리고 페이즈 전환으로 넘어갑니다.</p>
 </section>
@@ -100,7 +100,7 @@
 
 <section class="block">
 <div class="pn">
-<a href="patterns.html"><em>← 목록</em><b>패턴 19개</b></a>
+<a href="patterns.html"><em>← 목록</em><b>패턴 23개</b></a>
 <a class="next" href="p18.html"><em>다음 →</em><b>P18 전류 폭발 — 회피 방향 예고</b></a>
 </div>
 </section>

@@ -16,28 +16,29 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a class="on" href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 <p class="crumb"><a href="patterns.html">패턴</a> › 산데비스탄</p>
 
 <section class="cb-head" style="padding-top:14px">
 <div>
-<p class="eyebrow">P08 강습 · P17 연격 · P19 추격</p>
+<p class="eyebrow">P08 강습 · P17 연격 · P19 추격 · P20 우회</p>
 <h1>산데비스탄 — 원작의 정체성</h1>
 <p class="lead">산데비스탄은 사이버펑크 2077에서 가져온 사이버웨어입니다. 원작 게임에서는 일정 시간 주변 시간을 늦추고 사용자만 정상 속도로 움직입니다.<br><a href="../edgerunners/">Edgerunners</a>의 보스가 쓰던 산데비스탄 강습을, 3인칭에서는 <b>잔상을 끌며 플레이어 둘레를 돌아 등 뒤에서 공격하는 패턴</b>으로 옮겼습니다.</p>
 </div>
 <!-- 영상 자리 4: 산데비스탄 강습 · 연격 -->
 <figure class="figure slot" data-slot="sande" hidden><video controls preload="none" src="../assets/video/combat_sande.mp4"></video><figcaption>산데비스탄 강습과 2페이즈의 산데비스탄 연격입니다.</figcaption></figure>
-<p class="notice">프레임 · 거리 · 피해는 2026.12.17 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
+<p class="notice">프레임 · 거리 · 피해는 2026.12.24 기준 <b>현재 튜닝값</b>입니다. 1초는 60f입니다.</p>
 </section>
 
 <section class="block" id="three">
-<h2>세 가지 패턴</h2>
+<h2>네 가지 패턴</h2>
 <p class="sub">같은 이동 방식을 서로 다른 목적에 씁니다.</p>
 <div class="tbl-wrap"><table class="tbl">
 <tr><th>패턴</th><th>페이즈</th><th>발동</th><th>구성</th><th>역할</th></tr>
 <tr><td class="nw">P08 산데비스탄 강습</td><td class="nw">1 · 2</td><td>0 ~ 40m, 쿨다운 8초<br>멀리 있을수록 자주 고릅니다.</td><td>기 모으기 → 산데비스탄 이동 → 도약 찌르기 1번</td><td>거리를 한 번에 좁히고, 플레이어가 돌아서서 받게 합니다.</td></tr>
 <tr><td class="nw">P17 산데비스탄 연격</td><td class="nw">2</td><td>0 ~ 40m, 쿨다운 8초</td><td>베며 통과 3번(9m · 9m · 13.5m) → 도약 찌르기</td><td>2페이즈 전용의 연속 공격입니다.</td></tr>
-<tr><td class="nw">P19 산데비스탄 추격</td><td class="nw">1 · 2</td><td>플레이어가 20m 넘게 멀어지거나 8m 밖에서 2초 동안 버틸 때<br>쿨다운 6초</td><td>산데비스탄 이동 → 반드시 이어 치기(3연격 · 대검 난무 · 4연격 A)</td><td>패턴 고르기를 거치지 않고 바로 발동합니다.<br>플레이어를 지나쳐 달아나는 쪽에 서서 퇴로를 막습니다.</td></tr>
+<tr><td class="nw">P19 산데비스탄 추격</td><td class="nw">1 · 2</td><td>플레이어가 20m 넘게 멀어지거나 8m 밖에서 2초 동안 버틸 때 바로 발동<br>보통 추첨에도 나옴, 쿨다운 6초</td><td>산데비스탄 이동 → 반드시 이어 치기(3연격 · 대검 난무 · 4연격 A, 2페이즈는 도약 베기 · 7연격 추가)</td><td>플레이어를 지나쳐 달아나는 쪽에 서서 퇴로를 막습니다.</td></tr>
+<tr><td class="nw">P20 산데비스탄 우회</td><td class="nw">1 · 2</td><td>보통 패턴을 시작하기 직전 40% 확률<br>쿨다운 6초</td><td>플레이어 둘레를 반 바퀴 돌아 건너편에 섬 → 원래 고른 패턴</td><td>같은 패턴도 다른 방향에서 시작되게 합니다.</td></tr>
 </table></div>
 </section>
 
@@ -49,7 +50,7 @@
 <i aria-hidden="true">→</i>
 <div><em>2 · 판정 없음</em><b>산데비스탄 이동</b><span>잔상을 끌며 플레이어 둘레를 크게 돌아 등 뒤로 갑니다.</span></div>
 <i aria-hidden="true">→</i>
-<div><em>3 · 선딜 102f</em><b>급정지 → 기 모으기</b><span>관성으로 밀리며 멈춘 뒤 다시 기를 모읍니다.</span></div>
+<div><em>3 · 선딜 122f</em><b>급정지 → 기 모으기</b><span>관성으로 밀리며 멈춘 뒤 다시 기를 모읍니다.</span></div>
 <i aria-hidden="true">→</i>
 <div class="hot"><em>4 · 활성 8f</em><b>박차고 도약 찌르기</b><span>칼날 판정, 피해 120. 후딜은 20f입니다.</span></div>
 </div>
@@ -82,6 +83,7 @@
 <tr><td class="nw">2026.11.12</td><td>관성 급정지 추가</td><td>달리다 멈출 때 관성으로 밀리는 느낌을 넣었습니다.</td></tr>
 <tr><td class="nw">2026.11.12</td><td>달리는 시간 단축, 멈춤과 기 모으기 연장</td><td>기 모으는 길이를 다른 모으기 공격과 같게 맞췄습니다.</td></tr>
 <tr><td class="nw">2026.11.12</td><td>멀리 구간의 가중치 2000 → 40</td><td>나오지 않는 패턴이 많다는 플레이테스트 판단에 따라 가중치를 다시 나눴습니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>우회 확률 25 → 40%, 추격을 보통 추첨에도 추가</td><td>찌르기보다 산데비스탄으로 붙는 경우를 늘리기로 했습니다.</td></tr>
 </table></div>
 </section>
 

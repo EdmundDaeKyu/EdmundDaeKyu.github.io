@@ -46,6 +46,7 @@
 .pillars b { font-family: var(--semi); font-weight: 400; font-size: 18px; line-height: 1.4; }
 .pillars p { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.two[hidden] { display: none; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
 .box h3 { font-size: 18px; margin: 0 0 8px; }

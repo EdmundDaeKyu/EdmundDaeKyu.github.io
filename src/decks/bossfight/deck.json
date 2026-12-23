@@ -1,0 +1,70 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "기업 히트맨 보스전 기획서",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "scope",
+    "genre",
+    "terms",
+    "core",
+    "answers",
+    "posture",
+    "telegraph",
+    "boss",
+    "sandevistan",
+    "player",
+    "ai",
+    "patterns",
+    "impact",
+    "conclusion"
+  ],
+  "sections": {
+    "intro": {
+      "description": "개요 · 장르 · 용어",
+      "start": "cover"
+    },
+    "core": {
+      "description": "전투의 핵심",
+      "start": "core"
+    },
+    "character": {
+      "description": "캐릭터 컨셉과 디자인",
+      "start": "boss"
+    },
+    "bossdesign": {
+      "description": "보스 AI · 패턴 · 타격",
+      "start": "ai"
+    },
+    "end": {
+      "description": "결론",
+      "start": "conclusion"
+    }
+  },
+  "faces": {
+    "paperlogy-regular": {
+      "family": "Paperlogy Regular",
+      "src": "/_blob/376173c77fdc939707f0a74f586cbb21"
+    },
+    "paperlogy-bold": {
+      "family": "Paperlogy Bold",
+      "src": "/_blob/4fd890e136fc28029860c44769f585ed"
+    },
+    "paperlogy-extrabold": {
+      "family": "Paperlogy ExtraBold",
+      "src": "/_blob/38a95a8f0081ad4e9fa6734553dee49e"
+    }
+  },
+  "designSystems": []
+}

@@ -16,7 +16,7 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a class="on" href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a class="on" href="tuning.html">조정 기록 · 도구</a></nav>
 
 <section class="cb-head">
 <div>
@@ -24,7 +24,7 @@
 <h1>플레이테스트로 바꾼 수치 <span class="wip">진행 중</span></h1>
 <p class="lead">수치를 바꿀 때마다 <b>날짜 · 항목 · 전 → 후 · 이유 · 결과</b>를 한 줄씩 기록합니다. 지난 줄은 고치지 않고 새 줄을 쌓습니다.<br>수치는 엑셀 표 하나에서만 관리하고, 표에서 게임까지는 도구로 옮깁니다.</p>
 </div>
-<p class="notice">아래의 ‘후’ 값은 확정값이 아니라 2026.12.17 기준 <b>현재 튜닝값</b>입니다.</p>
+<p class="notice">아래의 ‘후’ 값은 확정값이 아니라 2026.12.24 기준 <b>현재 튜닝값</b>입니다.</p>
 </section>
 
 <section class="block" id="log">
@@ -39,6 +39,12 @@
 <tr><td class="nw">2026.11.12</td><td>보스 체간 최대치</td><td class="nw">900 → 1350</td><td>보스가 더 빨리 쳐내도록 바꾼 날, 체간 게이지도 함께 늘리기로 했습니다.</td></tr>
 <tr><td class="nw">2026.11.13</td><td>2페이즈 선딜 배율</td><td class="nw">× 0.7 → × 0.85</td><td>2페이즈가 너무 빨라 대응하기 어려웠습니다.</td></tr>
 <tr><td class="nw">2026.12.15 – 16</td><td><a href="p18.html">전류 폭발</a>의 성공 판정 시간</td><td class="nw">14 → 24 → 60 → 40f</td><td>짧다는 판단과 여유롭다는 판단 사이를 오가며 좁혔습니다.<br>40f는 임시값입니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>완벽 회피의 판정 시간</td><td class="nw">14 → 17f</td><td>조금만 더 여유롭게 하기로 했습니다.<br>회피 무적 19f보다는 짧게 두어, 직전에 피했다는 조건을 유지합니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>쇄도 베기</td><td>삭제 → 다시 제작</td><td>제자리에서 달리는 것처럼 보여 삭제했던 패턴입니다.<br>달려오는 단계를 없애고, 옆으로 구른 뒤 지나치며 베는 동작으로 바꿨습니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>산데비스탄 우회 확률</td><td class="nw">25 → 40%</td><td>찌르기가 너무 자주 나오고 산데비스탄으로 붙는 경우가 적다고 판단했습니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>대검 투척의 속도</td><td class="nw">24 → 56 m/s</td><td>던진 대검이 훨씬 빠르게 날아오도록 했습니다.<br>10m 거리에서 약 25f 걸리던 것이 약 11f로 줄었습니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>대검 투척 1타의 결과</td><td>멀리 날아가 쓰러짐 → 100f 굳음</td><td>쓰러지면 2타를 맞지 않아 두 공격이 이어지지 않았습니다.<br>1타에 맞으면 2타까지 맞고, 1타를 피하면 2타의 성공 판정 시간이 26f에서 40f로 늘어나게 했습니다.</td></tr>
+<tr><td class="nw">2026.12.24</td><td>2페이즈의 이어 치기</td><td class="nw">최대 3개 → 4개</td><td>모으기 공격보다 연격끼리 이어지는 경우를 늘리기로 했습니다.<br>확률을 15% 더하고, 가운데에 모으기 공격이 뽑히는 비율을 절반으로 낮췄습니다.</td></tr>
 </table></div>
 <p class="src-note">패턴별 조정 과정은 <a href="p02.html">3연격</a>, <a href="p18.html">전류 폭발</a>, <a href="sandevistan.html">산데비스탄</a> 페이지에 있습니다.</p>
 </section>
@@ -71,14 +77,15 @@
 <tr><td class="nw">패턴 측정 도구</td><td>패턴을 자동으로 여러 번 실행해 프레임 · 거리 · 적중을 기록합니다.</td><td>수치를 바꾼 뒤 표의 값대로 동작하는지 확인할 때</td></tr>
 <tr><td class="nw">패턴 테스트 창</td><td>고른 패턴만 나오게 합니다.</td><td>한 패턴의 예고와 타이밍을 반복해서 볼 때</td></tr>
 <tr><td class="nw">클립 보기 창</td><td>애니메이션 클립을 확인합니다.</td><td>패턴에 쓰는 클립의 구간을 볼 때</td></tr>
-<tr><td class="nw">연습 모드 (F3)</td><td>패턴 하나를 반복합니다.</td><td>플레이로 대응 난이도를 판단할 때</td></tr>
+<tr><td class="nw">연습 모드</td><td>타이틀이나 일시정지 메뉴에서 패턴과 페이즈를 골라, 체력 제한 없이 반복합니다.</td><td>플레이로 대응 난이도를 판단할 때<br>플레이어가 패턴을 익힐 때</td></tr>
+<tr><td class="nw">예고 빛 보기 창</td><td>색 예고의 빛만 표 값의 박자로 되풀이합니다.</td><td>빛의 순서와 시점을 조정할 때</td></tr>
 <tr><td class="nw">판정 표시 (F2)</td><td>칼날 판정을 화면에 그립니다.</td><td>그려진 칼과 판정이 일치하는지 볼 때</td></tr>
 <tr><td class="nw">상태 표시 (F1)</td><td>보스의 현재 상태와 프레임을 화면에 띄웁니다.</td><td>보스가 왜 그 행동을 하는지 확인할 때</td></tr>
 </table></div>
 <!-- 그림 자리 8-2: 패턴 테스트 창 · 연습 모드 화면 -->
 <div class="two" style="margin-top:24px" hidden data-slot="tools">
 <figure class="figure"><img src="../assets/img/combat_tool_pattern_test.webp" alt="패턴 테스트 창 화면" loading="lazy"><figcaption>고른 패턴만 나오게 하는 패턴 테스트 창입니다.</figcaption></figure>
-<figure class="figure"><img src="../assets/img/combat_tool_practice.webp" alt="연습 모드 화면" loading="lazy"><figcaption>패턴 하나를 반복하는 연습 모드(F3)입니다.</figcaption></figure>
+<figure class="figure"><img src="../assets/img/combat_tool_practice.webp" alt="연습 모드 화면" loading="lazy"><figcaption>패턴을 골라 반복하는 연습 모드입니다.</figcaption></figure>
 </div>
 </section>
 
@@ -94,7 +101,7 @@
 
 <section class="block">
 <div class="pn">
-<a href="sandevistan.html"><em>← 이전</em><b>산데비스탄 — 강습 · 연격 · 추격</b></a>
+<a href="sandevistan.html"><em>← 이전</em><b>산데비스탄 — 강습 · 연격 · 추격 · 우회</b></a>
 <a class="next" href="./"><em>처음으로 →</em><b>개요</b></a>
 </div>
 </section>

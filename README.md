@@ -8,6 +8,7 @@
 |---|---|
 | `index.html` | 홈 — 소개와 여섯 섹션(01 게임 · 02 기획 역량 · 03 전투 · 04 역기획서 · 05 고찰 · 06 AI 활용). 손으로 쓴 페이지 |
 | `combat/index.html` | 전투 — Edgerunners 보스전(Unity 버티컬 슬라이스, 진행 중) 개요: 핵심 질문, 기둥, 핵심 루프, 캐릭터 디자인, 역할, 진행 상태, 크레딧. 손으로 쓴 페이지 |
+| `combat/plan.html` | 보스전 기획서 덱(15장) — 전투의 핵심, 캐릭터 디자인, 보스 설계. 원본은 `src/decks/bossfight/`(설명은 `notes/`), `build_decks.pl`의 `@DECKS`에 `'fight'` 묶음으로 적는다. 그림은 `assets/img/bossplan_*.webp`. `tools/build_decks.pl`이 만든다(손으로 고치지 않는다) |
 | `combat/rules.html` · `boss-ai.html` · `patterns.html` · `tuning.html` | 전투의 하위 페이지 — 전투 규칙(대응 체계 · 주도권 · 리볼버 견제 · 칼날 판정), 보스 AI(FSM), 패턴 목록, 조정 기록 · 도구. 손으로 쓴 페이지 |
 | `combat/p02.html` · `p18.html` · `sandevistan.html` | 대표 패턴 상세 — 3연격, 전류 폭발, 산데비스탄. 손으로 쓴 페이지 |
 | `assets/css/combat.css` | 전투 페이지 공통 스타일(`site.css` 위에 얹는다) |
@@ -75,8 +76,8 @@ node tools/make_pdf.js     # Playwright 필요. 끝에 tools/shrink_pdf.py(PyMuP
 ## 전투 페이지를 고칠 때
 
 - 내용의 출처는 전투 프로젝트의 `Docs/PortfolioSiteHandoff.md`와 그 문서가 가리키는 파일이다. 수치가 문서마다 다르면 `Docs/BossFSM.md` 5 ~ 9장과 수치 표가 맞다.
-- 미완성 프로젝트라 수치는 "현재 튜닝값"으로만 쓴다. 기준 날짜(지금 2026.12.17)가 페이지마다 알림 상자에 적혀 있으니 수치를 고치면 날짜도 같이 고친다.
-- 머리 메뉴는 `combat/*.html` 여덟 장에 손으로 들어 있다. 메뉴를 바꾸면 `tools/build_decks.pl`의 `site_nav`와 함께 고친다.
+- 미완성 프로젝트라 수치는 "현재 튜닝값"으로만 쓴다. 기준 날짜(지금 2026.12.24)가 페이지마다 알림 상자에 적혀 있으니 수치를 고치면 날짜도 같이 고친다.
+- 머리 메뉴와 전투 탭은 `combat/*.html` 여덟 장에 손으로 들어 있고, `combat/plan.html`은 `tools/build_decks.pl`의 `site_nav` · `combat_tabs`가 만든다. 메뉴나 탭을 바꾸면 양쪽을 함께 고친다.
 - 이 PC에서 `perl tools/build_decks.pl`을 돌리면 내용은 같아도 줄 끝 문자(CRLF)가 섞여 만든 페이지 전체가 바뀐 것으로 잡힌다. 메뉴만 바꿀 때는 만든 페이지의 그 줄만 고치는 편이 낫다.
 
 ## 전투 페이지에 영상 · 그림을 넣을 때

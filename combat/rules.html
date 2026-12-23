@@ -16,7 +16,7 @@
 </div></header>
 
 <main class="wrap">
-<nav class="tabs"><a href="./">개요</a><a class="on" href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
+<nav class="tabs"><a href="./">개요</a><a href="plan.html">기획서</a><a class="on" href="rules.html">전투 규칙</a><a href="boss-ai.html">보스 AI</a><a href="patterns.html">패턴</a><a href="tuning.html">조정 기록 · 도구</a></nav>
 
 <section class="cb-head">
 <div>
@@ -24,7 +24,7 @@
 <h1>대응 체계와 주도권 <span class="wip">진행 중</span></h1>
 <p class="lead">플레이어가 보스의 공격을 받는 방법과, 공방의 주도권이 넘어가는 조건을 정리했습니다.<br>기준은 기둥 ① <b>쳐내기가 주, 아슬아슬한 회피가 보상</b>과 기둥 ② <b>체간 → 처형이 끝내는 방법</b>입니다.</p>
 </div>
-<p class="notice">수치는 모두 2026.12.17 기준 <b>현재 튜닝값</b>이며 플레이테스트에 따라 바뀝니다. 1초는 60f입니다.</p>
+<p class="notice">수치는 모두 2026.12.24 기준 <b>현재 튜닝값</b>이며 플레이테스트에 따라 바뀝니다. 1초는 60f입니다.</p>
 </section>
 
 <section class="block" id="response">
@@ -34,12 +34,13 @@
 <tr><th>수단</th><th>입력</th><th>역할</th><th>결과</th></tr>
 <tr class="key"><td class="nw">패리 (1차 대응)</td><td>맞기 직전 Space를 새로 누름<br>판정 시간 12f</td><td>패리 가능한 모든 공격의 1차 대응</td><td>보스 체간 +150 (최대 1350, 9번에 무너짐)<br>스킬 게이지 +20</td></tr>
 <tr><td class="nw">막기 (보조)</td><td>Space 누르고 있기</td><td>예고를 읽지 못했을 때</td><td>피해 0, 가드 게이지 +25.2<br>최대 100이라 4번째에 깨지고 120f 동안 무방비</td></tr>
-<tr><td class="nw">회피 (보조)</td><td>Shift 짧게</td><td><span class="danger">危</span> (위험할 위) 공격의 대응<br>예고를 읽지 못했을 때</td><td>무적 19f, 재사용 대기 없음</td></tr>
-<tr><td class="nw">완벽 회피 (보상)</td><td>회피 시작 14f 안에 공격이 닿음</td><td>아슬아슬한 회피의 보상</td><td>30f 동안 시간 0.3배(슬로모션)<br>스킬 게이지 +20</td></tr>
+<tr><td class="nw">회피 (보조)</td><td>Shift 짧게</td><td>색 예고 공격의 대응<br>예고를 읽지 못했을 때</td><td>무적 19f, 재사용 대기 없음</td></tr>
+<tr><td class="nw">완벽 회피 (보상)</td><td>회피 시작 17f 안에 공격이 닿음</td><td>아슬아슬한 회피의 보상</td><td>30f 동안 시간 0.3배(슬로모션)<br>회피 게이지 +20</td></tr>
 <tr><td class="nw">공격</td><td>좌클릭 약 · 우클릭 강<br>약 × 4, 약약강, 강</td><td>틈(후딜)에 체력을 깎고 체간을 조금 쌓음</td><td>피해 30 ~ 70<br>체간 = 피해 × 0.575</td></tr>
-<tr><td class="nw">처형</td><td>무너진 보스 앞에서 강 길게</td><td>끝내는 수단</td><td>100 + 300 = 400<br>보스 체력 2000의 1/5</td></tr>
+<tr><td class="nw">처형</td><td>무너진 보스 앞에서 강 길게<br>보스 머리 위에 우클릭 아이콘 표시</td><td>끝내는 수단</td><td>100 + 300 = 400<br>보스 체력 2000의 1/5</td></tr>
 <tr><td class="nw">리볼버 견제 (대체 수단)</td><td>Ctrl 조준 + 클릭<br>탄 6발, 재장전 90f</td><td>패리가 익숙하지 않은 플레이어의 보조</td><td>11m 밖에서 뛰어오는 보스를 30f 멈춤<br>가까이서는 효과가 없어 안전 지대가 되지 않음</td></tr>
-<tr><td class="nw">스킬 6개</td><td>패리 직후 약 · 강<br>완벽 회피 직후 약 · 강, E · R</td><td>주도권 확보: 맞은 보스의 패턴을 끊음</td><td>현재 구성은 다시 설계할 예정이라 자세히 싣지 않습니다.</td></tr>
+<tr><td class="nw">반격</td><td>패리 · 완벽 회피 직후 30f 안에<br>좌클릭 20f 누르고 있기</td><td>주도권 확보: 맞은 보스의 패턴을 끊음</td><td>스킬 게이지 20 소모, 회피 게이지 +20<br>강력한 공격을 패리했거나 색 예고에 맞게 회피한 뒤에는 무료</td></tr>
+<tr><td class="nw">스킬 3개</td><td>E 검기 · R 돌진 찌르기<br>F 순간이동 연속 베기</td><td>모은 게이지로 큰 피해와 넉백을 줌</td><td>E · R은 스킬 게이지, F는 회피 게이지 사용</td></tr>
 </table></div>
 <p class="src-note">그 밖의 조작: WASD 걷기 · Shift 길게 질주 · Q 락온.</p>
 </section>
@@ -50,7 +51,7 @@
 <div class="flowrow">
 <div><em>쌓기</em><b>패리 +150 · 공격은 조금</b><span>체간 최대치는 1350입니다. 패리만으로는 9번에 다 찹니다.</span></div>
 <i aria-hidden="true">→</i>
-<div class="hot"><em>무너짐</em><b>300f 동안 웅크림</b><span>처형할 수 있고, 평소의 피해 감소(−50%)가 풀려 공격이 전부 들어갑니다.</span></div>
+<div class="hot"><em>무너짐</em><b>300f 동안 웅크림</b><span>처형할 수 있고, 평소의 피해 감소(−50%)가 풀려 공격이 전부 들어갑니다. 스킬로 쓰러뜨려도 무너짐은 끝나지 않습니다.</span></div>
 <i aria-hidden="true">→</i>
 <div><em>처형</em><b>피해 400</b><span>보스 체력 2000의 1/5입니다. 마지막 타격에 보스가 쓰러집니다.</span></div>
 <i aria-hidden="true">→</i>
@@ -70,9 +71,11 @@
 <tr><td>보통 공격을 패리</td><td>체간 +150</td><td><span class="keep">끊기지 않음(다음 단계가 이어짐)</span></td></tr>
 <tr><td>모으기 공격을 패리</td><td>90f 동안 휘청임</td><td><span class="cut">끊김</span></td></tr>
 <tr><td>체간을 다 채움</td><td>300f 무너짐, 처형 가능</td><td><span class="cut">끊김</span></td></tr>
-<tr><td>회피 방향 예고를 맞는 쪽으로 제때 회피<small><a href="p18.html">전류 폭발</a></small></td><td>180f 무력화, 체간 +150<br>처형은 불가</td><td><span class="cut">끊김</span></td></tr>
+<tr><td>보라빛 공격을 뒤로 회피한 뒤 반격<small><a href="p18.html">전류 폭발</a></small></td><td>180f 무력화, 체간 +150<br>처형은 불가</td><td><span class="cut">끊김</span></td></tr>
+<tr><td>파란빛 공격을 앞으로 회피한 뒤 옆차기<small>잡기</small></td><td>앞으로 쓰러졌다가 무력화된 채 일어남<br>처형은 불가</td><td><span class="cut">끊김</span></td></tr>
 <tr><td>리볼버 명중<small>11m 밖, 뛰어오는 보스</small></td><td>30f 멈춤</td><td><span class="keep">접근만 늦춤</span></td></tr>
-<tr><td>스킬 명중<small>다시 설계 예정</small></td><td>경직</td><td><span class="cut">끊김</span><small>페이즈 전환 · 쓰러짐 · 무너짐 · 무력화 중 제외</small></td></tr>
+<tr><td>노란빛 공격을 회피<small>대검 투척</small></td><td>없음. 보통 완벽 회피의 보상만</td><td><span class="keep">끊기지 않음</span></td></tr>
+<tr><td>반격 · 스킬 명중</td><td>반격은 뒤로 밀림, E는 경직<br>R은 멀리 날아감, F는 쓰러짐</td><td><span class="cut">끊김</span><small>페이즈 전환 · 쓰러짐 중 제외. 무너짐 중에 쓰러뜨리면 다시 무너진 상태로 일어남</small></td></tr>
 </table></div>
 
 <h3 class="h3s">보스의 쳐내기</h3>
@@ -100,7 +103,7 @@
 <div class="box"><p class="tagline">원작(탑다운)</p><h3>데이터로 정한 도형 판정</h3><p>보스 공격의 범위를 부채꼴 · 원 같은 도형으로 정하고, 그 도형을 바닥에 그려 예고했습니다.<br>탑다운에서는 인디케이터와 애니메이션이 부족해 이 방식이 필요했습니다.</p></div>
 <div class="box done"><p class="tagline">3인칭</p><h3>칼날 판정</h3><p>화면에 그려진 칼날이 지나간 자리가 플레이어의 몸에 닿아야 맞습니다.<br>그려진 칼, 칼 궤적, 판정이 서로 같도록 맞췄습니다.</p></div>
 </div>
-<p class="cb-p" style="margin-top:18px">현재 판정이 있는 단계 가운데 모아 베기(부채꼴), 4연격 A의 어깨 들이받기(부채꼴), 전류 폭발(원)만 도형 판정이고, 나머지 칼로 베는 단계는 모두 칼날 판정입니다.</p>
+<p class="cb-p" style="margin-top:18px">현재 판정이 있는 단계 가운데 모아 베기 · 4연격 A의 어깨 들이받기 · 잡기(부채꼴)와, 전류 폭발 · 대검을 공중에서 받아 내려찍는 공격(원)만 도형 판정입니다.<br>나머지 칼로 베는 단계와 날아오는 대검은 모두 칼날 판정입니다.</p>
 <!-- 영상 자리 5: 판정 표시(F2)를 켠 채 칼날 판정이 닿는 장면 -->
 <figure class="figure slot" data-slot="blade" hidden><video controls preload="none" src="../assets/video/combat_blade.mp4"></video><figcaption>판정 표시(F2)를 켠 화면입니다. 칼날이 지나간 자리에만 판정이 생깁니다.</figcaption></figure>
 </section>
@@ -112,7 +115,8 @@
 <tr><th>항목</th><th>내용</th></tr>
 <tr><td class="nw">전환</td><td>하던 행동을 끊고 전환 연출로 들어갑니다.<br>연출 동안 보스는 무적입니다.</td></tr>
 <tr><td class="nw">배율</td><td>선딜 × 0.85, 피해 × 1.3, 이동 속도 × 1.12</td></tr>
-<tr><td class="nw">패턴</td><td>도약 베기, 쇄도 내려찍기, 7연격, 산데비스탄 연격 등 2페이즈 전용 패턴이 열립니다.</td></tr>
+<tr><td class="nw">패턴</td><td>도약 베기 두 종류, 7연격, 산데비스탄 연격이 새로 열립니다.</td></tr>
+<tr><td class="nw">연계</td><td>한 번에 이어지는 패턴이 최대 3개에서 4개로 늘고, 연격끼리 더 자주 이어집니다.<br>자세한 규칙은 <a href="patterns.html#followup">이어 치기</a>에 있습니다.</td></tr>
 </table></div>
 <p class="cb-p" style="margin-top:18px">선딜 배율은 처음에 × 0.7이었습니다. 2페이즈가 너무 빨라 대응하기 어렵다는 플레이테스트 결과에 따라 × 0.85로 완화했습니다. 조정 내역은 <a href="tuning.html">조정 기록</a>에 있습니다.</p>
 <!-- 영상 자리 9: 2페이즈 전환 연출 -->
