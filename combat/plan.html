@@ -133,7 +133,7 @@
 </div>
 <div class="n-box"><h3>문서의 기준</h3>
 <ul>
-<li>수치는 2026.12 기준 현재 튜닝값이며, 확정값이 아닙니다.</li>
+<li>수치는 2026.12 기준 현재 튜닝값입니다. 외부 플레이테스트 결과에 따라 다시 조정합니다.</li>
 <li>시간은 프레임(f)으로 적습니다. 1초는 60f입니다.</li>
 <li>자세한 규칙은 <a href="rules.html">전투 규칙</a>, 플레이 영상은 <a href="./">개요</a>에 있습니다.</li>
 </ul>
@@ -399,7 +399,7 @@
 <div class="tr-alt"><p class="td-b" style="width:20%;padding-top:7px;padding-bottom:7px">강력한 공격<br><span style="color:#6B7280">모아 베기 · 찌르기</span></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px">기 모으기<br>→ 칼끝 번쩍임</p><p class="td" style="width:18%;padding-top:7px;padding-bottom:7px"><b>패리</b> 한 번</p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px"><span style="color:#E39A2D"><b>체간</b></span> +150<br>보스가 90f 휘청임</p><p class="td" style="width:20%;padding-top:7px;padding-bottom:7px">피해 86 ~ 120, 넉백<br>막으면 방어가 깨짐</p></div>
 <div class="tr"><p class="td-b" style="width:20%;padding-top:7px;padding-bottom:7px">색 예고 공격<br><span style="color:#6B7280">전류 폭발</span></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px"><span style="color:#8A2FC0"><b>보라빛</b></span> + 경고음</p><p class="td" style="width:18%;padding-top:7px;padding-bottom:7px"><b>뒤로 회피</b><br>→ 반격</p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px">보스 180f 무력화<br><span style="color:#E39A2D"><b>체간</b></span> +150</p><p class="td" style="width:20%;padding-top:7px;padding-bottom:7px">피해 118<br>멀리 밀려남</p></div>
 <div class="tr-alt"><p class="td-b" style="width:20%;padding-top:7px;padding-bottom:7px">색 예고 공격<br><span style="color:#6B7280">잡기</span></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px"><span style="color:#1F6FC4"><b>파란빛</b></span> + 경고음</p><p class="td" style="width:18%;padding-top:7px;padding-bottom:7px"><b>앞으로 회피</b><br>→ 옆차기</p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px">보스가 앞으로 쓰러진 뒤<br>180f 무력화</p><p class="td" style="width:20%;padding-top:7px;padding-bottom:7px">발차기 3번<br>합계 피해 234</p></div>
-<div class="tr"><p class="td-b" style="width:20%;padding-top:7px;padding-bottom:7px">색 예고 공격<br><span style="color:#6B7280">대검 투척</span></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px"><span style="color:#A87900"><b>노란빛</b></span> + 경고음</p><p class="td" style="width:18%;padding-top:7px;padding-bottom:7px"><b>방향 상관없이 회피</b></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px">회피 게이지 +20<br>2타를 피하기 쉬워짐</p><p class="td" style="width:20%;padding-top:7px;padding-bottom:7px">피해 72, 100f 동안 굳음<br>2타(피해 149)까지 이어짐</p></div>
+<div class="tr"><p class="td-b" style="width:20%;padding-top:7px;padding-bottom:7px">색 예고 공격<br><span style="color:#6B7280">대검 투척</span></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px"><span style="color:#A87900"><b>노란빛</b></span> + 경고음</p><p class="td" style="width:18%;padding-top:7px;padding-bottom:7px"><b>방향 상관없이 회피</b></p><p class="td" style="width:21%;padding-top:7px;padding-bottom:7px">회피 게이지 +20<br>굳지 않고 2타를 회피</p><p class="td" style="width:20%;padding-top:7px;padding-bottom:7px">피해 72, 100f 동안 굳음<br>2타(피해 149)까지 이어짐</p></div>
 </div>
 <div class="row">
 <div class="card-red grow" style=""><p class="ct">패리 판정 시간 12f</p><p class="cb">1차 대응이므로 10f에서 12f로 늘렸습니다.</p></div>
@@ -432,11 +432,12 @@
 <div class="n-table"><table>
 <tr><th>1타 결과</th><th>2타까지의 상황</th></tr>
 <tr><td>맞음 (피해 72)</td><td>넘어지지 않고 100f 동안 굳음. 약 83f 뒤에 2타(피해 149)가 와서 이어서 맞음</td></tr>
-<tr><td>회피</td><td>2타의 성공 판정 시간이 26f에서 40f로 늘어남</td></tr>
+<tr><td>회피</td><td>굳지 않은 채 2타의 예고를 처음부터 봄. 성공 판정 시간은 1타와 같은 26f</td></tr>
 </table></div>
 <ul>
 <li>1타의 결과가 2타의 난이도를 정합니다. 1타를 읽은 플레이어는 2타도 읽을 수 있게 했습니다.</li>
 <li>처음에는 맞으면 멀리 날아가 쓰러졌습니다. 쓰러지는 동안 2타가 지나가 두 공격이 이어지지 않아, 굳는 방식으로 바꿨습니다.</li>
+<li>1타를 피하면 2타의 성공 판정 시간을 40f로 늘리던 규칙은 너무 피하기 쉬워 뺐습니다.</li>
 <li>대검이 날아오는 속도는 24 m/s에서 56 m/s로 올렸습니다. 10m 거리에서 약 11f 만에 닿으므로, 던진 대검이 아니라 예고를 보고 회피해야 합니다.</li>
 <li>던지기만 하는 종류는 피해 118에 60f 동안 굳습니다.</li>
 </ul>
@@ -478,13 +479,14 @@
 <div class="node-gray" style="left:660px;top:110px;width:300px;height:110px"><p class="nt">반격 (30f 안에)<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">패턴 끊김 · 회피 +20</span></p></div>
 <div class="node" style="left:1050px;top:20px;width:290px;height:110px"><p class="nt">무너짐 300f<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">체간 1350이 다 참</span></p></div>
 <div class="node-red" style="left:1420px;top:20px;width:244px;height:110px"><p class="nt-light">처형 400<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">체력의 1/5</span></p></div>
-<div class="node" style="left:1050px;top:200px;width:290px;height:110px"><p class="nt">스킬 E · R · F<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">모은 게이지로 추가 피해</span></p></div>
+<div class="node" style="left:1050px;top:200px;width:290px;height:110px"><p class="nt">스킬 E · R · F<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">F는 체간 +540 (40%)</span></p></div>
 <x-connector x1="190" y1="150" x2="266" y2="85" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="190" y1="180" x2="266" y2="245" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="570" y1="85" x2="656" y2="150" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="570" y1="245" x2="656" y2="180" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="960" y1="150" x2="1046" y2="85" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="960" y1="180" x2="1046" y2="245" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1195" y1="200" x2="1195" y2="134" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="1340" y1="75" x2="1416" y2="75" head="end" style="color:#B8222E;border-width:3px"></x-connector>
 <p class="lbl" style="left:1390px;top:225px;width:274px">처형 5번이면 보스 체력 2000이 모두 소진</p>
 </div>
@@ -492,7 +494,7 @@
 <div class="tr-hd"><p class="th" style="width:22%">규칙</p><p class="th" style="width:20%">현재 값</p><p class="th" style="width:58%">설계 목표와 근거</p></div>
 <div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">체간 최대치</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">1350 · 패리 9번</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">보스가 플레이어의 공격을 더 자주 쳐내게 바꾸면서 900에서 함께 늘렸습니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">공격으로 쌓는 체간</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">피해 × 0.575</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">원작 비율(1.15)이면 4연속 공격이 패리 한 번보다 많이 쌓여 절반으로 낮췄습니다.</p></div>
-<div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">처형 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">400 (100 + 300)</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">무너진 5초 동안 그냥 때린 피해(약 350)보다 커야 처형할 이유가 생깁니다.</p></div>
+<div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">처형 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">400 (50 + 50 + 300)</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">무너진 5초 동안 그냥 때린 피해(약 350)보다 커야 처형할 이유가 생깁니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">무너지기 전 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">× 0.5</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">체력만 깎는 플레이보다 체간을 채우는 플레이가 빨라야 합니다.</p></div>
 </div>
 <div class="rule-bot"></div>
@@ -505,7 +507,7 @@
 <p class="n-key">체간 수치는 두 가지 비교로 정했습니다. 패리와 평타 중 무엇이 체간을 더 쌓는지, 처형과 평타 중 무엇이 피해가 큰지입니다.</p>
 </div></div>
 <details class="n-more"><summary>자세히 보기</summary>
-<div class="n-grid c3">
+<div class="n-grid c2">
 <div class="n-box wide"><h3>수치를 정한 비교</h3>
 <div class="n-table"><table>
 <tr><th>비교</th><th>조정 전</th><th>조정 후</th></tr>
@@ -522,6 +524,17 @@
 <li>처형하면 무너짐이 끝나고 보스가 쓰러집니다. 쓰러진 동안은 무적입니다.</li>
 <li>스킬에 맞아 쓰러지면 무너짐의 남은 시간이 멈춥니다. 일어난 보스는 다시 무너진 상태이므로, 스킬을 써도 처형할 시간이 줄지 않습니다.</li>
 <li>처형 뒤에 일어난 보스는 맴돌지 않고 바로 다음 패턴을 발동합니다.</li>
+</ul>
+</div>
+<div class="n-box"><h3>스킬로 채우는 체간</h3>
+<div class="n-table"><table>
+<tr><th>스킬</th><th>비용</th><th>체간</th></tr>
+<tr><td>R 돌진 찌르기</td><td>스킬 게이지 80</td><td>86 (약 6%)</td></tr>
+<tr><td>F 순간이동 연속 베기</td><td>회피 게이지 60</td><td>540 (40%)</td></tr>
+</table></div>
+<ul>
+<li>다른 스킬은 평타와 같은 비율로 쌓고, F만 양을 따로 정했습니다.</li>
+<li>F는 1타 135, 2타 405로 나눕니다. 2타까지 맞혀야 40%가 찹니다.</li>
 </ul>
 </div>
 <div class="n-box"><h3>체간 회복</h3>
@@ -560,7 +573,7 @@
 <div class="tr-hd"><p class="th" style="width:25%">규칙</p><p class="th" style="width:75%">설계 목표와 근거</p></div>
 <div class="tr"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">표시 위치: 몸과 검</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">3인칭에서는 카메라 뒤와 화면 밖의 바닥이 보이지 않아, 시선이 이미 가 있는 곳에 표시합니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">고리가 조여드는 박자</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">색만으로는 언제 피할지 알 수 없어, 고리가 닿는 순간을 회피할 때로 정하고 전용 소리를 붙입니다.</p></div>
-<div class="tr"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">성공 판정 시간 40f</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">플레이테스트로 14 → 24 → 60 → 40f로 조정했습니다. 대검 투척은 26f, 1타를 피하면 40f입니다.</p></div>
+<div class="tr"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">성공 판정 시간 40f</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">플레이테스트로 14 → 24 → 60 → 40f로 조정했습니다. 대검 투척은 26f입니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">색 빛은 예고에만 사용</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">타격 · 막기 · 패리 불꽃을 흰색으로 통일해, 색이 보이면 회피를 준비한다는 뜻만 남깁니다.</p></div>
 <div class="tr"><p class="td-b" style="width:25%;padding-top:7px;padding-bottom:7px">방향이 틀려도 생존 가능</p><p class="td" style="width:75%;padding-top:7px;padding-bottom:7px">생존은 회피 시점, 보상은 회피 방향으로 나눠, 처음 보는 공격에도 바로 죽지 않게 합니다.</p></div>
 </div>
@@ -595,7 +608,7 @@
 <tr><td>14f</td><td>완벽 회피와 같은 값. 빛을 보고 누르기에 짧음</td></tr>
 <tr><td>24f</td><td>별도 값으로 분리. 여전히 짧음</td></tr>
 <tr><td>60f</td><td>지나치게 여유롭고 번쩍임이 너무 이름</td></tr>
-<tr><td>40f</td><td>24f와 60f 사이. 현재 값</td></tr>
+<tr><td>40f</td><td>24f와 60f 사이. 이 값으로 정함</td></tr>
 </table></div>
 </div>
 <div class="n-box"><h3>성공했을 때</h3>
@@ -608,7 +621,7 @@
 </div>
 <div class="n-box"><h3>남은 확인</h3>
 <ul>
-<li>40f와 70f, 노란빛의 26f는 임시값입니다. 처음 보는 플레이어가 색의 뜻을 몇 번 만에 익히는지 외부 테스트로 확인합니다.</li>
+<li>처음 보는 플레이어가 색의 뜻을 몇 번 만에 익히는지 외부 테스트로 확인합니다. 결과에 따라 40f와 노란빛의 26f를 다시 조정합니다.</li>
 <li>전체 규칙은 <a href="p18.html">전류 폭발</a>에 있습니다.</li>
 </ul>
 </div>
@@ -773,7 +786,7 @@
 <div class="tr-hd"><p class="th" style="width:14%">요소</p><p class="th" style="width:38%">디자인</p><p class="th" style="width:48%">전투에서의 역할</p></div>
 <div class="tr"><p class="td-b" style="width:14%;padding-top:9px;padding-bottom:9px">카타나</p><p class="td" style="width:38%;padding-top:9px;padding-bottom:9px">푸른빛이 도는 가는 날</p><p class="td" style="width:48%;padding-top:9px;padding-bottom:9px">패리 · 연속 공격 · 반격에 쓰며, 보스의 붉은 대검과 색으로 구분됩니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:14%;padding-top:9px;padding-bottom:9px">움직임</p><p class="td" style="width:38%;padding-top:9px;padding-bottom:9px">8방향 회피, 구르기, 백플립</p><p class="td" style="width:48%;padding-top:9px;padding-bottom:9px">회피 방향이 정답이 되는 공격이 있어 방향마다 동작을 따로 둡니다.</p></div>
-<div class="tr"><p class="td-b" style="width:14%;padding-top:9px;padding-bottom:9px">스킬</p><p class="td" style="width:38%;padding-top:9px;padding-bottom:9px">E 검기 · R 돌진 찌르기 · F 순간이동 연속 베기</p><p class="td" style="width:48%;padding-top:9px;padding-bottom:9px">E · R은 패리로, F는 회피로 모은 게이지를 씁니다.</p></div>
+<div class="tr"><p class="td-b" style="width:14%;padding-top:9px;padding-bottom:9px">스킬</p><p class="td" style="width:38%;padding-top:9px;padding-bottom:9px">E 검기 · R 돌진 찌르기 · F 순간이동 연속 베기</p><p class="td" style="width:48%;padding-top:9px;padding-bottom:9px">E · R은 패리로, F는 회피로 모아 씁니다. F는 체간을 40% 채웁니다.</p></div>
 </div>
 <div class="rule-bot"></div>
 <p class="ftn">조작: WASD 이동 · Shift 회피와 질주 · Space 막기와 패리 · 좌클릭 약공격 · 우클릭 강공격과 처형 · Q 락온 · Ctrl 조준</p>
@@ -793,7 +806,7 @@
 <tr><td>반격</td><td>패리 반격, 회피 반격</td><td>패리 또는 완벽 회피 직후 30f</td></tr>
 <tr><td>반격</td><td>옆차기</td><td>파란빛 잡기를 앞으로 회피한 뒤</td></tr>
 <tr><td>스킬</td><td>E 검기 · R 돌진 찌르기</td><td>스킬 게이지</td></tr>
-<tr><td>스킬</td><td>F 순간이동 연속 베기</td><td>회피 게이지 60</td></tr>
+<tr><td>스킬</td><td>F 순간이동 연속 베기</td><td>회피 게이지 60. 모두 맞히면 체간 +540</td></tr>
 <tr><td>마무리</td><td>처형</td><td>무너진 보스 앞에서 우클릭 길게</td></tr>
 </table></div>
 </div>
@@ -1046,7 +1059,7 @@
 <div class="n-box"><h3>바닥의 반응</h3>
 <ul>
 <li>내려찍기와 도약 착지에서는 맞은 자리의 바닥이 여러 조각으로 깨져 들립니다. 공격의 무게를 화면으로 전달합니다.</li>
-<li>전류 폭발은 판정 반경 9m보다 넓은 13.5m까지 바닥이 깨집니다. 깨진 자리는 연출이며 맞는 범위가 아닙니다.</li>
+<li>전류 폭발은 판정 반경의 1.5배까지 바닥이 깨집니다. 1페이즈는 판정 9m에 바닥 13.5m입니다. 깨진 자리는 연출이며 맞는 범위가 아닙니다.</li>
 </ul>
 </div>
 <div class="n-box"><h3>도형 판정을 남긴 경우</h3>
@@ -1078,8 +1091,8 @@
 </div>
 <div class="row" style="margin-top:28px">
 <div class="card-red" style="width:538px"><p class="ct">정해진 것</p><p class="cb">패리 → 반격 → 무너짐 → 처형의 구조<br>공격 다섯 종류와 종류별 대응<br>예고 색과 의미, 거리로 고르는 AI</p></div>
-<div class="card-gold" style="width:539px"><p class="ct">조정 중인 것</p><p class="cb">패턴별 선딜과 피해, 예고의 판정 시간<br>2페이즈의 연계 횟수와 패턴 비율<br>대검 투척의 속도와 굳는 시간</p></div>
-<div class="card-plain" style="width:539px"><p class="ct">다음에 확인할 것</p><p class="cb">외부 플레이테스트에서 패리 성공률과<br>색 예고를 처음 본 반응 확인<br>결과에 따라 임시값을 결정값으로 교체</p></div>
+<div class="card-gold" style="width:539px"><p class="ct">테스트로 다시 볼 것</p><p class="cb">패턴별 선딜과 피해, 예고의 판정 시간<br>2페이즈의 연계 횟수와 패턴 비율<br>대검 투척의 속도와 굳는 시간</p></div>
+<div class="card-plain" style="width:539px"><p class="ct">다음에 확인할 것</p><p class="cb">외부 플레이테스트에서 패리 성공률과<br>색 예고를 처음 본 반응 확인<br>결과에 따라 수치를 다시 조정</p></div>
 </div>
 <div class="card-dark" style="margin-top:24px;padding:26px 30px"><p class="ct-gold">설계 원칙</p><p class="lead-light" style="font-size:32px">모든 공격에 1차 대응을 하나씩 두고, 맞게 받아 낸 플레이어에게 공격할 시간을 줍니다.</p></div>
 <div class="rule-bot"></div>
@@ -1105,9 +1118,8 @@
 <div class="n-box"><h3>아직 없는 것</h3>
 <ul>
 <li>외부 테스터의 플레이테스트 기록</li>
-<li>대검 투척과 늘어난 연계의 난이도 확인</li>
+<li>새로 만든 처형 · 스킬 E 동작의 느낌 확인</li>
 <li>보류한 잡기 패턴의 애니메이션</li>
-<li>임시값을 결정값으로 바꾸는 작업</li>
 </ul>
 </div>
 <div class="n-box"><h3>작업 분담</h3>

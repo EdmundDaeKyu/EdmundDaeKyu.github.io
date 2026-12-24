@@ -13,13 +13,14 @@
 <div class="node-gray" style="left:660px;top:110px;width:300px;height:110px"><p class="nt">반격 (30f 안에)<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">패턴 끊김 · 회피 +20</span></p></div>
 <div class="node" style="left:1050px;top:20px;width:290px;height:110px"><p class="nt">무너짐 300f<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">체간 1350이 다 참</span></p></div>
 <div class="node-red" style="left:1420px;top:20px;width:244px;height:110px"><p class="nt-light">처형 400<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">체력의 1/5</span></p></div>
-<div class="node" style="left:1050px;top:200px;width:290px;height:110px"><p class="nt">스킬 E · R · F<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">모은 게이지로 추가 피해</span></p></div>
+<div class="node" style="left:1050px;top:200px;width:290px;height:110px"><p class="nt">스킬 E · R · F<br><span style="font-size:24px;font-family:'Paperlogy Regular', Arial, sans-serif">F는 체간 +540 (40%)</span></p></div>
 <x-connector x1="190" y1="150" x2="266" y2="85" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="190" y1="180" x2="266" y2="245" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="570" y1="85" x2="656" y2="150" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="570" y1="245" x2="656" y2="180" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="960" y1="150" x2="1046" y2="85" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="960" y1="180" x2="1046" y2="245" head="end" style="color:#15171C;border-width:3px"></x-connector>
+<x-connector x1="1195" y1="200" x2="1195" y2="134" head="end" style="color:#15171C;border-width:3px"></x-connector>
 <x-connector x1="1340" y1="75" x2="1416" y2="75" head="end" style="color:#B8222E;border-width:3px"></x-connector>
 <p class="lbl" style="left:1390px;top:225px;width:274px">처형 5번이면 보스 체력 2000이 모두 소진</p>
 </div>
@@ -27,11 +28,11 @@
 <div class="tr-hd"><p class="th" style="width:22%">규칙</p><p class="th" style="width:20%">현재 값</p><p class="th" style="width:58%">설계 목표와 근거</p></div>
 <div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">체간 최대치</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">1350 · 패리 9번</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">보스가 플레이어의 공격을 더 자주 쳐내게 바꾸면서 900에서 함께 늘렸습니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">공격으로 쌓는 체간</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">피해 × 0.575</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">원작 비율(1.15)이면 4연속 공격이 패리 한 번보다 많이 쌓여 절반으로 낮췄습니다.</p></div>
-<div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">처형 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">400 (100 + 300)</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">무너진 5초 동안 그냥 때린 피해(약 350)보다 커야 처형할 이유가 생깁니다.</p></div>
+<div class="tr"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">처형 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">400 (50 + 50 + 300)</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">무너진 5초 동안 그냥 때린 피해(약 350)보다 커야 처형할 이유가 생깁니다.</p></div>
 <div class="tr-alt"><p class="td-b" style="width:22%;padding-top:11px;padding-bottom:11px">무너지기 전 피해</p><p class="td" style="width:20%;padding-top:11px;padding-bottom:11px">× 0.5</p><p class="td" style="width:58%;padding-top:11px;padding-bottom:11px">체력만 깎는 플레이보다 체간을 채우는 플레이가 빨라야 합니다.</p></div>
 </div>
 <div class="rule-bot"></div>
 <p class="ftn">반격은 좌클릭을 20f 누르고 있어야 나갑니다. 강력한 공격을 패리했거나 색 예고 공격을 맞는 방향으로 피하면 스킬 게이지를 쓰지 않습니다.</p>
 <p class="pageno">07</p>
-<aside>패리하면 체간 150과 스킬 게이지 20이 쌓입니다. 직후 30프레임 안에 반격하면 보스의 패턴이 끊깁니다. 체간 1350을 다 채우면 보스가 5초 동안 무너지고, 처형은 피해 400으로 보스 체력의 5분의 1입니다. 공격으로 쌓이는 체간은 원작의 절반으로 낮췄습니다. 원작 비율을 그대로 쓰면 4연속 공격이 패리 한 번보다 체간을 많이 쌓아서, 패리할 이유가 약해지기 때문입니다.</aside>
+<aside>패리하면 체간 150과 스킬 게이지 20이 쌓입니다. 직후 30프레임 안에 반격하면 보스의 패턴이 끊깁니다. 체간 1350을 다 채우면 보스가 5초 동안 무너지고, 처형은 피해 400으로 보스 체력의 5분의 1입니다. 공격으로 쌓이는 체간은 원작의 절반으로 낮췄습니다. 원작 비율을 그대로 쓰면 4연속 공격이 패리 한 번보다 체간을 많이 쌓아서, 패리할 이유가 약해지기 때문입니다. 스킬 가운데 F만 체간을 크게 채웁니다. 두 번의 타격을 모두 맞히면 최대치의 40%인 540이 찹니다.</aside>
 </section>
