@@ -84,10 +84,11 @@ node tools/make_pdf.js     # Playwright 필요. 끝에 tools/shrink_pdf.py(PyMuP
 
 영상 · 그림이 들어갈 자리는 `hidden`을 붙여 숨겨 두었다(`data-slot`으로 찾는다). 파일을 아래 이름으로 넣고 그 자리의 `hidden`을 지우면 보인다.
 영상은 H.264 MP4로 `assets/video/`에, 그림은 WebP로 `assets/img/`에 넣는다. 영상에 `poster`를 붙이면 재생 전 화면이 생긴다.
+깃허브는 100MB가 넘는 파일을 받지 않으니, 녹화본은 1080p로 줄이고 재생 정보(moov)를 파일 앞으로 옮겨 넣는다(그래야 다 받기 전에 재생된다).
 
 | 자리(`data-slot`) | 페이지 | 파일 | 내용 |
 |---|---|---|---|
-| `full` | `combat/index.html` | `assets/video/combat_full.mp4` | 전체 한 판(등장 컷신 → 2페이즈 → 처형) |
+| `full` (넣음, 2026.12.27) | `combat/index.html` | `assets/video/combat_full.mp4` · 포스터 `assets/img/combat_full_poster.webp` | 전체 한 판(등장 컷신 → 1페이즈 → 2페이즈 → 클리어), 1080p 30fps |
 | `execute` | `combat/rules.html` | `assets/video/combat_execute.mp4` | 체간 무너짐 → 처형, 보스가 쳐내는 장면 |
 | `revolver` | `combat/rules.html` | `assets/video/combat_revolver.mp4` | 멀리서 리볼버로 뛰어오는 보스를 멈추는 장면 |
 | `blade` | `combat/rules.html` | `assets/video/combat_blade.mp4` | 판정 표시(F2)를 켠 칼날 판정 |
